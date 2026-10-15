@@ -1,0 +1,93 @@
+.footer {
+  margin-top: 40px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--ink);
+  color: #b9c2bc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-block: 80px 0;
+}
+
+.signup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signup p {
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  gap: 6px;
+  max-width: 460px;
+  padding: 6px;
+  border: 1px solid #2a332e;
+  border-radius: 999px;
+  background: #161c19;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  outline: none;
+}
+
+.form button {
+  min-height: 46px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.links strong {
+  color: #ffffff;
+}
+
+.links a:hover {
+  color: #ffffff;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 48px 0;
+  font-size: 13px;
+}
+
+.wordmark {
+  margin: 24px 0 -2.5vw;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 19vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .signup {
+    grid-column: 1 / -1;
+  }
+}

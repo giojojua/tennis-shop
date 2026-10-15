@@ -1,0 +1,117 @@
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: 999px;
+}
+
+.box input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.box input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.box:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+/* In the dark header pill, both themes */
+.header {
+  flex: 1 1 220px;
+  max-width: 320px;
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+}
+
+.header input::placeholder {
+  color: #a3aea7;
+}
+
+/* Big field on the results page */
+.page {
+  max-width: 640px;
+  min-height: 60px;
+  padding-inline: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 18px;
+}
+
+.page input {
+  height: 58px;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  min-width: min(380px, calc(100vw - 32px));
+  z-index: 30;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 28px 60px -24px rgb(11 15 13 / 0.45);
+  font-size: 15px;
+}
+
+.panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+.panel li span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.panel li small {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.panel li a:hover,
+.panel li[aria-selected="true"] a {
+  background: var(--surface-2);
+}
+
+.all {
+  display: block;
+  margin: 4px 0 0;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .header {
+    order: 2;
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { toCartItem } from "@/lib/cart-item";
+import { eur } from "@/lib/format";
+import type { CardProduct } from "@/lib/products";
+import { ProductMedia } from "./ProductMedia";
+import { QuickAdd } from "./QuickAdd";
+import styles from "./ProductCard.module.css";
+
+export function ProductCard({ product: p }: { product: CardProduct }) {
+  const href = `/product/${p.slug}`;
+  return (
+    <article className={`card lift ${styles.card}`}>
+      <div className={styles.top}>
+        <Link href={href} className={`${styles.media} tone-${p.tone}`} aria-label={p.name}>
+          <ProductMedia kind={p.kind} image={p.image} alt={p.name} sizes="300px" />
+        </Link>
+        {p.badge && <span className={styles.badge}>{p.badge}</span>}
+        <QuickAdd item={toCartItem(p)} />
+      </div>
+      <div className={styles.body}>
+        <div className={styles.row}>
+          <Link href={href} className={styles.name}>{p.name}</Link>
+          <span className={styles.price}>
+            {p.was && <s className="muted">{eur(p.was)}</s>} {eur(p.price)}
+          </span>
+        </div>
+        <div className={styles.row}>
+          <span className="muted">{p.spec}</span>
+          {p.colors.length > 0 && (
+            <span className={styles.swatches} aria-label={`${p.colors.length} colours`}>
+              {p.colors.map((c) => <span key={c} style={{ background: c }} />)}
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

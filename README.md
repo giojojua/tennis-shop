@@ -1,0 +1,64 @@
+# Baseline — Tennis Shop
+
+An online tennis shop storefront built with **Next.js (App Router)**, **TypeScript** and plain **CSS Modules**. It supports light and dark themes, has a client-side cart, and pre-renders every page statically.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx           # fonts, theme bootstrap, header + footer
+    globals.css          # design tokens (light/dark) + shared utilities
+    page.tsx             # home: hero, ticker, bento, trending, surface picker, finder
+    shop/                # /shop and /shop/[category]
+    product/[slug]/      # product detail
+    search/              # /search?q= results page
+    api/search/          # JSON suggestions for the header search box
+    cart/                # cart
+  components/            # Header, ProductCard, CartView, ThemeToggle, …
+  data/
+    rackets.json         # 370 rackets (Wilson, Head, Yonex, Babolat, Prince, Dunlop)
+    shoes.json           # 350 shoes (Nike, Adidas, Asics, On), men's and women's
+    balls.json           # 65 ball packs (Wilson, Head, Dunlop)
+    bags.json            # 226 bags (Wilson, Head, Yonex, Babolat, Dunlop, Prince)
+    strings.json         # 335 strings (Wilson, Head, Yonex, Babolat, Dunlop, Prince, Luxilon)
+  lib/
+    products.ts          # product catalogue and collections
+    search.ts            # search over every product (name, brand, line, spec)
+    cart.ts              # tiny cart store (useSyncExternalStore + localStorage)
+docs/
+  DESIGN.md              # design system — colours, type, components, rules
+```
+
+## How it works
+
+- **Theme:** colours are CSS variables. `[data-theme="dark"]` on `<html>` switches them. On a first visit the theme follows the OS; after that the header toggle saves the choice in `localStorage`.
+- **Products:** 1,346 products in `src/data/*.json`, all with original (non-sale) Tennis Warehouse Europe prices in EUR; rackets have brand photos where available. Each file's `priceNote` explains how prices were read. Each product gets a static page, and each brand a page at `/shop/<brand>`. The catalogue stays on the server — browser code only imports its types.
+- **Photos:** `next/image` loads brand photos from the hosts allowed in `next.config.ts`; any missing or broken photo falls back to the drawn illustration.
+- **Search:** `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
+- **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
+
+## Design
+
+See [`docs/DESIGN.md`](docs/DESIGN.md) and the design canvas linked there. Update both whenever the UI changes.
+
+## Not built yet
+
+- Checkout and payments (for example Stripe), orders and accounts
+- A real product database or CMS, and inventory
+- Photos for shoes, balls, bags and strings, and for Head, Babolat, Prince and older rackets (get them from each brand's dealer programme, which also covers usage rights)
+- Prices, product names, specs and policies in the code are placeholders

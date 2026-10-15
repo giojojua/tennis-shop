@@ -1,0 +1,144 @@
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 40px;
+  transition: background 0.4s;
+}
+
+.clay { background: var(--clay); color: var(--ink); }
+.hard { background: var(--hard); color: #ffffff; }
+.grass { background: var(--grass); color: #ffffff; }
+.dark { background: var(--panel); color: #ffffff; border: 1px solid var(--line); }
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.copy p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.14);
+}
+
+.segmented button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picks a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  color: var(--text);
+}
+
+.picks .display {
+  font-size: 18px;
+}
+
+.picks strong {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 28px;
+  background: #161c19;
+}
+
+.quiz h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #2a332e;
+}
+
+.progress span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.options button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1.5px solid #2f3a34;
+  border-radius: 18px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.options small {
+  opacity: 0.8;
+}
+
+.options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
