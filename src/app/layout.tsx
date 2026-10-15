@@ -9,7 +9,7 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata: Metadata = {
   title: { default: "Baseline — Tennis shop", template: "%s · Baseline" },
-  description: "Rackets, shoes, balls and strings. Strung free, with a 30-day racket test drive.",
+  description: "Rackets, shoes, balls and strings. Strung free.",
 };
 
 // Sets the theme before first paint to avoid a flash of the wrong mode.

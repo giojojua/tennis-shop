@@ -20,7 +20,7 @@ export function RacketFinder() {
         <div className={styles.copy}>
           <small className={styles.eyebrow}>Racket finder · 60 seconds</small>
           <h2 id="finder-title" className="display h2">Find a racket that fits your game.</h2>
-          <p>Four questions. Three matches. Test-drive any of them for 30 days.</p>
+          <p>Four questions. Three matches.</p>
         </div>
         <div className={styles.quiz}>
           <div className={styles.progress} aria-hidden="true"><span /></div>
