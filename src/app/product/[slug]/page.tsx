@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   return { title: p && [p.brand, p.name].filter(Boolean).join(" "), description: p?.description };
 }
 
-const perks = ["Free delivery over €100", "30-day test drive on rackets", "Strung by hand to your tension"];
+const perks = ["Free delivery over €100", "Strung by hand to your tension"];
 
 export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
   const p = getProduct((await params).slug);

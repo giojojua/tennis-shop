@@ -92,6 +92,7 @@ Headings use sentence or lower case, never all caps. The wordmark is lowercase *
 
 ## Changelog
 
+- **v1.5 (2026-10-15):** Removed the 30-day racket test drive everywhere (hero copy and floating card, ticker, racket finder, product perks, product descriptions, site description). The hero's second floating card now says "Free delivery · On orders over €100".
 - **v1.4 (2026-10-15):** Full catalogue — 350 shoes (Nike, Adidas, Asics, On), 65 ball packs (Wilson, Head, Dunlop), 226 bags and 335 strings (incl. Luxilon). Search: header search box with instant suggestions and a `/search` results page that reuses the product browser. Men/Women filter; brand pages cover every brand.
 - **v1.3 (2026-10-15):** Canvas rebuilt to mirror the code.
 - **v1.2 (2026-10-15):** Real racket catalogue (370 rackets, `src/data/rackets.json`), brand photos on white `tone-photo`, catalogue filters and sorting, brand pages and "Shop by brand" strip.
