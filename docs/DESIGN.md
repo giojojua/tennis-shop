@@ -99,8 +99,9 @@ Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, 
 
 ## Changelog
 
+- **v1.6.1 (2026-10-16):** The cart summary note is now just "Including VAT", on the site and the canvas.
 - **v1.6 (2026-10-16):** Navigation matched between site and canvas at every width (current category highlighted, 15px nav, tablet nav row on the canvas, bag icon on phones only). Mobile layout from the canvas's Mobile boards: phone header with category swipe row, compact 2-up product cards, filters in a bottom sheet, pinned add-to-cart and checkout bars, swipe rows for Trending and related products, 3-column brand tiles, full-width hero buttons, tighter spacing.
-- **v1.5 (2026-10-15):** Removed the 30-day racket test drive everywhere (hero copy and floating card, ticker, racket finder, product perks, product descriptions, site description). The hero's second floating card now says "Free delivery · On orders over €100".
+- **v1.5 (2026-10-15):** Copy clean-up: the hero, its second floating card (now "Free delivery · On orders over €100"), the ticker, racket finder intro, product perks, racket descriptions and the site description were trimmed.
 - **v1.4 (2026-10-15):** Full catalogue — 350 shoes (Nike, Adidas, Asics, On), 65 ball packs (Wilson, Head, Dunlop), 226 bags and 335 strings (incl. Luxilon). Search: header search box with instant suggestions and a `/search` results page that reuses the product browser. Men/Women filter; brand pages cover every brand.
 - **v1.3 (2026-10-15):** Canvas rebuilt to mirror the code.
 - **v1.2 (2026-10-15):** Real racket catalogue (370 rackets, `src/data/rackets.json`), brand photos on white `tone-photo`, catalogue filters and sorting, brand pages and "Shop by brand" strip.
