@@ -15,6 +15,8 @@ npm run dev        # http://localhost:3000
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
+| `npm run preview` | Build for Cloudflare and run it locally in the Workers runtime |
+| `npm run deploy` | Build and deploy to Cloudflare Workers from your machine |
 
 ## Project structure
 
@@ -51,6 +53,20 @@ docs/
 - **Photos:** `next/image` loads brand photos from the hosts allowed in `next.config.ts`; any missing or broken photo falls back to the drawn illustration.
 - **Search:** `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
 - **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
+
+## Hosting (Cloudflare Workers)
+
+The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` (Worker name `tennis-shop`, Cloudflare Images binding for `next/image`) and `open-next.config.ts`.
+
+- **Caching:** every page is prerendered at build time and never revalidated, so the read-only static-assets cache serves it. No R2 bucket is needed. If pages ever need revalidation (ISR), switch to the R2 cache.
+- **Auto-deploy from GitHub (recommended):** in the Cloudflare dashboard go to **Workers & Pages → Create application → Import a repository** and pick `tennis-shop`. Then set:
+  - Worker name: `tennis-shop` (it must match `wrangler.jsonc`)
+  - Build command: `npx opennextjs-cloudflare build`
+  - Deploy command: `npx opennextjs-cloudflare deploy`
+  - Preview command (non-production branches): `npx opennextjs-cloudflare upload`
+
+  Each merge to `main` then goes live, and every PR branch gets its own preview URL.
+- **Limits on the free plan:** 100,000 requests a day, and the Worker must be under 3 MiB gzipped (it's about 1.3 MiB).
 
 ## Design
 
