@@ -42,3 +42,8 @@ next-env.d.ts
 
 # editor
 .idea/
+
+# cloudflare (OpenNext build output, local wrangler state)
+.open-next
+.wrangler
+.dev.vars

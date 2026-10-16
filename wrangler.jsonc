@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Worker that serves the shop (built by OpenNext: `npm run deploy`).
+  "name": "tennis-shop",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "tennis-shop" // must match "name"
+    }
+  ],
+  // Resizes product photos for next/image (Cloudflare Images)
+  "images": {
+    "binding": "IMAGES"
+  }
+}
