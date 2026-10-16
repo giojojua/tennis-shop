@@ -66,18 +66,25 @@ Headings use sentence or lower case, never all caps. The wordmark is lowercase *
 
 | Component | File | Notes |
 |---|---|---|
-| Header | `components/Header.tsx` | Frosted dark pill, sticky: logo · nav · search · theme · cart. Nav wraps into a scroll row below 1240px; search takes its own row below 640px. |
+| Header | `components/Header.tsx` | Frosted dark pill, sticky: logo · nav · search · theme · cart (bag icon + count). Nav wraps into a scroll row below 1240px. **Phone:** logo + theme + cart on top, search on its own row, and the categories move out of the pill into a swipe row of chips; over the home hero the header turns ink (`main[data-dark-top]`) and the chips go dark. |
 | Search box | `components/SearchBox.tsx` | Translucent pill in the header, big bordered field on `/search`. Accent focus ring. Instant suggestions (top 6, brand · kind, price) in a surface panel; ↑/↓ to move, Enter opens the product or the results page, Esc closes |
 | Theme toggle | `components/ThemeToggle.tsx` | Moon/sun icon, swapped with CSS only (no hydration mismatch) |
-| Product card | `components/ProductCard.tsx` | Tone media (brand tone when there's no photo), badge, quick-add "+" (`QuickAdd.tsx`), colour swatches (hidden when a product has none). Spec line: brand · then court (shoes), gauge · set/reel (strings), ball count (balls), rackets held (bags) |
+| Product card | `components/ProductCard.tsx` | Tone media (brand tone when there's no photo), badge, quick-add "+" (`QuickAdd.tsx`), colour swatches (hidden when a product has none). **Phone:** compact 2-up card, square media, name (2 lines) · spec · price stacked, 44px quick-add. Spec line: brand · then court (shoes), gauge · set/reel (strings), ball count (balls), rackets held (bags) |
 | Product media | `components/ProductMedia.tsx` | `next/image` brand photo, `object-fit: contain`, 8% padding; falls back to `ProductArt` if missing or broken |
-| Product browser | `components/ProductBrowser.tsx` | Brand chips (when >1 brand), Men/Women chips (shoes), Adult/Junior chips, sort select, 24 per page with "Show more" |
+| Product browser | `components/ProductBrowser.tsx` | Brand chips (when >1 brand), Men/Women chips (shoes), Adult/Junior chips, sort select, 24 per page with "Show more". **Phone:** a Filters button (with active-filter count) + full-width sort; the chip groups open in a bottom sheet with Clear and "Show N products"; Esc or the backdrop closes it, and the page doesn't scroll behind it. |
 | Brand strip | `app/page.tsx` | "Shop by brand" cards linking to `/shop/[brand]` |
-| Bento tiles | `app/page.tsx` | 4-column grid: `big` = 2×2, `wide` = 2×1; 2 columns below 820px |
+| Bento tiles | `app/page.tsx` | 4-column grid: `big` = 2×2, `wide` = 2×1; 2 columns below 820px. **Phone:** 150px rows, Rackets 2×2, the rest 1×1, Sale across the bottom |
+| Add to cart | `components/AddToCart.tsx` | Grip chips, quantity, solid add button. **Phone:** grips are four equal buttons; quantity + add are a bar pinned to the bottom of the screen (safe-area aware) |
 | Surface picker | `components/SurfacePicker.tsx` | Clay / Hard / Grass segmented control that recolours the panel |
 | Racket finder | `components/RacketFinder.tsx` | Dark panel, level options |
 | Buttons | `globals.css` | `.btn` + `.btn-accent` / `.btn-solid`; `.chip` for pills (`aria-pressed` / `aria-current` = selected) |
-| Cart | `components/CartView.tsx` | Free-shipping progress (€100), quantity steppers, summary |
+| Cart | `components/CartView.tsx` | Free-shipping progress (€100), quantity steppers, summary. **Phone:** compact rows (84px thumb · name/total · spec · qty/remove) and the total + Checkout pinned to the bottom |
+
+## Phone layout (≤640px)
+
+One breakpoint, `max-width: 640px`, in each component's CSS module. Page gutter 16px. Inputs and selects are 16px so iOS doesn't zoom. `.hide-phone` hides a block on phones (used for the category chips on shop pages, which the header row replaces, and for the second search field on `/search`). Sideways rows (header categories, Trending, related products) scroll-snap and hide their scrollbar. Pinned bottom bars add 96px of page padding so they never cover the footer. Every tap target stays ≥44px.
+
+Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, Product, Cart, Search at 390px).
 
 ## Pages
 
@@ -92,6 +99,7 @@ Headings use sentence or lower case, never all caps. The wordmark is lowercase *
 
 ## Changelog
 
+- **v1.6 (2026-10-16):** Mobile layout from the canvas's Mobile boards: phone header with category swipe row, compact 2-up product cards, filters in a bottom sheet, pinned add-to-cart and checkout bars, swipe rows for Trending and related products, 3-column brand tiles, full-width hero buttons, tighter spacing.
 - **v1.5 (2026-10-15):** Removed the 30-day racket test drive everywhere (hero copy and floating card, ticker, racket finder, product perks, product descriptions, site description). The hero's second floating card now says "Free delivery · On orders over €100".
 - **v1.4 (2026-10-15):** Full catalogue — 350 shoes (Nike, Adidas, Asics, On), 65 ball packs (Wilson, Head, Dunlop), 226 bags and 335 strings (incl. Luxilon). Search: header search box with instant suggestions and a `/search` results page that reuses the product browser. Men/Women filter; brand pages cover every brand.
 - **v1.3 (2026-10-15):** Canvas rebuilt to mirror the code.

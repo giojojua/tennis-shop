@@ -40,8 +40,8 @@ export function CartView() {
               <ProductMedia kind={l.kind} image={l.image} alt={l.name} sizes="110px" />
             </Link>
             <div className={styles.details}>
-              <Link href={`/product/${l.slug}`} className="display" style={{ fontSize: 18 }}>{l.name}</Link>
-              <span className="muted">{[l.spec, l.option].filter(Boolean).join(" · ")}</span>
+              <Link href={`/product/${l.slug}`} className={`display ${styles.name}`}>{l.name}</Link>
+              <span className={`muted ${styles.spec}`}>{[l.spec, l.option].filter(Boolean).join(" · ")}</span>
               <button type="button" className={styles.remove} onClick={() => cart.remove(index)}>Remove</button>
             </div>
             <QtyStepper value={l.qty} onChange={(n) => cart.setQty(index, n)} />
@@ -61,6 +61,14 @@ export function CartView() {
         <button type="button" className="btn btn-accent">Checkout securely</button>
         <p className="muted" style={{ margin: 0, fontSize: 13, textAlign: "center" }}>Including VAT · 30-day returns</p>
       </aside>
+
+      <div className={styles.checkoutBar}>
+        <div>
+          <small className="muted">Total</small>
+          <strong>{eur(subtotal + shipping)}</strong>
+        </div>
+        <button type="button" className="btn btn-accent">Checkout securely</button>
+      </div>
     </div>
   );
 }

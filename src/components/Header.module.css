@@ -115,3 +115,68 @@
     scrollbar-width: none;
   }
 }
+
+/* Phone: logo + actions on top, search below, categories as a swipe row */
+.rail {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 10px 0 2px;
+    background: var(--bg);
+  }
+
+  /* Over the home hero the header blends into the dark hero */
+  :global(body:has(main[data-dark-top])) .header {
+    background: var(--ink);
+  }
+
+  .bar {
+    margin-inline: 12px;
+    padding: 8px 8px 8px 18px;
+  }
+
+  .nav,
+  .cartLabel {
+    display: none;
+  }
+
+  .cart {
+    padding: 0 14px;
+  }
+
+  .rail {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 12px 8px;
+    scroll-padding-inline: 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail a {
+    flex: none;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .rail .sale {
+    color: var(--sale);
+  }
+
+  :global(body:has(main[data-dark-top])) .rail a {
+    border-color: rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.06);
+    color: #d9ded9;
+  }
+
+  :global(body:has(main[data-dark-top])) .rail .sale {
+    color: #ff8a5c;
+  }
+}

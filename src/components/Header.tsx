@@ -24,6 +24,13 @@ export function Header() {
           <CartLink />
         </div>
       </div>
+      <nav aria-label="Categories" className={styles.rail}>
+        {collections.map((c) => (
+          <Link key={c.slug} href={`/shop/${c.slug}`} className={`chip ${c.slug === "sale" ? styles.sale : ""}`}>
+            {c.name}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

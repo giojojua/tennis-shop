@@ -26,8 +26,8 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const related = sameLine.length ? sameLine : products.filter((x) => x.kind !== p.kind).slice(0, 4);
 
   return (
-    <main className="container" style={{ paddingBlock: "32px 96px" }}>
-      <nav aria-label="Breadcrumb" className="muted" style={{ fontSize: 14, marginBottom: 28 }}>
+    <main className="container" style={{ paddingBlock: "clamp(12px, 3vw, 32px) clamp(40px, 8vw, 96px)" }}>
+      <nav aria-label="Breadcrumb" className="muted" style={{ fontSize: 14, marginBottom: "clamp(14px, 3vw, 28px)" }}>
         <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> /{" "}
         {p.brand && <><Link href={`/shop/${p.brand.toLowerCase()}`}>{p.brand}</Link> / </>}
         {p.name}
@@ -66,11 +66,11 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         </div>
       </div>
 
-      <section style={{ marginTop: 96 }} aria-labelledby="related">
+      <section style={{ marginTop: "clamp(48px, 8vw, 96px)" }} aria-labelledby="related">
         <h2 id="related" className="display h2" style={{ marginBottom: 28 }}>
           {sameLine.length ? `More ${p.brand} ${p.line}` : "Complete the kit"}
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 24 }}>
+        <div className={styles.related}>
           {related.map((r) => <ProductCard key={r.slug} product={r} />)}
         </div>
       </section>

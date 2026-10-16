@@ -25,7 +25,7 @@ export function ProductCard({ product: p }: { product: CardProduct }) {
           </span>
         </div>
         <div className={styles.row}>
-          <span className="muted">{p.spec}</span>
+          <span className={`muted ${styles.spec}`}>{p.spec}</span>
           {p.colors.length > 0 && (
             <span className={styles.swatches} aria-label={`${p.colors.length} colours`}>
               {p.colors.map((c) => <span key={c} style={{ background: c }} />)}

@@ -38,7 +38,7 @@ const surfacePicks: Record<Surface, ReturnType<typeof bySlug>> = {
 
 export default function Home() {
   return (
-    <main>
+    <main data-dark-top>
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="container" style={{ paddingBlock: "112px 40px" }} aria-labelledby="gear">
+      <section className="container" style={{ paddingBlock: "clamp(64px, 9vw, 112px) 40px" }} aria-labelledby="gear">
         <div className={styles.sectionHead}>
           <h2 id="gear" className="display h2">Gear up.</h2>
           <Link href="/shop">Shop everything →</Link>
@@ -83,7 +83,7 @@ export default function Home() {
           {tiles.map((t) => {
             const c = getCollection(t.slug)!;
             return (
-              <Link key={t.slug} href={`/shop/${t.slug}`} className={`lift ${styles.tile} ${t.size ? styles[t.size] : ""} tone-${t.tone}`}>
+              <Link key={t.slug} href={`/shop/${t.slug}`} className={`lift ${styles.tile} ${t.size ? styles[t.size] : ""} ${t.art ? "" : styles.saleTile} tone-${t.tone}`}>
                 <span className={styles.tileText}>
                   <span className="display">{c.name}</span>
                   <small>{c.note}</small>
@@ -95,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{ paddingBlock: "80px 40px" }} aria-labelledby="trending">
+      <section style={{ paddingBlock: "clamp(40px, 6vw, 80px) 40px" }} aria-labelledby="trending">
         <div className={`container ${styles.sectionHead}`}>
           <h2 id="trending" className="display h2">Trending now</h2>
           <Link href="/shop">View all →</Link>

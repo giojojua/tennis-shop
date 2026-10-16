@@ -91,3 +91,33 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Phone (≤640px) */
+@media (max-width: 640px) {
+  .grid {
+    gap: 28px 24px;
+    padding-block: 48px 0;
+  }
+
+  .links {
+    gap: 0;
+  }
+
+  .links strong {
+    margin-bottom: 6px;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .form button {
+    padding-inline: 20px;
+  }
+
+  .legal {
+    padding-block: 28px 0;
+  }
+}
