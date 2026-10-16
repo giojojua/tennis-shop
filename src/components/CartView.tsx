@@ -59,7 +59,7 @@ export function CartView() {
           <div className={styles.grand}><dt>Total</dt><dd>{eur(subtotal + shipping)}</dd></div>
         </dl>
         <button type="button" className="btn btn-accent">Checkout securely</button>
-        <p className="muted" style={{ margin: 0, fontSize: 13, textAlign: "center" }}>Including VAT · 30-day returns</p>
+        <p className="muted" style={{ margin: 0, fontSize: 13, textAlign: "center" }}>Including VAT</p>
       </aside>
 
       <div className={styles.checkoutBar}>
