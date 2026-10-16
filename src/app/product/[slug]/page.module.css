@@ -77,3 +77,58 @@
   margin: 0;
   font-weight: 700;
 }
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Phone (≤640px) */
+@media (max-width: 640px) {
+  .layout {
+    gap: 22px;
+  }
+
+  .media {
+    border-radius: 28px;
+  }
+
+  .info {
+    gap: 16px;
+  }
+
+  .price {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .perks {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Related products scroll sideways */
+  .related {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 200px;
+    gap: 12px;
+    margin-inline: -16px;
+    padding: 4px 16px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .related > * {
+    scroll-snap-align: start;
+  }
+}

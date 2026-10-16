@@ -52,6 +52,10 @@
   border-radius: 18px;
 }
 
+.name {
+  font-size: 18px;
+}
+
 .details {
   flex: 1 1 200px;
   display: flex;
@@ -118,4 +122,124 @@
 
 .empty p {
   margin: 0;
+}
+
+.checkoutBar {
+  display: none;
+}
+
+/* Phone (≤640px): compact lines, total + checkout pinned to the bottom */
+@media (max-width: 640px) {
+  .layout {
+    gap: 12px;
+  }
+
+  .items {
+    gap: 12px;
+  }
+
+  .shipping {
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb name total"
+      "thumb spec spec"
+      "thumb qty remove";
+    align-items: center;
+    gap: 4px 12px;
+    padding: 10px;
+    border-radius: 22px;
+  }
+
+  .details {
+    display: contents;
+  }
+
+  .thumb {
+    grid-area: thumb;
+    align-self: start;
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+  }
+
+  .name {
+    grid-area: name;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: var(--font-body);
+    font-size: 15px;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .spec {
+    grid-area: spec;
+    font-size: 13px;
+  }
+
+  .line > [role="group"] {
+    grid-area: qty;
+    justify-self: start;
+    height: 44px;
+    margin-top: 4px;
+  }
+
+  .remove {
+    grid-area: remove;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 14px;
+  }
+
+  .total {
+    grid-area: total;
+    align-self: start;
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .summary {
+    max-width: none;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .grand {
+    font-size: 20px;
+  }
+
+  .checkoutBar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 -16px 40px -24px rgb(0 0 0 / 0.45);
+  }
+
+  .checkoutBar div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .checkoutBar strong {
+    font-size: 20px;
+  }
+
+  :global(body):has(.checkoutBar) {
+    padding-bottom: 96px;
+  }
 }

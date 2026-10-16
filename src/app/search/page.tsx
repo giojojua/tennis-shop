@@ -12,7 +12,7 @@ const popular = ["Pro Staff", "RPM Blast", "Vapor", "Gel Resolution", "Pure Aero
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <main className="container" style={{ paddingBlock: "32px 96px", display: "flex", flexDirection: "column", gap: 28 }}>
+    <main className="container" style={{ paddingBlock: "clamp(16px, 3vw, 32px) clamp(48px, 8vw, 96px)", display: "flex", flexDirection: "column", gap: "clamp(16px, 3vw, 28px)" }}>
       <h1 className="display h1">Search</h1>
       <Suspense fallback={<SearchBox variant="page" />}>
         <Results searchParams={searchParams} />

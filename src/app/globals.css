@@ -182,6 +182,27 @@ select {
 .tone-blue { background: var(--hard); color: #ffffff; }
 .tone-photo { background: #ffffff; color: var(--ink); } /* product photos sit on white in both themes */
 
+main {
+  overflow-x: clip;
+}
+
+/* Phone (≤640px) */
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  /* 16px stops iOS zooming into focused fields */
+  input,
+  select {
+    font-size: 16px;
+  }
+
+  .hide-phone {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

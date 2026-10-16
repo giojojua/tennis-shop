@@ -291,3 +291,138 @@
 @keyframes bob {
   50% { translate: 0 -8px; }
 }
+
+/* Phone (≤640px) */
+@media (max-width: 640px) {
+  .hero {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .heroGrid {
+    gap: 28px;
+    padding-block: 24px 64px;
+  }
+
+  .heroCopy {
+    gap: 20px;
+  }
+
+  .heroTitle {
+    font-size: 54px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .ctas {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 10px;
+  }
+
+  .heroArt {
+    height: 300px;
+  }
+
+  .ball {
+    width: 250px;
+  }
+
+  .racket {
+    height: 220px;
+  }
+
+  .float {
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+
+  .float small {
+    font-size: 11px;
+  }
+
+  .floatA {
+    top: 6%;
+    left: 0;
+  }
+
+  .floatB {
+    bottom: 4%;
+  }
+
+  .ticker {
+    margin-top: -26px;
+    padding-block: 14px;
+  }
+
+  .track span {
+    font-size: 20px;
+  }
+
+  .sectionHead {
+    margin-bottom: 20px;
+  }
+
+  .bento {
+    grid-auto-rows: 150px;
+    gap: 12px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .saleTile {
+    grid-column: span 2;
+  }
+
+  .tile {
+    padding: 18px;
+    border-radius: 26px;
+  }
+
+  .tileText .display {
+    font-size: 22px;
+  }
+
+  .big .tileText .display {
+    font-size: 32px;
+  }
+
+  .tileArt {
+    right: -6%;
+    bottom: -8%;
+    max-height: 70%;
+    max-width: 80%;
+  }
+
+  .sale {
+    font-size: 48px;
+  }
+
+  .rail {
+    grid-auto-columns: 210px;
+    gap: 12px;
+    padding: 4px 16px 24px;
+    scroll-padding-left: 16px;
+  }
+
+  .brands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .brands a {
+    gap: 2px;
+    min-height: 64px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .brands .display {
+    font-size: 16px;
+  }
+}

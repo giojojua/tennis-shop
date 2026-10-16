@@ -1,0 +1,185 @@
+.browser {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Wide screens: chip groups inline, sheet chrome hidden */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.groupLabel,
+.sheetHead,
+.sheetFoot,
+.filtersButton,
+.backdrop {
+  display: none;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.more {
+  align-self: center;
+}
+
+/* Phone (≤640px): Filters button + bottom sheet, 2-up grid */
+@media (max-width: 640px) {
+  .browser {
+    gap: 14px;
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .filtersButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .badge {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  .sort {
+    grid-column: 2;
+  }
+
+  .sort select {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 999px;
+  }
+
+  .sortLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .filters {
+    display: none;
+  }
+
+  .open {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px 20px 24px;
+    border-radius: 28px 28px 0 0;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 -20px 50px -20px rgb(0 0 0 / 0.5);
+  }
+
+  .sheetHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheetHead h2 {
+    font-size: 24px;
+  }
+
+  .close {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-2);
+    cursor: pointer;
+  }
+
+  .groupLabel {
+    display: block;
+    flex-basis: 100%;
+  }
+
+  .sheetFoot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    border: 0;
+    background: rgb(11 15 13 / 0.55);
+  }
+
+  /* Keep the page from scrolling behind the sheet */
+  :global(body):has(.open) {
+    overflow: hidden;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .more {
+    align-self: stretch;
+  }
+}

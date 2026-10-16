@@ -15,7 +15,7 @@ export function RacketFinder() {
   const [level, setLevel] = useState(levels[2].label);
 
   return (
-    <section id="finder" className="container" style={{ paddingBottom: 112 }} aria-labelledby="finder-title">
+    <section id="finder" className="container" style={{ paddingBottom: "clamp(56px, 9vw, 112px)" }} aria-labelledby="finder-title">
       <div className={`${styles.panel} ${styles.dark}`}>
         <div className={styles.copy}>
           <small className={styles.eyebrow}>Racket finder · 60 seconds</small>
@@ -33,7 +33,7 @@ export function RacketFinder() {
               </button>
             ))}
           </div>
-          <Link href="/shop/rackets" className="btn btn-accent" style={{ alignSelf: "flex-end" }}>Next →</Link>
+          <Link href="/shop/rackets" className={`btn btn-accent ${styles.next}`}>Next →</Link>
         </div>
       </div>
     </section>

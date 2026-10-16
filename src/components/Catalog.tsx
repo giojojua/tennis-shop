@@ -6,7 +6,7 @@ export function Catalog({ collection }: { collection?: Collection }) {
   const items = (collection ? products.filter(collection.match) : products).map(toCard);
 
   return (
-    <main className="container" style={{ paddingBlock: "32px 96px" }}>
+    <main className="container" style={{ paddingBlock: "clamp(12px, 3vw, 32px) clamp(48px, 8vw, 96px)" }}>
       <nav aria-label="Breadcrumb" className="muted" style={{ fontSize: 14 }}>
         <Link href="/">Home</Link> / <Link href="/shop">Shop</Link>
         {collection && <> / {collection.name}</>}
@@ -17,7 +17,7 @@ export function Catalog({ collection }: { collection?: Collection }) {
         <p className="muted" style={{ margin: 0, fontSize: 17 }}>{collection?.note ?? "Everything in the shop."}</p>
       </header>
 
-      <nav aria-label="Categories" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 32 }}>
+      <nav aria-label="Categories" className="hide-phone" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 32 }}>
         <Link href="/shop" className="chip" aria-current={collection ? undefined : "page"}>All</Link>
         {collections.map((c) => (
           <Link key={c.slug} href={`/shop/${c.slug}`} className="chip" aria-current={c.slug === collection?.slug ? "page" : undefined}>

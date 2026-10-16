@@ -19,7 +19,7 @@ export function SurfacePicker({ picks }: { picks: Record<Surface, SurfaceItem[]>
   const [surface, setSurface] = useState<Surface>("clay");
 
   return (
-    <section className="container" style={{ paddingBlock: "40px 80px" }} aria-labelledby="surface">
+    <section className="container" style={{ paddingBlock: "40px clamp(40px, 6vw, 80px)" }} aria-labelledby="surface">
       <div className={`${styles.panel} ${styles[surface]}`}>
         <div className={styles.copy}>
           <h2 id="surface" className="display h2">What do you play on?</h2>
