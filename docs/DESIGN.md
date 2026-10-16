@@ -66,7 +66,7 @@ Headings use sentence or lower case, never all caps. The wordmark is lowercase *
 
 | Component | File | Notes |
 |---|---|---|
-| Header | `components/Header.tsx` | Frosted dark pill, sticky: logo · nav · search · theme · cart (bag icon + count). Nav wraps into a scroll row below 1240px. **Phone:** logo + theme + cart on top, search on its own row, and the categories move out of the pill into a swipe row of chips; over the home hero the header turns ink (`main[data-dark-top]`) and the chips go dark. |
+| Header | `components/Header.tsx` | Frosted dark pill, sticky: logo · nav (15px) · search · theme · "Cart" + count. The current category is marked (`aria-current`, translucent white pill) by `NavLinks.tsx`. From 641–1240px the nav wraps to a second row inside the pill and scrolls sideways. **Phone:** darker pill (92%), cart shows a bag icon instead of the word; logo + theme + cart on top, search across the pill's full width, and the categories move out of the pill into a swipe row of 15px chips (current one solid); over the home hero the header turns ink (`main[data-dark-top]`) and the chips go dark. |
 | Search box | `components/SearchBox.tsx` | Translucent pill in the header, big bordered field on `/search`. Accent focus ring. Instant suggestions (top 6, brand · kind, price) in a surface panel; ↑/↓ to move, Enter opens the product or the results page, Esc closes |
 | Theme toggle | `components/ThemeToggle.tsx` | Moon/sun icon, swapped with CSS only (no hydration mismatch) |
 | Product card | `components/ProductCard.tsx` | Tone media (brand tone when there's no photo), badge, quick-add "+" (`QuickAdd.tsx`), colour swatches (hidden when a product has none). **Phone:** compact 2-up card, square media, name (2 lines) · spec · price stacked, 44px quick-add. Spec line: brand · then court (shoes), gauge · set/reel (strings), ball count (balls), rackets held (bags) |
@@ -99,7 +99,7 @@ Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, 
 
 ## Changelog
 
-- **v1.6 (2026-10-16):** Mobile layout from the canvas's Mobile boards: phone header with category swipe row, compact 2-up product cards, filters in a bottom sheet, pinned add-to-cart and checkout bars, swipe rows for Trending and related products, 3-column brand tiles, full-width hero buttons, tighter spacing.
+- **v1.6 (2026-10-16):** Navigation matched between site and canvas at every width (current category highlighted, 15px nav, tablet nav row on the canvas, bag icon on phones only). Mobile layout from the canvas's Mobile boards: phone header with category swipe row, compact 2-up product cards, filters in a bottom sheet, pinned add-to-cart and checkout bars, swipe rows for Trending and related products, 3-column brand tiles, full-width hero buttons, tighter spacing.
 - **v1.5 (2026-10-15):** Removed the 30-day racket test drive everywhere (hero copy and floating card, ticker, racket finder, product perks, product descriptions, site description). The hero's second floating card now says "Free delivery · On orders over €100".
 - **v1.4 (2026-10-15):** Full catalogue — 350 shoes (Nike, Adidas, Asics, On), 65 ball packs (Wilson, Head, Dunlop), 226 bags and 335 strings (incl. Luxilon). Search: header search box with instant suggestions and a `/search` results page that reuses the product browser. Men/Women filter; brand pages cover every brand.
 - **v1.3 (2026-10-15):** Canvas rebuilt to mirror the code.

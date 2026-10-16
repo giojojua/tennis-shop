@@ -31,18 +31,25 @@
   padding: 11px 16px;
   border-radius: 999px;
   color: #d9ded9;
+  font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
   transition: background 0.2s;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a[aria-current="page"] {
   background: rgb(255 255 255 / 0.12);
   color: #ffffff;
 }
 
 .nav .sale {
   color: #ff8a5c;
+}
+
+/* The bag icon replaces the "Cart" label on phones only */
+.cartIcon {
+  display: none;
 }
 
 .actions {
@@ -134,12 +141,22 @@
 
   .bar {
     margin-inline: 12px;
-    padding: 8px 8px 8px 18px;
+    padding: 8px;
+    background: rgb(16 22 19 / 0.92);
+  }
+
+  /* Logo sits 18px in; the search field spans the pill's full inner width */
+  .bar > a:first-child {
+    margin-left: 10px;
   }
 
   .nav,
   .cartLabel {
     display: none;
+  }
+
+  .cartIcon {
+    display: block;
   }
 
   .cart {
@@ -162,21 +179,23 @@
 
   .rail a {
     flex: none;
+    padding: 0 16px;
+    font-size: 15px;
     scroll-snap-align: start;
     white-space: nowrap;
   }
 
-  .rail .sale {
+  .rail .sale:not([aria-current]) {
     color: var(--sale);
   }
 
-  :global(body:has(main[data-dark-top])) .rail a {
+  :global(body:has(main[data-dark-top])) .rail a:not([aria-current]) {
     border-color: rgb(255 255 255 / 0.16);
     background: rgb(255 255 255 / 0.06);
     color: #d9ded9;
   }
 
-  :global(body:has(main[data-dark-top])) .rail .sale {
+  :global(body:has(main[data-dark-top])) .rail .sale:not([aria-current]) {
     color: #ff8a5c;
   }
 }
