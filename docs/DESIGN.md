@@ -2,7 +2,7 @@
 
 The single source of truth for how the shop looks. **Update this file whenever the UI changes** (see `CLAUDE.md`).
 
-- **Design canvas:** https://claude.ai/artifact/EdqDRdm9DJakGEYdJq2zeS — Home, Category, Product, Cart and a *Design system · light & dark* board.
+- **Design canvas:** https://claude.ai/artifact/EdqDRdm9DJakGEYdJq2zeS. It has Home, Category, Product, Cart and Search in six rows: desktop (1440px), laptop/tablet (1024px) and mobile (390px), each in light and dark, plus a *Design system · light & dark* board. A copy of its files lives in [`design/canvas/`](../design/canvas) (see [`design/README.md`](../design/README.md)).
 - **Code tokens:** `src/app/globals.css` (`:root` = light, `[data-theme="dark"]` = dark).
 
 ## Direction
@@ -84,7 +84,7 @@ Headings use sentence or lower case, never all caps. The wordmark is capitalised
 
 One breakpoint, `max-width: 640px`, in each component's CSS module. Page gutter 16px. Inputs and selects are 16px so iOS doesn't zoom. `.hide-phone` hides a block on phones (used for the category chips on shop pages, which the header row replaces, and for the second search field on `/search`). Sideways rows (header categories, Trending, related products) scroll-snap and hide their scrollbar. Pinned bottom bars add 96px of page padding so they never cover the footer. Every tap target stays ≥44px.
 
-Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, Product, Cart, Search at 390px).
+Design boards: the two **Mobile** rows on the canvas (light and dark: Home, Category + filter sheet, Product, Cart, Search at 390px).
 
 ## Pages
 
@@ -99,6 +99,7 @@ Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, 
 
 ## Changelog
 
+- **v1.10 (2026-10-18):** Canvas now shows every page in light and dark at desktop (1440px), laptop/tablet (1024px) and mobile (390px). The dark and tablet boards import the light designs, so they stay in sync. The canvas files are saved in `design/canvas/`.
 - **v1.9.1 (2026-10-18):** Fixed a light strip behind the header on the home page in light mode (2px on wide screens, about 50px from 641–1240px where the nav wraps). The hero now slides 240px up under the sticky header and pads back down by the same amount, so its dark background always reaches the top, however tall the header is.
 - **v1.9 (2026-10-18):** Nothing is free. Removed free shipping (now a flat €5.90 on every order), the free-shipping progress bar, "Stringing: Free", and "free" from the ticker, hero, floating cards, product perks and racket descriptions. Ticker: Strung to order · Next-day dispatch · Grip size help · 11 top brands. Hero cards: "Strung to order · Any tension" and "Order today · Next-day dispatch".
 - **v1.8 (2026-10-18):** Removed the big wordmark at the bottom of the footer; the footer now ends with the copyright and legal row. The header logo is the only wordmark.

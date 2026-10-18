@@ -1,0 +1,352 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Cart.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "title": "Cart",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Mobile-Cart.dc.html": {
+      "h": 1800,
+      "is_interactive": true,
+      "title": "Mobile \u00b7 Cart",
+      "w": 390,
+      "x": 1410,
+      "y": 19680
+    },
+    "Mobile-Home.dc.html": {
+      "h": 4700,
+      "is_interactive": true,
+      "title": "Mobile \u00b7 Home",
+      "w": 390,
+      "x": 0,
+      "y": 19680
+    },
+    "Mobile-Product.dc.html": {
+      "h": 2500,
+      "is_interactive": true,
+      "title": "Mobile \u00b7 Product",
+      "w": 390,
+      "x": 940,
+      "y": 19680
+    },
+    "Mobile-Search.dc.html": {
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Mobile \u00b7 Search",
+      "w": 390,
+      "x": 1880,
+      "y": 19680
+    },
+    "Mobile-Shop.dc.html": {
+      "h": 2900,
+      "is_interactive": true,
+      "title": "Mobile \u00b7 Category + filter sheet",
+      "w": 390,
+      "x": 470,
+      "y": 19680
+    },
+    "Product.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "Product detail",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Search.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "Search",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Shop.dc.html": {
+      "expand": "fill",
+      "h": 2500,
+      "is_interactive": true,
+      "title": "Category \u00b7 Rackets",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Tokens.dc.html": {
+      "h": 1240,
+      "title": "Design system \u00b7 light & dark",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Desktop-Dark-Home.dc.html": {
+      "x": 0,
+      "y": 4820,
+      "w": 1440,
+      "h": 4400,
+      "title": "Home \u00b7 Dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tablet-Home.dc.html": {
+      "x": 0,
+      "y": 9640,
+      "w": 1024,
+      "h": 4600,
+      "title": "Tablet \u00b7 Home",
+      "is_interactive": true
+    },
+    "Tablet-Dark-Home.dc.html": {
+      "x": 0,
+      "y": 14660,
+      "w": 1024,
+      "h": 4600,
+      "title": "Tablet \u00b7 Home \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Mobile-Dark-Home.dc.html": {
+      "x": 0,
+      "y": 24800,
+      "w": 390,
+      "h": 4700,
+      "title": "Mobile \u00b7 Home \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Desktop-Dark-Shop.dc.html": {
+      "x": 1520,
+      "y": 4820,
+      "w": 1440,
+      "h": 2500,
+      "title": "Category \u00b7 Rackets \u00b7 Dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tablet-Shop.dc.html": {
+      "x": 1104,
+      "y": 9640,
+      "w": 1024,
+      "h": 3300,
+      "title": "Tablet \u00b7 Category \u00b7 Rackets",
+      "is_interactive": true
+    },
+    "Tablet-Dark-Shop.dc.html": {
+      "x": 1104,
+      "y": 14660,
+      "w": 1024,
+      "h": 3300,
+      "title": "Tablet \u00b7 Category \u00b7 Rackets \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Mobile-Dark-Shop.dc.html": {
+      "x": 470,
+      "y": 24800,
+      "w": 390,
+      "h": 2900,
+      "title": "Mobile \u00b7 Category \u00b7 Rackets \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Desktop-Dark-Product.dc.html": {
+      "x": 3040,
+      "y": 4820,
+      "w": 1440,
+      "h": 2300,
+      "title": "Product detail \u00b7 Dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tablet-Product.dc.html": {
+      "x": 2208,
+      "y": 9640,
+      "w": 1024,
+      "h": 2400,
+      "title": "Tablet \u00b7 Product detail",
+      "is_interactive": true
+    },
+    "Tablet-Dark-Product.dc.html": {
+      "x": 2208,
+      "y": 14660,
+      "w": 1024,
+      "h": 2400,
+      "title": "Tablet \u00b7 Product detail \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Mobile-Dark-Product.dc.html": {
+      "x": 940,
+      "y": 24800,
+      "w": 390,
+      "h": 2500,
+      "title": "Mobile \u00b7 Product detail \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Desktop-Dark-Cart.dc.html": {
+      "x": 4560,
+      "y": 4820,
+      "w": 1440,
+      "h": 1600,
+      "title": "Cart \u00b7 Dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tablet-Cart.dc.html": {
+      "x": 3312,
+      "y": 9640,
+      "w": 1024,
+      "h": 1700,
+      "title": "Tablet \u00b7 Cart",
+      "is_interactive": true
+    },
+    "Tablet-Dark-Cart.dc.html": {
+      "x": 3312,
+      "y": 14660,
+      "w": 1024,
+      "h": 1700,
+      "title": "Tablet \u00b7 Cart \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Mobile-Dark-Cart.dc.html": {
+      "x": 1410,
+      "y": 24800,
+      "w": 390,
+      "h": 1800,
+      "title": "Mobile \u00b7 Cart \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Desktop-Dark-Search.dc.html": {
+      "x": 6080,
+      "y": 4820,
+      "w": 1440,
+      "h": 1900,
+      "title": "Search \u00b7 Dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tablet-Search.dc.html": {
+      "x": 4416,
+      "y": 9640,
+      "w": 1024,
+      "h": 2300,
+      "title": "Tablet \u00b7 Search",
+      "is_interactive": true
+    },
+    "Tablet-Dark-Search.dc.html": {
+      "x": 4416,
+      "y": 14660,
+      "w": 1024,
+      "h": 2300,
+      "title": "Tablet \u00b7 Search \u00b7 Dark",
+      "is_interactive": true
+    },
+    "Mobile-Dark-Search.dc.html": {
+      "x": 1880,
+      "y": 24800,
+      "w": 390,
+      "h": 2000,
+      "title": "Mobile \u00b7 Search \u00b7 Dark",
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-15T11:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "flow": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Desktop \u00b7 1440 px \u00b7 Light \u2014 Home \u2192 Category \u2192 Product \u2192 Cart \u00b7 Search",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "mobile": {
+      "kind": "title1",
+      "maxW": 2230,
+      "text": "Mobile \u00b7 390 px \u00b7 Light",
+      "w": 240,
+      "x": 0,
+      "y": 19380
+    },
+    "desktopDark": {
+      "kind": "title1",
+      "text": "Desktop \u00b7 1440 px \u00b7 Dark",
+      "x": 0,
+      "y": 4520,
+      "maxW": 7520
+    },
+    "tabletLight": {
+      "kind": "title1",
+      "text": "Laptop / tablet \u00b7 1024 px \u00b7 Light",
+      "x": 0,
+      "y": 9340,
+      "maxW": 5440
+    },
+    "tabletDark": {
+      "kind": "title1",
+      "text": "Laptop / tablet \u00b7 1024 px \u00b7 Dark",
+      "x": 0,
+      "y": 14360,
+      "maxW": 5440
+    },
+    "mobileDark": {
+      "kind": "title1",
+      "text": "Mobile \u00b7 390 px \u00b7 Dark",
+      "x": 0,
+      "y": 24500,
+      "maxW": 2230
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Shop.dc.html",
+    "Product.dc.html",
+    "Cart.dc.html",
+    "Search.dc.html",
+    "Tokens.dc.html",
+    "Mobile-Home.dc.html",
+    "Mobile-Shop.dc.html",
+    "Mobile-Product.dc.html",
+    "Mobile-Cart.dc.html",
+    "Mobile-Search.dc.html",
+    "Desktop-Dark-Home.dc.html",
+    "Tablet-Home.dc.html",
+    "Tablet-Dark-Home.dc.html",
+    "Mobile-Dark-Home.dc.html",
+    "Desktop-Dark-Shop.dc.html",
+    "Tablet-Shop.dc.html",
+    "Tablet-Dark-Shop.dc.html",
+    "Mobile-Dark-Shop.dc.html",
+    "Desktop-Dark-Product.dc.html",
+    "Tablet-Product.dc.html",
+    "Tablet-Dark-Product.dc.html",
+    "Mobile-Dark-Product.dc.html",
+    "Desktop-Dark-Cart.dc.html",
+    "Tablet-Cart.dc.html",
+    "Tablet-Dark-Cart.dc.html",
+    "Mobile-Dark-Cart.dc.html",
+    "Desktop-Dark-Search.dc.html",
+    "Tablet-Search.dc.html",
+    "Tablet-Dark-Search.dc.html",
+    "Mobile-Dark-Search.dc.html"
+  ],
+  "pages": [],
+  "title": "Tennis Shop Website Design"
+}
