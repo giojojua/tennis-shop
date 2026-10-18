@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baseline — Wilson Defyer 100</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+.theme{--bg:#F4F4EF;--surface:#FFFFFF;--surface-2:#ECEEE6;--text:#0B0F0D;--muted:#4D5A52;--line:#E2E4DC;--panel:#0B0F0D;--sale:#C24A1F}
+.theme.dark{--bg:#0B0F0D;--surface:#161C19;--surface-2:#1E2622;--text:#F1F3EE;--muted:#A3AEA7;--line:#26302B;--panel:#161C19;--sale:#FF8A5C}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lift{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.lift:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px rgba(11,15,13,.5)}
+.navl{transition:background .2s}.navl:hover{background:rgba(255,255,255,.12);color:#FFFFFF;opacity:1}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:1240px){.bar{border-radius:28px!important}.nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}}
+@media (prefers-reduced-motion:reduce){.lift{transition:none}}
+</style>
+</helmet>
+<div class="theme {{themeClass}}" style="width: 100%; min-height: 100vh; background: var(--bg); color: var(--text); overflow-x: hidden">
+
+<header style="position: sticky; top: 0; z-index: 20; padding: 14px 16px">
+<div class="bar" style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 8px 8px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(16,22,19,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="{{accent}}"></circle><path d="M5 7c7 4 7 12 0 16M25 7c-7 4-7 12 0 16" fill="none" stroke="#0B0F0D" stroke-width="2"></path></svg>
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px">Baseline</span>
+</a>
+<nav aria-label="Main" class="nav" style="display: flex; gap: 2px; font-weight: 500; font-size: 15px">
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Rackets</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Shoes</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Balls</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Strings</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Bags</a>
+<a href="Shop.dc.html" class="navl" style="color: #FF8A5C; padding: 11px 16px; border-radius: 999px">Sale</a>
+</nav>
+<a href="Search.dc.html" role="search" aria-label="Search products" style="flex: 1 1 220px; max-width: 320px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #A3AEA7; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search rackets, shoes, strings…</a>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" onClick="{{toggleTheme}}" aria-label="Toggle dark mode" class="navl" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+</button>
+<a href="Cart.dc.html" aria-label="Cart, {{cartCount}} items" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: {{accent}}; color: #0B0F0D; font-weight: 800">Cart <span style="min-width: 22px; height: 22px; padding: 0 6px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #0B0F0D; color: {{accent}}; font-size: 12px">{{cartCount}}</span></a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 32px 24px 96px">
+<nav aria-label="Breadcrumb" style="margin-bottom: 28px; font-size: 14px; color: var(--muted)"><a href="Main.dc.html" style="color: var(--muted)">Home</a> / <a href="Shop.dc.html" style="color: var(--muted)">Shop</a> / <a href="Shop.dc.html" style="color: var(--muted)">Wilson</a> / Defyer 100</nav>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: start">
+<div style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 32px; background: #FFFFFF; color: #0B0F0D">
+<svg viewBox="0 0 120 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="height: 70%; transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60" stroke-width="7"></ellipse><path d="M30 36v72M45 22v100M60 18v108M75 22v100M90 36v72M33 32h54M23 52h74M20 72h80M23 92h74M33 112h54" stroke-width="2" opacity="0.6"></path><path d="M40 124l16 36M80 124l-16 36" stroke-width="7"></path><rect x="53" y="160" width="14" height="72" rx="5" stroke-width="7"></rect></svg>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="color: var(--muted)">Wilson</span>
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(34px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.04em">Defyer 100</h1>
+<p style="margin: 0; font-size: 28px; font-weight: 800">€280</p>
+<p style="max-width: 540px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6">Strung to your chosen string and tension.</p>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div role="group" aria-label="Grip size" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<strong style="margin-right: 6px">Grip</strong>
+<sc-for list="{{grips}}" as="g" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}" style="background: {{g.bg}}; color: {{g.fg}}; border-color: {{g.border}}">{{g.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div role="group" aria-label="Quantity" style="display: flex; align-items: center; height: 54px; border: 1.5px solid var(--line); border-radius: 999px">
+<button type="button" aria-label="Decrease quantity" onClick="{{dec}}" style="width: 48px; height: 100%; border: 0; background: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 24px; text-align: center; font-weight: 800">{{qty}}</span>
+<button type="button" aria-label="Increase quantity" onClick="{{inc}}" style="width: 48px; height: 100%; border: 0; background: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">+</button>
+</div>
+<button type="button" onClick="{{add}}" style="flex: 1 1 240px; min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Add to cart · {{lineTotal}}</button>
+</div>
+<sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0">Added to your cart. <a href="Cart.dc.html" style="font-weight: 800; text-decoration: underline">View cart →</a></p></sc-if>
+</div>
+
+<ul style="display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 20px; list-style: none; border-radius: 28px; border: 1px solid var(--line); background: var(--surface)">
+<li>✓ Strung by hand to your tension</li>
+<li>✓ Next-day dispatch</li>
+</ul>
+
+<dl style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0">
+<sc-for list="{{specs}}" as="s" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px dashed var(--line)"><dt style="color: var(--muted)">{{s.k}}</dt><dd style="margin: 0; font-weight: 700">{{s.v}}</dd></div></sc-for>
+</dl>
+</div>
+</div>
+
+<section aria-labelledby="related" style="margin-top: 96px">
+<h2 id="related" style="margin: 0 0 28px; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.04em">More Wilson Defyer</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="3">
+<article class="lift" style="display: flex; flex-direction: column; gap: 14px; padding: 10px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface)">
+<div style="position: relative">
+<a href="Product.dc.html" aria-label="{{p.name}}" style="height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 20px; background: #FFFFFF; color: #0B0F0D">
+<svg viewBox="0 0 120 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="height: 70%; transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60" stroke-width="7"></ellipse><path d="M30 36v72M45 22v100M60 18v108M75 22v100M90 36v72M33 32h54M23 52h74M20 72h80M23 92h74M33 112h54" stroke-width="2" opacity="0.6"></path><path d="M40 124l16 36M80 124l-16 36" stroke-width="7"></path><rect x="53" y="160" width="14" height="72" rx="5" stroke-width="7"></rect></svg>
+</a>
+<button type="button" aria-label="Add {{p.name}} to cart" style="position: absolute; right: 12px; bottom: 12px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: #0B0F0D; color: #FFFFFF; cursor: pointer; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 4px 10px 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><a href="Product.dc.html" style="font-size: 18px; font-weight: 800">{{p.name}}</a><span style="font-size: 17px; font-weight: 800">{{p.price}}</span></div>
+<span style="color: var(--muted)">Wilson</span>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="margin-top: 40px; overflow: hidden; border-top: 1px solid var(--line); background: #0B0F0D; color: #B9C2BC">
+<div style="max-width: 1320px; margin: 0 auto; padding: 80px 24px 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: #FFFFFF">Stay on the ball.</p>
+<p style="margin: 0">Drops, restocks and member-only offers. No spam, just tennis.</p>
+<form style="display: flex; gap: 6px; max-width: 460px; padding: 6px; border-radius: 999px; border: 1px solid #2A332E; background: #161C19">
+<label for="email-pdp" class="sr">Email address</label>
+<input id="email-pdp" type="email" placeholder="you@example.com" style="flex: 1; min-width: 0; padding: 0 16px; border: 0; background: transparent; color: #FFFFFF; font: inherit; outline: none">
+<button type="submit" style="min-height: 46px; padding: 0 24px; border: 0; border-radius: 999px; background: {{accent}}; color: #0B0F0D; font: inherit; font-weight: 800; cursor: pointer">Subscribe</button>
+</form>
+</div>
+<nav aria-label="Shop" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Shop</strong><a href="Shop.dc.html" style="color: #B9C2BC">Rackets</a><a href="Shop.dc.html" style="color: #B9C2BC">Shoes</a><a href="Shop.dc.html" style="color: #B9C2BC">Balls</a><a href="Shop.dc.html" style="color: #B9C2BC">Strings</a><a href="Shop.dc.html" style="color: #B9C2BC">Bags</a><a href="Shop.dc.html" style="color: #B9C2BC">Sale</a></nav>
+<nav aria-label="Help" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Help</strong><a href="Main.dc.html" style="color: #B9C2BC">Shipping &amp; returns</a><a href="Main.dc.html" style="color: #B9C2BC">Grip size guide</a><a href="Main.dc.html" style="color: #B9C2BC">Contact us</a></nav>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px"><span>© 2026 Baseline Tennis Shop</span><span>Privacy · Terms</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#D7FF3A","options":["#D7FF3A","#FF8A5C","#7DE3D0"]},"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: null, grip: 'L2', qty: 1, added: false, inCart: 0 };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D7FF3A';
+    const isDark = this.state.dark ?? (this.props.dark ?? false);
+    const { grip, qty } = this.state;
+    const grips = ['L1', 'L2', 'L3', 'L4'].map((g) => {
+      const on = g === grip;
+      return { label: g, pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)', pick: () => this.setState({ grip: g }) };
+    });
+    return {
+      accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '',
+      toggleTheme: () => this.setState({ dark: !isDark }),
+      grips, qty,
+      lineTotal: '€' + (280 * qty),
+      inc: () => this.setState({ qty: Math.min(9, qty + 1) }),
+      dec: () => this.setState({ qty: Math.max(1, qty - 1) }),
+      add: () => this.setState({ added: true, inCart: this.state.inCart + qty }),
+      added: this.state.added,
+      cartCount: this.state.inCart,
+      specs: [{ k: 'Brand', v: 'Wilson' }, { k: 'Line', v: 'Defyer' }, { k: 'Category', v: 'Adult' }, { k: 'Strung', v: 'Strung to order' }],
+      related: [{ name: 'Defyer 98 Pro', price: '€290' }, { name: 'Defyer 100L', price: '€250' }, { name: 'Defyer 100 UL', price: '€240' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baseline — Search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+.theme{--bg:#F4F4EF;--surface:#FFFFFF;--surface-2:#ECEEE6;--text:#0B0F0D;--muted:#4D5A52;--line:#E2E4DC;--panel:#0B0F0D;--sale:#C24A1F}
+.theme.dark{--bg:#0B0F0D;--surface:#161C19;--surface-2:#1E2622;--text:#F1F3EE;--muted:#A3AEA7;--line:#26302B;--panel:#161C19;--sale:#FF8A5C}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lift{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.lift:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px rgba(11,15,13,.5)}
+.navl{transition:background .2s}.navl:hover{background:rgba(255,255,255,.12);color:#FFFFFF;opacity:1}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:1240px){.bar{border-radius:28px!important}.nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}}
+@media (prefers-reduced-motion:reduce){.lift{transition:none}}
+</style>
+</helmet>
+<div class="theme {{themeClass}}" style="width: 100%; min-height: 100vh; background: var(--bg); color: var(--text); overflow-x: hidden">
+
+<header style="position: sticky; top: 0; z-index: 20; padding: 14px 16px">
+<div class="bar" style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 8px 8px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(16,22,19,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="{{accent}}"></circle><path d="M5 7c7 4 7 12 0 16M25 7c-7 4-7 12 0 16" fill="none" stroke="#0B0F0D" stroke-width="2"></path></svg>
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px">Baseline</span>
+</a>
+<nav aria-label="Main" class="nav" style="display: flex; gap: 2px; font-weight: 500; font-size: 15px">
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Rackets</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Shoes</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Balls</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Strings</a>
+<a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Bags</a>
+<a href="Shop.dc.html" class="navl" style="color: #FF8A5C; padding: 11px 16px; border-radius: 999px">Sale</a>
+</nav>
+<div style="position: relative; flex: 1 1 220px; max-width: 320px">
+<label role="search" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #FFFFFF; outline: 2px solid {{accent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" value="{{q}}" onInput="{{onQuery}}" aria-label="Search products" placeholder="Search rackets, shoes, strings…" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #FFFFFF; font: inherit; font-size: 15px; outline: none"></label>
+<sc-if value="{{showSuggest}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: calc(100% + 10px); left: 0; width: 380px; padding: 8px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 28px 60px -24px rgba(11,15,13,0.45); font-size: 15px; z-index: 30">
+<sc-for list="{{suggest}}" as="s" hint-placeholder-count="6"><a href="Product.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 14px; background: {{s.bg}}"><span style="display: flex; flex-direction: column; gap: 2px; font-weight: 600"><small style="font-size: 12px; font-weight: 500; color: var(--muted)">{{s.meta}}</small>{{s.name}}</span><strong>{{s.priceLabel}}</strong></a></sc-for>
+<a href="Search.dc.html" style="display: block; margin-top: 4px; padding: 12px; border-top: 1px solid var(--line); font-weight: 800">{{allLabel}}</a>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" onClick="{{toggleTheme}}" aria-label="Toggle dark mode" class="navl" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+</button>
+<a href="Cart.dc.html" aria-label="Cart, {{cartCount}} items" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: {{accent}}; color: #0B0F0D; font-weight: 800">Cart <span style="min-width: 22px; height: 22px; padding: 0 6px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #0B0F0D; color: {{accent}}; font-size: 12px">{{cartCount}}</span></a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 32px 24px 96px">
+<h1 style="margin: 0 0 28px; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em">Search</h1>
+<label role="search" style="display: flex; align-items: center; gap: 10px; max-width: 640px; min-height: 60px; padding: 0 22px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 18px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" value="{{q}}" onInput="{{onQuery}}" aria-label="Search products" placeholder="Search rackets, shoes, strings…" style="flex: 1; min-width: 0; height: 58px; border: 0; background: transparent; color: var(--text); font: inherit; outline: none"></label>
+<h2 style="margin: 28px 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.04em">{{heading}}</h2>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 16px; color: var(--muted)">Try a brand, a model or a category:</p>
+<nav aria-label="Popular searches" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px"><sc-for list="{{popular}}" as="t" hint-placeholder-count="8"><button type="button" class="chip" onClick="{{t.pick}}">{{t.label}}</button></sc-for></nav>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div role="group" aria-label="Brand" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{brandChips}}" as="b" hint-placeholder-count="7"><button type="button" class="chip" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="background: {{b.bg}}; color: {{b.fg}}; border-color: {{b.border}}">{{b.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="Gender" style="display: flex; gap: 8px">
+<sc-for list="{{ageChips}}" as="a" hint-placeholder-count="2"><button type="button" class="chip" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}" style="background: {{a.bg}}; color: {{a.fg}}; border-color: {{a.border}}">{{a.label}}</button></sc-for>
+</div>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-weight: 700">Sort
+<select onChange="{{onSort}}" style="min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit">
+<option value="featured">Featured</option>
+<option value="priceAsc">Price: low to high</option>
+<option value="priceDesc">Price: high to low</option>
+<option value="name">Name</option>
+</select>
+</label>
+</div>
+
+<p role="status" style="margin: 0; color: var(--muted)">{{count}} products</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="12">
+<article class="lift" style="display: flex; flex-direction: column; gap: 14px; padding: 10px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface)">
+<div style="position: relative">
+<a href="Product.dc.html" aria-label="{{p.name}}" style="height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 20px; background: {{p.bg}}; color: {{p.fg}}">
+<sc-if value="{{p.isRacket}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="height: 70%; transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60" stroke-width="7"></ellipse><path d="M30 36v72M45 22v100M60 18v108M75 22v100M90 36v72M33 32h54M23 52h74M20 72h80M23 92h74M33 112h54" stroke-width="2" opacity="0.6"></path><path d="M40 124l16 36M80 124l-16 36" stroke-width="7"></path><rect x="53" y="160" width="14" height="72" rx="5" stroke-width="7"></rect></svg></sc-if><sc-if value="{{p.isShoe}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" style="width: 72%; transform: rotate(-10deg)"><path d="M12 72c0-18 16-28 36-32l24-10c12 16 34 22 60 26 14 2 18 10 16 20H12z" fill="var(--bg)"></path><path d="M12 76h136l-2 10H14z" fill="currentColor"></path><path d="M66 38l8 12M76 34l8 14M86 36l6 14" stroke-width="3.5"></path></svg></sc-if><sc-if value="{{p.isBall}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 180 120" aria-hidden="true" style="width: 72%"><g transform="translate(52 66)"><circle r="40" fill="{{accent}}"></circle><path d="M-32-26c22 14 22 38 0 52M32-26c-22 14-22 38 0 52" fill="none" stroke="#fff" stroke-width="4"></path></g><g transform="translate(128 58)"><circle r="40" fill="{{accent}}"></circle><path d="M-32-26c22 14 22 38 0 52M32-26c-22 14-22 38 0 52" fill="none" stroke="#fff" stroke-width="4"></path></g></svg></sc-if><sc-if value="{{p.isString}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" style="width: 55%"><circle cx="60" cy="60" r="48"></circle><circle cx="60" cy="60" r="38"></circle><circle cx="60" cy="60" r="28"></circle><circle cx="60" cy="60" r="12" stroke-width="6"></circle></svg></sc-if><sc-if value="{{p.isBag}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" style="width: 70%"><rect x="14" y="30" width="132" height="60" rx="28"></rect><path d="M54 30c0-18 52-18 52 0M40 60h80"></path></svg></sc-if>
+</a>
+<button type="button" onClick="{{p.add}}" aria-label="Add {{p.name}} to cart" style="position: absolute; right: 12px; bottom: 12px; min-width: 48px; height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; background: {{p.btnBg}}; color: {{p.btnFg}}; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>{{p.addText}}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 4px 10px 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><a href="Product.dc.html" style="font-size: 18px; font-weight: 800">{{p.name}}</a><span style="font-size: 17px; font-weight: 800; white-space: nowrap">{{p.priceLabel}}</span></div>
+<span style="color: var(--muted)">{{p.spec}}</span>
+</div>
+</article>
+</sc-for>
+</div>
+
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<button type="button" style="align-self: center; min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Show more ({{left}} left)</button>
+</sc-if>
+</div>
+</main>
+
+<footer style="margin-top: 40px; overflow: hidden; border-top: 1px solid var(--line); background: #0B0F0D; color: #B9C2BC">
+<div style="max-width: 1320px; margin: 0 auto; padding: 80px 24px 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: #FFFFFF">Stay on the ball.</p>
+<p style="margin: 0">Drops, restocks and member-only offers. No spam, just tennis.</p>
+<form style="display: flex; gap: 6px; max-width: 460px; padding: 6px; border-radius: 999px; border: 1px solid #2A332E; background: #161C19">
+<label for="email-shop" class="sr">Email address</label>
+<input id="email-shop" type="email" placeholder="you@example.com" style="flex: 1; min-width: 0; padding: 0 16px; border: 0; background: transparent; color: #FFFFFF; font: inherit; outline: none">
+<button type="submit" style="min-height: 46px; padding: 0 24px; border: 0; border-radius: 999px; background: {{accent}}; color: #0B0F0D; font: inherit; font-weight: 800; cursor: pointer">Subscribe</button>
+</form>
+</div>
+<nav aria-label="Shop" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Shop</strong><a href="Shop.dc.html" style="color: #B9C2BC">Rackets</a><a href="Shop.dc.html" style="color: #B9C2BC">Shoes</a><a href="Shop.dc.html" style="color: #B9C2BC">Balls</a><a href="Shop.dc.html" style="color: #B9C2BC">Strings</a><a href="Shop.dc.html" style="color: #B9C2BC">Bags</a><a href="Shop.dc.html" style="color: #B9C2BC">Sale</a></nav>
+<nav aria-label="Help" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Help</strong><a href="Main.dc.html" style="color: #B9C2BC">Shipping &amp; returns</a><a href="Main.dc.html" style="color: #B9C2BC">Grip size guide</a><a href="Main.dc.html" style="color: #B9C2BC">Contact us</a></nav>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px"><span>© 2026 Baseline Tennis Shop</span><span>Privacy · Terms</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#D7FF3A","options":["#D7FF3A","#FF8A5C","#7DE3D0"]},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: null, q: null, brand: null, gender: null, sort: 'featured', added: [] };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D7FF3A';
+    const isDark = this.state.dark ?? (this.props.dark ?? false);
+    // Mixed sample of the real catalogue (src/data/*.json). Search matches the start of words, like lib/search.ts.
+    const all = [
+      { kind: 'Shoe', brand: 'Nike', name: "Men's Zoom Vapor 12 Clay Black/White", price: 159.99, tone: 'ink', gender: 'Men' },
+      { kind: 'Shoe', brand: 'Nike', name: "Women's Zoom Vapor 12 Clay Black/White", price: 159.99, tone: 'ink', gender: 'Women' },
+      { kind: 'Shoe', brand: 'Nike', name: "Men's Vapor Pro 3 Clay Black/White", price: 129.99, tone: 'ink', gender: 'Men' },
+      { kind: 'Shoe', brand: 'Nike', name: "Women's Vapor Pro 3 Clay Pink Smoke/Grey", price: 129.99, tone: 'ink', gender: 'Women' },
+      { kind: 'Shoe', brand: 'Nike', name: "Men's Vapor Lite 3 Clay Smokey Blue/Bone", price: 84.99, tone: 'ink', gender: 'Men' },
+      { kind: 'Shoe', brand: 'Asics', name: "Men's Gel Resolution X Clay White", price: 160, tone: 'blue', gender: 'Men' },
+      { kind: 'Shoe', brand: 'On', name: "Women's The Roger Pro 3 Clay Black/Pink", price: 210, tone: 'court', gender: 'Women' },
+      { kind: 'Shoe', brand: 'Adidas', name: "Men's Barricade 14 Clay White/Black", price: 160, tone: 'soft', gender: 'Men' },
+      { kind: 'Racket', brand: 'Babolat', name: 'Pure Aero 98', price: 299.95, tone: 'clay' },
+      { kind: 'Racket', brand: 'Babolat', name: 'Pure Aero 2026', price: 288, tone: 'clay' },
+      { kind: 'Racket', brand: 'Wilson', name: 'Pro Staff 97 Classic', price: 260, tone: 'photo' },
+      { kind: 'String', brand: 'Babolat', name: 'RPM Blast 17 1.25 Set', price: 20.95, tone: 'clay' },
+      { kind: 'String', brand: 'Luxilon', name: 'ALU Power 16L 1.25 Reel 220m', price: 340, tone: 'clay' },
+      { kind: 'Ball', brand: 'Dunlop', name: 'ATP 4 Ball Can', price: 12.99, tone: 'ink' },
+      { kind: 'Ball', brand: 'Wilson', name: 'Roland Garros Clay Court 3 Ball Can', price: 8.5, tone: 'ink' },
+      { kind: 'Bag', brand: 'Wilson', name: 'Pro Staff Classic Backpack', price: 95, tone: 'ink' }
+    ];
+    const tones = {
+      photo: ['#FFFFFF', '#0B0F0D'], court: ['#1F5C45', accent], clay: ['#E2643B', '#0B0F0D'], ink: ['#161C19', '#FFFFFF'], blue: ['#2F5FD0', '#FFFFFF'],
+      soft: [isDark ? '#1E2622' : '#ECEEE6', isDark ? '#F1F3EE' : '#0B0F0D']
+    };
+    const eur = (n) => '€' + (n % 1 ? n.toFixed(2) : String(n));
+    const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' });
+    const norm = (s) => ' ' + s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9.+]+/g, ' ').trim() + ' ';
+
+    const { brand, gender, sort } = this.state;
+    const q = this.state.q ?? 'vapor clay';
+    const terms = norm(q).trim().split(' ').filter(Boolean);
+    const hits = terms.length ? all.filter((p) => terms.every((t) => norm([p.brand, p.name, p.kind, p.kind + 's'].join(' ')).includes(' ' + t))) : [];
+
+    const brands = [...new Set(hits.map((p) => p.brand))];
+    const brandChips = brands.length > 1 ? [null].concat(brands).map((b) => ({ label: b ?? 'All brands', ...chip(brand === b), pick: () => this.setState({ brand: b }) })) : [];
+    const genders = [...new Set(hits.map((p) => p.gender).filter(Boolean))];
+    const ageChips = genders.length > 1 ? genders.map((g) => ({ label: g, ...chip(gender === g), pick: () => this.setState({ gender: gender === g ? null : g }) })) : [];
+
+    const sorters = { featured: () => 0, priceAsc: (a, b) => a.price - b.price, priceDesc: (a, b) => b.price - a.price, name: (a, b) => a.name.localeCompare(b.name) };
+    const items = hits
+      .filter((p) => !brand || p.brand === brand)
+      .filter((p) => !gender || p.gender === gender)
+      .sort(sorters[sort])
+      .map((p) => {
+        const added = this.state.added.indexOf(p.name) !== -1;
+        return {
+          ...p,
+          spec: p.brand + ' · ' + p.kind,
+          isRacket: p.kind === 'Racket', isShoe: p.kind === 'Shoe', isBall: p.kind === 'Ball', isString: p.kind === 'String', isBag: p.kind === 'Bag',
+          priceLabel: eur(p.price),
+          bg: tones[p.tone][0], fg: tones[p.tone][1],
+          btnBg: added ? accent : '#0B0F0D', btnFg: added ? '#0B0F0D' : '#FFFFFF',
+          icon: added ? 'M5 12l4 4L19 6' : 'M12 5v14M5 12h14', addText: added ? 'Added' : '',
+          add: () => { if (!added) this.setState({ added: this.state.added.concat(p.name) }); }
+        };
+      });
+
+    const popular = ['Pro Staff', 'RPM Blast', 'Vapor', 'Gel Resolution', 'Pure Aero', 'ALU Power', 'Roland Garros', 'Backpack']
+      .map((t) => ({ label: t, pick: () => this.setState({ q: t, brand: null, gender: null }) }));
+
+    return {
+      accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '',
+      toggleTheme: () => this.setState({ dark: !isDark }),
+      q, onQuery: (e) => this.setState({ q: e.target.value, brand: null, gender: null }),
+      showSuggest: terms.length > 0,
+      suggest: hits.slice(0, 6).map((p, i) => ({ name: p.name, meta: p.brand + ' · ' + p.kind, priceLabel: eur(p.price), bg: i === 0 ? 'var(--surface-2)' : 'transparent' })),
+      allLabel: hits.length ? 'See all ' + hits.length + ' results →' : 'No matches for “' + q.trim() + '”',
+      heading: !terms.length ? '' : hits.length ? 'Results for “' + q.trim() + '”' : 'Nothing matches “' + q.trim() + '”',
+      empty: hits.length === 0, popular,
+      brandChips, ageChips, items, count: items.length,
+      hasMore: false, left: 0,
+      onSort: (e) => this.setState({ sort: e.target.value }),
+      cartCount: this.state.added.length
+    };
+  }
+}
+</script>
+</body>
+</html>

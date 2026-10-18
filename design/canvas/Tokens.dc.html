@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baseline — Design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1240px; background: #F4F4EF; color: #0B0F0D; padding: 64px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4D5A52">Baseline · design system v1</span>
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -0.045em">Tokens &amp; themes</h1>
+</div>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{brand}}" as="b" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 8px; width: 112px">
+<div style="height: 64px; border-radius: 16px; background: {{b.hex}}; border: 1px solid rgba(0,0,0,0.08)"></div>
+<span style="font-size: 13px; font-weight: 800">{{b.name}}</span>
+<span style="font-size: 12px; color: #4D5A52; font-family: ui-monospace, monospace">{{b.hex}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; flex: 1">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="background: {{t.bg}}; color: {{t.text}}; border: 1px solid {{t.line}}; border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.03em">{{t.name}}</span>
+<span style="font-size: 13px; font-family: ui-monospace, monospace; color: {{t.muted}}">[data-theme="{{t.key}}"]</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{t.swatches}}" as="s" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 52px; border-radius: 14px; background: {{s.hex}}; border: 1px solid {{t.line}}"></div>
+<span style="font-size: 13px; font-weight: 700; font-family: ui-monospace, monospace">{{s.name}}</span>
+<span style="font-size: 12px; color: {{t.muted}}; font-family: ui-monospace, monospace">{{s.hex}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 48px; line-height: 1; letter-spacing: -0.045em">Own the court.</span>
+<span style="font-size: 16px; color: {{t.muted}}">Unbounded 800–900 for display · DM Sans 400–800 for UI and body</span>
+</div>
+<div style="display: flex; gap: 20px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="align-self: flex-start; background: {{accent}}; color: #0B0F0D; font-weight: 800; font-size: 16px; padding: 16px 26px; border-radius: 999px">Primary · accent</span>
+<span style="align-self: flex-start; background: {{t.text}}; color: {{t.bg}}; font-weight: 800; font-size: 16px; padding: 16px 26px; border-radius: 999px">Solid · text</span>
+<span style="align-self: flex-start; border: 1.5px solid {{t.line}}; font-weight: 700; font-size: 16px; padding: 15px 25px; border-radius: 999px">Ghost</span>
+<span style="align-self: flex-start; background: {{t.surface}}; border: 1px solid {{t.line}}; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px">Chip</span>
+</div>
+<div style="width: 220px; background: {{t.surface}}; border: 1px solid {{t.line}}; border-radius: 28px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 170px; border-radius: 20px; background: #1F5C45; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 120 240" width="66" height="132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" style="transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60"></ellipse><path d="M40 124 L56 160 M80 124 L64 160"></path><rect x="53" y="160" width="14" height="72" rx="5"></rect></svg></div>
+<div style="padding: 0 8px 8px; display: flex; justify-content: space-between; font-weight: 800"><span>Rally Pro 100</span><span>€229</span></div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; gap: 32px; font-size: 14px; color: #4D5A52; flex-wrap: wrap">
+<span><strong style="color: #0B0F0D">Radius</strong> 999 pills · 32 tiles · 28 cards · 20 media · 14 inputs</span>
+<span><strong style="color: #0B0F0D">Spacing</strong> 4 · 8 · 12 · 16 · 24 · 40 · 64 · 112</span>
+<span><strong style="color: #0B0F0D">Motion</strong> lift −6px .35s · ticker 30s · off under reduced motion</span>
+<span><strong style="color: #0B0F0D">Rule</strong> text on accent is always ink #0B0F0D</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D7FF3A","options":["#D7FF3A","#FF8A5C","#7DE3D0"]},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#D7FF3A';
+    const brand = [
+      { name: 'Accent', hex: accent },
+      { name: 'Ink', hex: '#0B0F0D' },
+      { name: 'Court', hex: '#1F5C45' },
+      { name: 'Clay', hex: '#E2643B' },
+      { name: 'Hard', hex: '#2F5FD0' },
+      { name: 'Grass', hex: '#2E7A4E' }
+    ];
+    const mk = (key, name, v) => ({
+      key, name, ...v,
+      swatches: [
+        { name: '--bg', hex: v.bg }, { name: '--surface', hex: v.surface }, { name: '--surface-2', hex: v.surface2 }, { name: '--text', hex: v.text },
+        { name: '--muted', hex: v.muted }, { name: '--line', hex: v.line }, { name: '--panel', hex: v.panel }, { name: '--sale', hex: v.sale }
+      ]
+    });
+    const themes = [
+      mk('light', 'Light', { bg: '#F4F4EF', surface: '#FFFFFF', surface2: '#ECEEE6', text: '#0B0F0D', muted: '#4D5A52', line: '#E2E4DC', panel: '#0B0F0D', sale: '#C24A1F' }),
+      mk('dark', 'Dark', { bg: '#0B0F0D', surface: '#161C19', surface2: '#1E2622', text: '#F1F3EE', muted: '#A3AEA7', line: '#26302B', panel: '#161C19', sale: '#FF8A5C' })
+    ];
+    return { accent, brand, themes };
+  }
+}
+</script>
+</body>
+</html>

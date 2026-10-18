@@ -79,7 +79,7 @@ The site runs on Cloudflare Workers through the [OpenNext adapter](https://openn
 
 ## Design
 
-See [`docs/DESIGN.md`](docs/DESIGN.md) and the design canvas linked there. Update both whenever the UI changes.
+See [`docs/DESIGN.md`](docs/DESIGN.md) and the design canvas linked there; a copy of the canvas files lives in [`design/canvas/`](design/canvas) ([how it's organised](design/README.md)). Update all three whenever the UI changes.
 
 ## Not built yet
 
