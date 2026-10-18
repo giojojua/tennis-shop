@@ -99,6 +99,7 @@ Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, 
 
 ## Changelog
 
+- **v1.9.1 (2026-10-18):** Fixed a light strip behind the header on the home page in light mode (2px on wide screens, about 50px from 641–1240px where the nav wraps). The hero now slides 240px up under the sticky header and pads back down by the same amount, so its dark background always reaches the top, however tall the header is.
 - **v1.9 (2026-10-18):** Nothing is free. Removed free shipping (now a flat €5.90 on every order), the free-shipping progress bar, "Stringing: Free", and "free" from the ticker, hero, floating cards, product perks and racket descriptions. Ticker: Strung to order · Next-day dispatch · Grip size help · 11 top brands. Hero cards: "Strung to order · Any tension" and "Order today · Next-day dispatch".
 - **v1.8 (2026-10-18):** Removed the big wordmark at the bottom of the footer; the footer now ends with the copyright and legal row. The header logo is the only wordmark.
 - **v1.7 (2026-10-18):** The wordmark is now capitalised, **Baseline**, in the header logo and the footer, on the site and the canvas.

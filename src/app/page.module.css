@@ -1,8 +1,11 @@
-/* Hero */
+/* Hero: slides up under the sticky header so its dark background fills the area
+   behind the header pill. Pulling up by more than any header height (and padding
+   back down by the same amount) keeps the content in place and leaves no gap,
+   however tall the header gets when the nav wraps. */
 .hero {
   position: relative;
-  margin-top: -88px;
-  padding-top: 88px;
+  margin-top: -240px;
+  padding-top: 240px;
   overflow: hidden;
   background: var(--ink);
   color: #ffffff;

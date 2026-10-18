@@ -30,6 +30,17 @@ test("brand tiles open the brand page", async ({ page }) => {
   await expect(page.getByRole("status")).toHaveText("42 products");
 });
 
+test("in light mode the dark hero fills the area behind the header at every width", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  // 1440/1280: one-row header · 1100/900/700: nav wraps to a second row, so the header is taller
+  for (const width of [1440, 1280, 1100, 900, 700]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const heroTop = await page.locator("main > section").first().evaluate((el) => el.getBoundingClientRect().top);
+    expect(heroTop, `hero top at ${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("theme toggle switches to dark mode and remembers it", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
