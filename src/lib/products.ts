@@ -64,7 +64,7 @@ const rackets = racketData.rackets.map((r): Product => ({
     ? "A junior racket sized for young players, light and easy to swing."
     : r.preStrung
       ? "Comes pre-strung and ready to play straight out of the box."
-      : "Strung free to your chosen string and tension.",
+      : "Strung to your chosen string and tension.",
   specs: {
     Brand: r.brand,
     Line: r.line,

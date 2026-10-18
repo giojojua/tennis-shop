@@ -13,7 +13,7 @@ test("add a racket with a grip size, then change and remove it in the cart", asy
   const line = page.getByRole("region", { name: "Items" }).locator("article").filter({ has: page.getByRole("link", { name: "Defyer 100", exact: true }) });
   await expect(line).toContainText("Grip L3");
   await expect(line).toContainText("€560");
-  await expect(page.getByText("You’ve unlocked free shipping.")).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Order summary" })).toContainText("€565.90");
 
   await line.getByRole("button", { name: "Decrease quantity" }).click();
   await expect(line).toContainText("€280");
@@ -22,7 +22,7 @@ test("add a racket with a grip size, then change and remove it in the cart", asy
   await expect(page.getByText("Your cart is empty")).toBeVisible();
 });
 
-test("small orders pay shipping until €100", async ({ page }) => {
+test("every order pays €5.90 shipping and nothing is free", async ({ page }) => {
   await page.goto("/product/dunlop-atp-4-ball-can");
   await page.getByRole("button", { name: /Add to cart/ }).click();
   await page.goto("/cart");
@@ -31,7 +31,7 @@ test("small orders pay shipping until €100", async ({ page }) => {
   await expect(summary).toContainText("€12.99");
   await expect(summary).toContainText("€5.90");
   await expect(summary).toContainText("€18.89");
-  await expect(page.getByText("Add €87.01 more for free shipping.")).toBeVisible();
+  await expect(summary).not.toContainText(/free/i);
   await expect(page.locator("body")).not.toContainText("30-day");
 });
 

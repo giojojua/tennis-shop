@@ -37,8 +37,8 @@ describe("catalogue", () => {
     }
   });
 
-  it("never mentions a test drive or trial period", () => {
-    for (const p of products) expect(p.description).not.toMatch(/test.?drive|30.?day|trial/i);
+  it("never mentions a test drive, trial period or anything free", () => {
+    for (const p of products) expect(`${p.description} ${p.spec}`).not.toMatch(/test.?drive|30.?day|trial|\bfree\b/i);
   });
 
   it("marks shoes with gender and court", () => {
