@@ -3,6 +3,12 @@
   // Cloudflare Worker that serves the shop (built by OpenNext: `npm run deploy`).
   "name": "tennis-shop",
   "main": ".open-next/worker.js",
+  // Builds the Worker with OpenNext when it hasn't been built yet. This lets
+  // `wrangler preview` (Cloudflare's branch previews) and `wrangler deploy`
+  // work on their own; after `opennextjs-cloudflare build` it does nothing.
+  "build": {
+    "command": "[ -f .open-next/worker.js ] || npx opennextjs-cloudflare build"
+  },
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
