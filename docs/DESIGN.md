@@ -50,7 +50,7 @@ Modern, energetic sport retail. A dark hero with motion, an optic-yellow accent,
 | H2 | Unbounded | 800 | `clamp(32px, 4.4vw, 60px)` |
 | Body / UI | DM Sans | 400–800 | 15–20px |
 
-Headings use sentence or lower case, never all caps. The wordmark is lowercase **baseline**.
+Headings use sentence or lower case, never all caps. The wordmark is capitalised: **Baseline**.
 
 ## Shape, space and motion
 
@@ -99,6 +99,7 @@ Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, 
 
 ## Changelog
 
+- **v1.7 (2026-10-18):** The wordmark is now capitalised, **Baseline**, in the header logo and the footer, on the site and the canvas.
 - **v1.6.1 (2026-10-16):** The cart summary note is now just "Including VAT", on the site and the canvas.
 - **v1.6 (2026-10-16):** Navigation matched between site and canvas at every width (current category highlighted, 15px nav, tablet nav row on the canvas, bag icon on phones only). Mobile layout from the canvas's Mobile boards: phone header with category swipe row, compact 2-up product cards, filters in a bottom sheet, pinned add-to-cart and checkout bars, swipe rows for Trending and related products, 3-column brand tiles, full-width hero buttons, tighter spacing.
 - **v1.5 (2026-10-15):** Copy clean-up: the hero, its second floating card (now "Free delivery · On orders over €100"), the ticker, racket finder intro, product perks, racket descriptions and the site description were trimmed.
