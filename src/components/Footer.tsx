@@ -32,7 +32,7 @@ export function Footer() {
         <span>© 2026 Baseline Tennis Shop</span>
         <span>Privacy · Terms</span>
       </div>
-      <div aria-hidden="true" className={styles.wordmark}>baseline</div>
+      <div aria-hidden="true" className={styles.wordmark}>Baseline</div>
     </footer>
   );
 }
