@@ -7,7 +7,7 @@ import { ProductMedia } from "./ProductMedia";
 import { QtyStepper } from "./QtyStepper";
 import styles from "./CartView.module.css";
 
-const FREE_SHIPPING = 100;
+/** Flat delivery charge, added to every order. */
 const SHIPPING = 5.9;
 
 export function CartView() {
@@ -23,16 +23,10 @@ export function CartView() {
   }
 
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
-  const shipping = subtotal >= FREE_SHIPPING ? 0 : SHIPPING;
-  const left = FREE_SHIPPING - subtotal;
 
   return (
     <div className={styles.layout}>
       <section aria-label="Items" className={styles.items}>
-        <div className={`card ${styles.shipping}`}>
-          <strong>{left > 0 ? `Add ${eur(left)} more for free shipping.` : "You’ve unlocked free shipping."}</strong>
-          <div className={styles.bar}><span style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING) * 100)}%` }} /></div>
-        </div>
 
         {lines.map((l, index) => (
           <article key={`${l.slug}-${l.option}`} className={`card ${styles.line}`}>
@@ -54,9 +48,8 @@ export function CartView() {
         <h2 id="summary" style={{ margin: 0 }}>Order summary</h2>
         <dl>
           <div><dt>Subtotal</dt><dd>{eur(subtotal)}</dd></div>
-          <div><dt>Stringing</dt><dd>Free</dd></div>
-          <div><dt>Shipping</dt><dd>{shipping ? eur(shipping) : "Free"}</dd></div>
-          <div className={styles.grand}><dt>Total</dt><dd>{eur(subtotal + shipping)}</dd></div>
+          <div><dt>Shipping</dt><dd>{eur(SHIPPING)}</dd></div>
+          <div className={styles.grand}><dt>Total</dt><dd>{eur(subtotal + SHIPPING)}</dd></div>
         </dl>
         <button type="button" className="btn btn-accent">Checkout securely</button>
         <p className="muted" style={{ margin: 0, fontSize: 13, textAlign: "center" }}>Including VAT</p>
@@ -65,7 +58,7 @@ export function CartView() {
       <div className={styles.checkoutBar}>
         <div>
           <small className="muted">Total</small>
-          <strong>{eur(subtotal + shipping)}</strong>
+          <strong>{eur(subtotal + SHIPPING)}</strong>
         </div>
         <button type="button" className="btn btn-accent">Checkout securely</button>
       </div>

@@ -78,7 +78,7 @@ Headings use sentence or lower case, never all caps. The wordmark is capitalised
 | Surface picker | `components/SurfacePicker.tsx` | Clay / Hard / Grass segmented control that recolours the panel |
 | Racket finder | `components/RacketFinder.tsx` | Dark panel, level options |
 | Buttons | `globals.css` | `.btn` + `.btn-accent` / `.btn-solid`; `.chip` for pills (`aria-pressed` / `aria-current` = selected) |
-| Cart | `components/CartView.tsx` | Free-shipping progress (€100), quantity steppers, summary. **Phone:** compact rows (84px thumb · name/total · spec · qty/remove) and the total + Checkout pinned to the bottom |
+| Cart | `components/CartView.tsx` | Quantity steppers and a summary (subtotal, flat €5.90 shipping, total). **Phone:** compact rows (84px thumb · name/total · spec · qty/remove) and the total + Checkout pinned to the bottom |
 
 ## Phone layout (≤640px)
 
@@ -99,11 +99,12 @@ Design boards: the **Mobile** row on the canvas (Home, Category + filter sheet, 
 
 ## Changelog
 
+- **v1.9 (2026-10-18):** Nothing is free. Removed free shipping (now a flat €5.90 on every order), the free-shipping progress bar, "Stringing: Free", and "free" from the ticker, hero, floating cards, product perks and racket descriptions. Ticker: Strung to order · Next-day dispatch · Grip size help · 11 top brands. Hero cards: "Strung to order · Any tension" and "Order today · Next-day dispatch".
 - **v1.8 (2026-10-18):** Removed the big wordmark at the bottom of the footer; the footer now ends with the copyright and legal row. The header logo is the only wordmark.
 - **v1.7 (2026-10-18):** The wordmark is now capitalised, **Baseline**, in the header logo and the footer, on the site and the canvas.
 - **v1.6.1 (2026-10-16):** The cart summary note is now just "Including VAT", on the site and the canvas.
 - **v1.6 (2026-10-16):** Navigation matched between site and canvas at every width (current category highlighted, 15px nav, tablet nav row on the canvas, bag icon on phones only). Mobile layout from the canvas's Mobile boards: phone header with category swipe row, compact 2-up product cards, filters in a bottom sheet, pinned add-to-cart and checkout bars, swipe rows for Trending and related products, 3-column brand tiles, full-width hero buttons, tighter spacing.
-- **v1.5 (2026-10-15):** Copy clean-up: the hero, its second floating card (now "Free delivery · On orders over €100"), the ticker, racket finder intro, product perks, racket descriptions and the site description were trimmed.
+- **v1.5 (2026-10-15):** Copy clean-up: the hero, its second floating card, the ticker, racket finder intro, product perks, racket descriptions and the site description were trimmed.
 - **v1.4 (2026-10-15):** Full catalogue — 350 shoes (Nike, Adidas, Asics, On), 65 ball packs (Wilson, Head, Dunlop), 226 bags and 335 strings (incl. Luxilon). Search: header search box with instant suggestions and a `/search` results page that reuses the product browser. Men/Women filter; brand pages cover every brand.
 - **v1.3 (2026-10-15):** Canvas rebuilt to mirror the code.
 - **v1.2 (2026-10-15):** Real racket catalogue (370 rackets, `src/data/rackets.json`), brand photos on white `tone-photo`, catalogue filters and sorting, brand pages and "Shop by brand" strip.

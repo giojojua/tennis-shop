@@ -35,9 +35,9 @@ test("unknown pages show the not-found page", async ({ page }) => {
   await expect(page.getByText(/could not be found/i)).toBeVisible();
 });
 
-test("nothing on the site mentions a test drive", async ({ page }) => {
-  for (const path of ["/", "/product/wilson-defyer-100", "/cart"]) {
+test("nothing on the site is free or mentions a test drive", async ({ page }) => {
+  for (const path of ["/", "/shop/rackets", "/product/wilson-defyer-100", "/cart"]) {
     await page.goto(path);
-    await expect(page.locator("body")).not.toContainText(/test.?drive|30.?day/i);
+    await expect(page.locator("body")).not.toContainText(/test.?drive|30.?day|\bfree\b/i);
   }
 });

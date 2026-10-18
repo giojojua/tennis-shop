@@ -6,7 +6,7 @@ import { SurfacePicker, type Surface } from "@/components/SurfacePicker";
 import { brandCollections, getCollection, getProduct, toCard, type Kind, type Tone } from "@/lib/products";
 import styles from "./page.module.css";
 
-const ticker = ["Free stringing", "Next-day dispatch", "Grip size help", "Free returns"];
+const ticker = ["Strung to order", "Next-day dispatch", "Grip size help", "11 top brands"];
 
 const tiles: { slug: string; tone: Tone; size?: "big" | "wide"; art?: Kind }[] = [
   { slug: "rackets", tone: "court", size: "big", art: "racket" },
@@ -49,7 +49,7 @@ export default function Home() {
               Own the <em>court.</em>
             </h1>
             <p className={styles.lead}>
-              Rackets, shoes, strings, balls and bags picked by people who play every week. Strung free.
+              Rackets, shoes, strings, balls and bags picked by people who play every week.
             </p>
             <div className={styles.ctas}>
               <Link href="/shop/rackets" className="btn btn-accent">Shop rackets →</Link>
@@ -62,8 +62,8 @@ export default function Home() {
               <path d="M14 26c32 18 32 50 0 68M106 26c-32 18-32 50 0 68" fill="none" stroke="#fff" strokeWidth="4" />
             </svg>
             <span className={styles.racket}><ProductArt kind="racket" /></span>
-            <span className={`${styles.float} ${styles.floatA}`}><small>Strung to order</small>Any tension, free</span>
-            <span className={`${styles.float} ${styles.floatB}`}><small>On orders over €100</small>Free delivery</span>
+            <span className={`${styles.float} ${styles.floatA}`}><small>Strung to order</small>Any tension</span>
+            <span className={`${styles.float} ${styles.floatB}`}><small>Order today</small>Next-day dispatch</span>
           </div>
         </div>
       </section>
