@@ -18,5 +18,12 @@
   // Resizes product photos for next/image (Cloudflare Images)
   "images": {
     "binding": "IMAGES"
+  },
+  // Preview builds (every branch except main) don't inherit bindings,
+  // so the Images binding is repeated here.
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    }
   }
 }
