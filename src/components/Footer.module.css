@@ -66,20 +66,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  padding-block: 48px 0;
+  padding-block: 48px 40px;
   font-size: 13px;
-}
-
-.wordmark {
-  margin: 24px 0 -2.5vw;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 19vw;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--accent);
 }
 
 @media (max-width: 760px) {
@@ -118,6 +106,6 @@
   }
 
   .legal {
-    padding-block: 28px 0;
+    padding-block: 28px 32px;
   }
 }
