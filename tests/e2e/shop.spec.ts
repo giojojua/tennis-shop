@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+
+const prices = (page: import("@playwright/test").Page) =>
+  page.locator("article").evaluateAll((cards) =>
+    cards.map((c) => Number(c.querySelector('[class*="price"]')?.textContent?.replace(/[^\d.]/g, ""))),
+  );
+
+test("brand filter narrows the list", async ({ page }) => {
+  await page.goto("/shop/rackets");
+  await expect(page.getByRole("status")).toHaveText("370 products");
+
+  await page.getByRole("group", { name: "Brand" }).getByRole("button", { name: "Prince" }).click();
+  await expect(page.getByRole("status")).toHaveText("36 products");
+  await expect(page.locator("article")).toHaveCount(24);
+
+  await page.getByRole("group", { name: "Brand" }).getByRole("button", { name: "All brands" }).click();
+  await expect(page.getByRole("status")).toHaveText("370 products");
+});
+
+test("junior filter and men/women filter", async ({ page }) => {
+  await page.goto("/shop/rackets");
+  await page.getByRole("group", { name: "Age" }).getByRole("button", { name: "Junior" }).click();
+  await expect(page.getByRole("status")).toHaveText("106 products");
+
+  await page.goto("/shop/shoes");
+  await page.getByRole("group", { name: "Gender" }).getByRole("button", { name: "Women" }).click();
+  const names = await page.locator("article").evaluateAll((cards) => cards.map((c) => c.textContent ?? ""));
+  expect(names.every((n) => n.includes("Women's"))).toBe(true);
+});
+
+test("sorting by price works both ways", async ({ page }) => {
+  await page.goto("/shop/balls");
+  await page.getByLabel("Sort").selectOption("priceAsc");
+  const up = await prices(page);
+  expect(up).toEqual([...up].sort((a, b) => a - b));
+
+  await page.getByLabel("Sort").selectOption("priceDesc");
+  const down = await prices(page);
+  expect(down).toEqual([...down].sort((a, b) => b - a));
+});
+
+test("show more loads the next 24", async ({ page }) => {
+  await page.goto("/shop/strings");
+  await expect(page.locator("article")).toHaveCount(24);
+  await page.getByRole("button", { name: /Show more/ }).click();
+  await expect(page.locator("article")).toHaveCount(48);
+});

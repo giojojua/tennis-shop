@@ -15,6 +15,8 @@ npm run dev        # http://localhost:3000
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
+| `npm test` | Unit tests (Vitest): catalogue, search, search API, cart, prices |
+| `npm run test:e2e` | Browser tests (Playwright) on desktop and phone sizes; builds and starts the site itself |
 | `npm run preview` | Build for Cloudflare and run it locally in the Workers runtime |
 | `npm run deploy` | Build and deploy to Cloudflare Workers from your machine |
 
@@ -53,6 +55,13 @@ docs/
 - **Photos:** `next/image` loads brand photos from the hosts allowed in `next.config.ts`; any missing or broken photo falls back to the drawn illustration.
 - **Search:** `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
 - **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
+
+## Tests
+
+- **Unit tests** (`tests/unit`, Vitest) check the logic without a browser: the catalogue (counts, brands, unique slugs, prices, spec lines), search (every word must match, word starts, accents/apostrophes, men vs women, synonyms), the `/api/search` route, the cart store (add, merge, 1–9 quantities, remove, saved cart, broken saved data) and price formatting. They run in about 2 seconds.
+- **Browser tests** (`tests/e2e`, Playwright) click through the real site at desktop size (1440px) and phone size (390px): every main page loads without errors or sideways scrolling, header navigation and the current-page highlight, filters, sorting, "Show more", search suggestions with the keyboard, the results page, adding to the cart, quantities, shipping costs, the dark-mode toggle, the phone filter sheet and the pinned bars.
+- **First run:** `npx playwright install chromium` downloads the test browser.
+- **On GitHub:** `.github/workflows/tests.yml` runs lint, unit tests and browser tests on every pull request and on `main`. If browser tests fail, the run has a downloadable report.
 
 ## Hosting (Cloudflare Workers)
 
