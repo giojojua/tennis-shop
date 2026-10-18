@@ -1,0 +1,51 @@
+import { expect, test } from "@playwright/test";
+
+test("phone header: logo, cart, search and swipeable categories", async ({ page }) => {
+  await page.goto("/shop/shoes");
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
+  const rail = page.getByRole("navigation", { name: "Categories" }).first();
+  await expect(rail).toBeVisible();
+  await expect(rail.getByRole("link", { name: "Shoes" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("banner").getByRole("combobox", { name: "Search products" })).toBeVisible();
+});
+
+test("filters open in a bottom sheet", async ({ page }) => {
+  await page.goto("/shop/rackets");
+  await page.getByRole("button", { name: "Filters" }).click();
+
+  const sheet = page.getByRole("dialog", { name: "Filters" });
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Head" }).click();
+  await sheet.getByRole("button", { name: /^Show \d+ products$/ }).click();
+
+  await expect(sheet).toBeHidden();
+  await expect(page.getByRole("status")).toHaveText("137 products");
+  await expect(page.getByRole("button", { name: /Filters/ })).toContainText("1");
+});
+
+test("Escape closes the filter sheet", async ({ page }) => {
+  await page.goto("/shop/shoes");
+  await page.getByRole("button", { name: "Filters" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Filters" })).toBeHidden();
+});
+
+test("product page keeps Add to cart pinned to the bottom", async ({ page }) => {
+  await page.goto("/product/wilson-defyer-100");
+  const add = page.getByRole("button", { name: /Add to cart/ });
+  const box = await add.boundingBox();
+  expect(box!.y + box!.height).toBeGreaterThan(844 - 100);
+
+  await page.mouse.wheel(0, 1500);
+  await expect(add).toBeInViewport();
+  await add.click();
+  await expect(page.getByRole("link", { name: "Cart, 1 items" })).toBeVisible();
+});
+
+test("cart keeps Checkout pinned to the bottom", async ({ page }) => {
+  await page.goto("/product/dunlop-atp-4-ball-can");
+  await page.getByRole("button", { name: /Add to cart/ }).click();
+  await page.goto("/cart");
+  const checkout = page.getByRole("button", { name: "Checkout securely" }).last();
+  await expect(checkout).toBeInViewport();
+});

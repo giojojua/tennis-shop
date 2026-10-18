@@ -8,4 +8,4 @@ Next.js (App Router) + TypeScript tennis shop. CSS Modules + global design token
 - Use the tokens in `src/app/globals.css`. No hard-coded colours in components except the brand constants listed in DESIGN.md.
 - Every new UI must work in both `[data-theme="light"]` and `[data-theme="dark"]`.
 - Keep code minimal: server components by default, and `"use client"` only for interactive leaves. Product data is in `src/lib/products.ts` and cart state in `src/lib/cart.ts`.
-- Before finishing, run `npm run lint` and `npm run build`.
+- Before finishing, run `npm run lint`, `npm test` and `npm run build`; run `npm run test:e2e` for UI changes. Add or update tests in `tests/unit` (logic) or `tests/e2e` (pages) with every change.
