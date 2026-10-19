@@ -9,7 +9,8 @@
       "title": "Cart",
       "w": 1440,
       "x": 4560,
-      "y": 0
+      "y": 0,
+      "page": "en"
     },
     "Main.dc.html": {
       "expand": "fill",
@@ -18,47 +19,53 @@
       "title": "Home",
       "w": 1440,
       "x": 0,
-      "y": 0
+      "y": 0,
+      "page": "en"
     },
     "Mobile-Cart.dc.html": {
       "h": 1800,
       "is_interactive": true,
-      "title": "Mobile \u00b7 Cart",
+      "title": "Mobile · Cart",
       "w": 390,
       "x": 1410,
-      "y": 19680
+      "y": 19680,
+      "page": "en"
     },
     "Mobile-Home.dc.html": {
       "h": 4700,
       "is_interactive": true,
-      "title": "Mobile \u00b7 Home",
+      "title": "Mobile · Home",
       "w": 390,
       "x": 0,
-      "y": 19680
+      "y": 19680,
+      "page": "en"
     },
     "Mobile-Product.dc.html": {
       "h": 2500,
       "is_interactive": true,
-      "title": "Mobile \u00b7 Product",
+      "title": "Mobile · Product",
       "w": 390,
       "x": 940,
-      "y": 19680
+      "y": 19680,
+      "page": "en"
     },
     "Mobile-Search.dc.html": {
       "h": 2000,
       "is_interactive": true,
-      "title": "Mobile \u00b7 Search",
+      "title": "Mobile · Search",
       "w": 390,
       "x": 1880,
-      "y": 19680
+      "y": 19680,
+      "page": "en"
     },
     "Mobile-Shop.dc.html": {
       "h": 2900,
       "is_interactive": true,
-      "title": "Mobile \u00b7 Category + filter sheet",
+      "title": "Mobile · Category + filter sheet",
       "w": 390,
       "x": 470,
-      "y": 19680
+      "y": 19680,
+      "page": "en"
     },
     "Product.dc.html": {
       "expand": "fill",
@@ -67,7 +74,8 @@
       "title": "Product detail",
       "w": 1440,
       "x": 3040,
-      "y": 0
+      "y": 0,
+      "page": "en"
     },
     "Search.dc.html": {
       "expand": "fill",
@@ -76,188 +84,491 @@
       "title": "Search",
       "w": 1440,
       "x": 6080,
-      "y": 0
+      "y": 0,
+      "page": "en"
     },
     "Shop.dc.html": {
       "expand": "fill",
       "h": 2500,
       "is_interactive": true,
-      "title": "Category \u00b7 Rackets",
+      "title": "Category · Rackets",
       "w": 1440,
       "x": 1520,
-      "y": 0
+      "y": 0,
+      "page": "en"
     },
     "Tokens.dc.html": {
       "h": 1240,
-      "title": "Design system \u00b7 light & dark",
+      "title": "Design system · light & dark",
       "w": 1440,
       "x": 7600,
-      "y": 0
+      "y": 0,
+      "page": "en"
     },
     "Desktop-Dark-Home.dc.html": {
       "x": 0,
       "y": 4820,
       "w": 1440,
       "h": 4400,
-      "title": "Home \u00b7 Dark",
+      "title": "Home · Dark",
       "expand": "fill",
-      "is_interactive": true
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Home.dc.html": {
       "x": 0,
       "y": 9640,
       "w": 1024,
       "h": 4600,
-      "title": "Tablet \u00b7 Home",
-      "is_interactive": true
+      "title": "Tablet · Home",
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Dark-Home.dc.html": {
       "x": 0,
       "y": 14660,
       "w": 1024,
       "h": 4600,
-      "title": "Tablet \u00b7 Home \u00b7 Dark",
-      "is_interactive": true
+      "title": "Tablet · Home · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Mobile-Dark-Home.dc.html": {
       "x": 0,
       "y": 24800,
       "w": 390,
       "h": 4700,
-      "title": "Mobile \u00b7 Home \u00b7 Dark",
-      "is_interactive": true
+      "title": "Mobile · Home · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Desktop-Dark-Shop.dc.html": {
       "x": 1520,
       "y": 4820,
       "w": 1440,
       "h": 2500,
-      "title": "Category \u00b7 Rackets \u00b7 Dark",
+      "title": "Category · Rackets · Dark",
       "expand": "fill",
-      "is_interactive": true
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Shop.dc.html": {
       "x": 1104,
       "y": 9640,
       "w": 1024,
       "h": 3300,
-      "title": "Tablet \u00b7 Category \u00b7 Rackets",
-      "is_interactive": true
+      "title": "Tablet · Category · Rackets",
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Dark-Shop.dc.html": {
       "x": 1104,
       "y": 14660,
       "w": 1024,
       "h": 3300,
-      "title": "Tablet \u00b7 Category \u00b7 Rackets \u00b7 Dark",
-      "is_interactive": true
+      "title": "Tablet · Category · Rackets · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Mobile-Dark-Shop.dc.html": {
       "x": 470,
       "y": 24800,
       "w": 390,
       "h": 2900,
-      "title": "Mobile \u00b7 Category \u00b7 Rackets \u00b7 Dark",
-      "is_interactive": true
+      "title": "Mobile · Category · Rackets · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Desktop-Dark-Product.dc.html": {
       "x": 3040,
       "y": 4820,
       "w": 1440,
       "h": 2300,
-      "title": "Product detail \u00b7 Dark",
+      "title": "Product detail · Dark",
       "expand": "fill",
-      "is_interactive": true
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Product.dc.html": {
       "x": 2208,
       "y": 9640,
       "w": 1024,
       "h": 2400,
-      "title": "Tablet \u00b7 Product detail",
-      "is_interactive": true
+      "title": "Tablet · Product detail",
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Dark-Product.dc.html": {
       "x": 2208,
       "y": 14660,
       "w": 1024,
       "h": 2400,
-      "title": "Tablet \u00b7 Product detail \u00b7 Dark",
-      "is_interactive": true
+      "title": "Tablet · Product detail · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Mobile-Dark-Product.dc.html": {
       "x": 940,
       "y": 24800,
       "w": 390,
       "h": 2500,
-      "title": "Mobile \u00b7 Product detail \u00b7 Dark",
-      "is_interactive": true
+      "title": "Mobile · Product detail · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Desktop-Dark-Cart.dc.html": {
       "x": 4560,
       "y": 4820,
       "w": 1440,
       "h": 1600,
-      "title": "Cart \u00b7 Dark",
+      "title": "Cart · Dark",
       "expand": "fill",
-      "is_interactive": true
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Cart.dc.html": {
       "x": 3312,
       "y": 9640,
       "w": 1024,
       "h": 1700,
-      "title": "Tablet \u00b7 Cart",
-      "is_interactive": true
+      "title": "Tablet · Cart",
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Dark-Cart.dc.html": {
       "x": 3312,
       "y": 14660,
       "w": 1024,
       "h": 1700,
-      "title": "Tablet \u00b7 Cart \u00b7 Dark",
-      "is_interactive": true
+      "title": "Tablet · Cart · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Mobile-Dark-Cart.dc.html": {
       "x": 1410,
       "y": 24800,
       "w": 390,
       "h": 1800,
-      "title": "Mobile \u00b7 Cart \u00b7 Dark",
-      "is_interactive": true
+      "title": "Mobile · Cart · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Desktop-Dark-Search.dc.html": {
       "x": 6080,
       "y": 4820,
       "w": 1440,
       "h": 1900,
-      "title": "Search \u00b7 Dark",
+      "title": "Search · Dark",
       "expand": "fill",
-      "is_interactive": true
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Search.dc.html": {
       "x": 4416,
       "y": 9640,
       "w": 1024,
       "h": 2300,
-      "title": "Tablet \u00b7 Search",
-      "is_interactive": true
+      "title": "Tablet · Search",
+      "is_interactive": true,
+      "page": "en"
     },
     "Tablet-Dark-Search.dc.html": {
       "x": 4416,
       "y": 14660,
       "w": 1024,
       "h": 2300,
-      "title": "Tablet \u00b7 Search \u00b7 Dark",
-      "is_interactive": true
+      "title": "Tablet · Search · Dark",
+      "is_interactive": true,
+      "page": "en"
     },
     "Mobile-Dark-Search.dc.html": {
       "x": 1880,
       "y": 24800,
       "w": 390,
       "h": 2000,
-      "title": "Mobile \u00b7 Search \u00b7 Dark",
-      "is_interactive": true
+      "title": "Mobile · Search · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Cart.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "title": "კალათა",
+      "w": 1440,
+      "x": 4560,
+      "y": 0,
+      "page": "ka"
+    },
+    "Ka-Main.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "მთავარი",
+      "w": 1440,
+      "x": 0,
+      "y": 0,
+      "page": "ka"
+    },
+    "Ka-Mobile-Cart.dc.html": {
+      "h": 1800,
+      "is_interactive": true,
+      "title": "მობილური · კალათა",
+      "w": 390,
+      "x": 1410,
+      "y": 19680,
+      "page": "ka"
+    },
+    "Ka-Mobile-Home.dc.html": {
+      "h": 4700,
+      "is_interactive": true,
+      "title": "მობილური · მთავარი",
+      "w": 390,
+      "x": 0,
+      "y": 19680,
+      "page": "ka"
+    },
+    "Ka-Mobile-Product.dc.html": {
+      "h": 2500,
+      "is_interactive": true,
+      "title": "მობილური · პროდუქტი",
+      "w": 390,
+      "x": 940,
+      "y": 19680,
+      "page": "ka"
+    },
+    "Ka-Mobile-Search.dc.html": {
+      "h": 2000,
+      "is_interactive": true,
+      "title": "მობილური · ძიება",
+      "w": 390,
+      "x": 1880,
+      "y": 19680,
+      "page": "ka"
+    },
+    "Ka-Mobile-Shop.dc.html": {
+      "h": 2900,
+      "is_interactive": true,
+      "title": "მობილური · კატეგორია + ფილტრები",
+      "w": 390,
+      "x": 470,
+      "y": 19680,
+      "page": "ka"
+    },
+    "Ka-Product.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "პროდუქტი",
+      "w": 1440,
+      "x": 3040,
+      "y": 0,
+      "page": "ka"
+    },
+    "Ka-Search.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "ძიება",
+      "w": 1440,
+      "x": 6080,
+      "y": 0,
+      "page": "ka"
+    },
+    "Ka-Shop.dc.html": {
+      "expand": "fill",
+      "h": 2500,
+      "is_interactive": true,
+      "title": "კატეგორია · ჩოგნები",
+      "w": 1440,
+      "x": 1520,
+      "y": 0,
+      "page": "ka"
+    },
+    "Ka-Desktop-Dark-Home.dc.html": {
+      "x": 0,
+      "y": 4820,
+      "w": 1440,
+      "h": 4400,
+      "title": "მთავარი · მუქი",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Home.dc.html": {
+      "x": 0,
+      "y": 9640,
+      "w": 1024,
+      "h": 4600,
+      "title": "პლანშეტი · მთავარი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Dark-Home.dc.html": {
+      "x": 0,
+      "y": 14660,
+      "w": 1024,
+      "h": 4600,
+      "title": "პლანშეტი · მთავარი · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Mobile-Dark-Home.dc.html": {
+      "x": 0,
+      "y": 24800,
+      "w": 390,
+      "h": 4700,
+      "title": "მობილური · მთავარი · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Desktop-Dark-Shop.dc.html": {
+      "x": 1520,
+      "y": 4820,
+      "w": 1440,
+      "h": 2500,
+      "title": "კატეგორია · ჩოგნები · მუქი",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Shop.dc.html": {
+      "x": 1104,
+      "y": 9640,
+      "w": 1024,
+      "h": 3300,
+      "title": "პლანშეტი · კატეგორია · ჩოგნები",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Dark-Shop.dc.html": {
+      "x": 1104,
+      "y": 14660,
+      "w": 1024,
+      "h": 3300,
+      "title": "პლანშეტი · კატეგორია · ჩოგნები · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Mobile-Dark-Shop.dc.html": {
+      "x": 470,
+      "y": 24800,
+      "w": 390,
+      "h": 2900,
+      "title": "მობილური · კატეგორია · ჩოგნები · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Desktop-Dark-Product.dc.html": {
+      "x": 3040,
+      "y": 4820,
+      "w": 1440,
+      "h": 2300,
+      "title": "პროდუქტი · მუქი",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Product.dc.html": {
+      "x": 2208,
+      "y": 9640,
+      "w": 1024,
+      "h": 2400,
+      "title": "პლანშეტი · პროდუქტი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Dark-Product.dc.html": {
+      "x": 2208,
+      "y": 14660,
+      "w": 1024,
+      "h": 2400,
+      "title": "პლანშეტი · პროდუქტი · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Mobile-Dark-Product.dc.html": {
+      "x": 940,
+      "y": 24800,
+      "w": 390,
+      "h": 2500,
+      "title": "მობილური · პროდუქტი · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Desktop-Dark-Cart.dc.html": {
+      "x": 4560,
+      "y": 4820,
+      "w": 1440,
+      "h": 1600,
+      "title": "კალათა · მუქი",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Cart.dc.html": {
+      "x": 3312,
+      "y": 9640,
+      "w": 1024,
+      "h": 1700,
+      "title": "პლანშეტი · კალათა",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Dark-Cart.dc.html": {
+      "x": 3312,
+      "y": 14660,
+      "w": 1024,
+      "h": 1700,
+      "title": "პლანშეტი · კალათა · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Mobile-Dark-Cart.dc.html": {
+      "x": 1410,
+      "y": 24800,
+      "w": 390,
+      "h": 1800,
+      "title": "მობილური · კალათა · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Desktop-Dark-Search.dc.html": {
+      "x": 6080,
+      "y": 4820,
+      "w": 1440,
+      "h": 1900,
+      "title": "ძიება · მუქი",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Search.dc.html": {
+      "x": 4416,
+      "y": 9640,
+      "w": 1024,
+      "h": 2300,
+      "title": "პლანშეტი · ძიება",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Tablet-Dark-Search.dc.html": {
+      "x": 4416,
+      "y": 14660,
+      "w": 1024,
+      "h": 2300,
+      "title": "პლანშეტი · ძიება · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Ka-Mobile-Dark-Search.dc.html": {
+      "x": 1880,
+      "y": 24800,
+      "w": 390,
+      "h": 2000,
+      "title": "მობილური · ძიება · მუქი",
+      "is_interactive": true,
+      "page": "ka"
     }
   },
   "createdOnFiles": {
@@ -266,52 +577,109 @@
   },
   "designSystems": [],
   "launch": {
-    "view": "canvas"
+    "view": "canvas",
+    "page": "ka"
   },
   "notes": {
     "flow": {
       "kind": "title1",
       "maxW": 7520,
-      "text": "Desktop \u00b7 1440 px \u00b7 Light \u2014 Home \u2192 Category \u2192 Product \u2192 Cart \u00b7 Search",
+      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search",
       "w": 240,
       "x": 0,
-      "y": -300
+      "y": -300,
+      "page": "en"
     },
     "mobile": {
       "kind": "title1",
       "maxW": 2230,
-      "text": "Mobile \u00b7 390 px \u00b7 Light",
+      "text": "Mobile · 390 px · Light",
       "w": 240,
       "x": 0,
-      "y": 19380
+      "y": 19380,
+      "page": "en"
     },
     "desktopDark": {
       "kind": "title1",
-      "text": "Desktop \u00b7 1440 px \u00b7 Dark",
+      "text": "Desktop · 1440 px · Dark",
       "x": 0,
       "y": 4520,
-      "maxW": 7520
+      "maxW": 7520,
+      "page": "en"
     },
     "tabletLight": {
       "kind": "title1",
-      "text": "Laptop / tablet \u00b7 1024 px \u00b7 Light",
+      "text": "Laptop / tablet · 1024 px · Light",
       "x": 0,
       "y": 9340,
-      "maxW": 5440
+      "maxW": 5440,
+      "page": "en"
     },
     "tabletDark": {
       "kind": "title1",
-      "text": "Laptop / tablet \u00b7 1024 px \u00b7 Dark",
+      "text": "Laptop / tablet · 1024 px · Dark",
       "x": 0,
       "y": 14360,
-      "maxW": 5440
+      "maxW": 5440,
+      "page": "en"
     },
     "mobileDark": {
       "kind": "title1",
-      "text": "Mobile \u00b7 390 px \u00b7 Dark",
+      "text": "Mobile · 390 px · Dark",
       "x": 0,
       "y": 24500,
-      "maxW": 2230
+      "maxW": 2230,
+      "page": "en"
+    },
+    "ka_flow": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება",
+      "w": 240,
+      "x": 0,
+      "y": -300,
+      "page": "ka"
+    },
+    "ka_mobile": {
+      "kind": "title1",
+      "maxW": 2230,
+      "text": "მობილური · 390 px · ღია",
+      "w": 240,
+      "x": 0,
+      "y": 19380,
+      "page": "ka"
+    },
+    "ka_desktopDark": {
+      "kind": "title1",
+      "text": "დესკტოპი · 1440 px · მუქი",
+      "x": 0,
+      "y": 4520,
+      "maxW": 7520,
+      "page": "ka"
+    },
+    "ka_tabletLight": {
+      "kind": "title1",
+      "text": "ლეპტოპი / პლანშეტი · 1024 px · ღია",
+      "x": 0,
+      "y": 9340,
+      "maxW": 5440,
+      "page": "ka"
+    },
+    "ka_tabletDark": {
+      "kind": "title1",
+      "text": "ლეპტოპი / პლანშეტი · 1024 px · მუქი",
+      "x": 0,
+      "y": 14360,
+      "maxW": 5440,
+      "page": "ka"
+    },
+    "ka_mobileDark": {
+      "kind": "title1",
+      "text": "მობილური · 390 px · მუქი",
+      "x": 0,
+      "y": 24500,
+      "maxW": 2230,
+      "page": "ka"
     }
   },
   "order": [
@@ -345,8 +713,47 @@
     "Desktop-Dark-Search.dc.html",
     "Tablet-Search.dc.html",
     "Tablet-Dark-Search.dc.html",
-    "Mobile-Dark-Search.dc.html"
+    "Mobile-Dark-Search.dc.html",
+    "Ka-Main.dc.html",
+    "Ka-Shop.dc.html",
+    "Ka-Product.dc.html",
+    "Ka-Cart.dc.html",
+    "Ka-Search.dc.html",
+    "Ka-Mobile-Home.dc.html",
+    "Ka-Mobile-Shop.dc.html",
+    "Ka-Mobile-Product.dc.html",
+    "Ka-Mobile-Cart.dc.html",
+    "Ka-Mobile-Search.dc.html",
+    "Ka-Desktop-Dark-Home.dc.html",
+    "Ka-Tablet-Home.dc.html",
+    "Ka-Tablet-Dark-Home.dc.html",
+    "Ka-Mobile-Dark-Home.dc.html",
+    "Ka-Desktop-Dark-Shop.dc.html",
+    "Ka-Tablet-Shop.dc.html",
+    "Ka-Tablet-Dark-Shop.dc.html",
+    "Ka-Mobile-Dark-Shop.dc.html",
+    "Ka-Desktop-Dark-Product.dc.html",
+    "Ka-Tablet-Product.dc.html",
+    "Ka-Tablet-Dark-Product.dc.html",
+    "Ka-Mobile-Dark-Product.dc.html",
+    "Ka-Desktop-Dark-Cart.dc.html",
+    "Ka-Tablet-Cart.dc.html",
+    "Ka-Tablet-Dark-Cart.dc.html",
+    "Ka-Mobile-Dark-Cart.dc.html",
+    "Ka-Desktop-Dark-Search.dc.html",
+    "Ka-Tablet-Search.dc.html",
+    "Ka-Tablet-Dark-Search.dc.html",
+    "Ka-Mobile-Dark-Search.dc.html"
   ],
-  "pages": [],
+  "pages": [
+    {
+      "id": "ka",
+      "name": "ქართული (Georgian)"
+    },
+    {
+      "id": "en",
+      "name": "English"
+    }
+  ],
   "title": "Tennis Shop Website Design"
 }
