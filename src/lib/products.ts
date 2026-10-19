@@ -1,4 +1,5 @@
 import ballData from "@/data/balls.json";
+import photoData from "@/data/photos.json";
 import bagData from "@/data/bags.json";
 import racketData from "@/data/rackets.json";
 import shoeData from "@/data/shoes.json";
@@ -45,7 +46,10 @@ const brandTone: Record<string, Tone> = {
   Wilson: "ink", Head: "court", Yonex: "blue", Babolat: "clay", Prince: "soft", Dunlop: "ink",
   Luxilon: "clay", Nike: "ink", Adidas: "soft", Asics: "blue", On: "court",
 };
-const tone = (brand: string, image?: string | null): Tone => (image ? "photo" : (brandTone[brand] ?? "soft"));
+// Photos are files in public/products/, listed in src/data/photos.json (see scripts/photos).
+const photos: Record<string, { src: string }> = photoData;
+const photo = (id: string) => photos[id]?.src;
+const tone = (brand: string, id: string): Tone => (photo(id) ? "photo" : (brandTone[brand] ?? "soft"));
 const spec = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" · ");
 
 const rackets = racketData.rackets.map((r): Product => ({
@@ -57,8 +61,8 @@ const rackets = racketData.rackets.map((r): Product => ({
   junior: r.category === "junior",
   spec: spec(r.brand, r.category === "junior" && "Junior", r.preStrung && "Pre-strung"),
   price: r.price,
-  image: r.image ?? undefined,
-  tone: tone(r.brand, r.image),
+  image: photo(r.id),
+  tone: tone(r.brand, r.id),
   colors: [],
   description: r.category === "junior"
     ? "A junior racket sized for young players, light and easy to swing."
@@ -82,7 +86,8 @@ const shoes = shoeData.shoes.map((s): Product => ({
   gender: s.gender as Product["gender"],
   spec: spec(s.brand, s.surface),
   price: s.price,
-  tone: tone(s.brand),
+  image: photo(s.id),
+  tone: tone(s.brand, s.id),
   colors: [],
   description: `${s.brand} ${s.line} for ${s.gender.toLowerCase()}${s.surface ? `, with a ${s.surface.toLowerCase()} outsole` : ""}. Colour: ${s.colour}.`,
   specs: { Brand: s.brand, Model: s.line, For: s.gender, Court: s.surface ?? "Lifestyle", Colour: s.colour },
@@ -107,7 +112,8 @@ const balls = ballData.balls.map((b): Product => {
     junior: b.junior,
     spec: spec(b.brand, count > 0 && `${count} balls`, b.junior && "Junior"),
     price: b.price,
-    tone: tone(b.brand),
+    image: photo(b.id),
+    tone: tone(b.brand, b.id),
     colors: [],
     description: b.junior
       ? "Low-compression balls that bounce slower and lower, for young players on smaller courts."
@@ -127,7 +133,8 @@ const bags = bagData.bags.map((b): Product => {
     junior: b.junior,
     spec: spec(b.brand, holds ? `Holds ${holds} rackets` : /backpack|racqpack/i.test(b.name) && "Backpack"),
     price: b.price,
-    tone: tone(b.brand),
+    image: photo(b.id),
+    tone: tone(b.brand, b.id),
     colors: [],
     description: holds
       ? `Carries up to ${holds} rackets, with room for shoes, balls and the rest of your kit.`
@@ -146,7 +153,8 @@ const strings = stringData.strings.map((s): Product => ({
   line: s.line,
   spec: spec(s.brand, s.gauge, s.pack),
   price: s.price,
-  tone: tone(s.brand),
+  image: photo(s.id),
+  tone: tone(s.brand, s.id),
   colors: [],
   description: s.pack === "Set"
     ? "One set — enough to string a single racket."
