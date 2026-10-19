@@ -5,7 +5,7 @@ name: Product photos
 # Claude's sandbox, so this runs here.
 on:
   push:
-    branches: ["photos/**", product-photos]
+    branches-ignore: [main]
     paths: ["scripts/photos/**", ".github/workflows/photos.yml"]
   workflow_dispatch:
 

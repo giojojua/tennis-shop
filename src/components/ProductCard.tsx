@@ -12,7 +12,7 @@ export function ProductCard({ product: p }: { product: CardProduct }) {
     <article className={`card lift ${styles.card}`}>
       <div className={styles.top}>
         <Link href={href} className={`${styles.media} tone-${p.tone}`} aria-label={p.name}>
-          <ProductMedia kind={p.kind} image={p.image} alt={p.name} sizes="300px" />
+          <ProductMedia kind={p.kind} image={p.image} alt={p.name} sizes="300px" paint={p.swatch?.[0]} />
         </Link>
         {p.badge && <span className={styles.badge}>{p.badge}</span>}
         <QuickAdd item={toCartItem(p)} />

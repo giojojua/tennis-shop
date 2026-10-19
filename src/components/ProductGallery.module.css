@@ -1,0 +1,261 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.stageButton {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  touch-action: pan-y; /* let the page scroll; sideways swipes change photo */
+}
+
+.photo {
+  object-fit: contain;
+  padding: 8%;
+  user-select: none;
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.zoomHint,
+.arrow,
+.round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgb(0 0 0 / 0.1);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.zoomHint {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.prev {
+  left: 16px;
+}
+
+.next {
+  right: 16px;
+}
+
+.stage:hover .arrow,
+.arrow:focus-visible {
+  opacity: 1;
+}
+
+.dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  translate: -50% 0;
+  display: none;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.dots .dotOn {
+  background: var(--ink);
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.thumb {
+  position: relative;
+  flex: 0 0 76px;
+  height: 76px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumb .photo {
+  padding: 10%;
+}
+
+.thumb[aria-pressed="true"] {
+  border-color: var(--text);
+}
+
+/* Full-screen viewer (photos sit on white in both themes) */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.viewer::backdrop {
+  background: rgb(11 15 13 / 0.6);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.count {
+  margin-right: auto;
+  font-weight: 800;
+}
+
+.round {
+  cursor: pointer;
+}
+
+.round[aria-pressed="true"] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.view {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: none;
+}
+
+.view[data-zoomed] {
+  cursor: zoom-out;
+}
+
+.zoomer {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.25s ease;
+}
+
+.view[data-zoomed] .zoomer {
+  transition: transform 0.25s ease, transform-origin 0.08s linear;
+}
+
+.view .photo {
+  padding: 2% 6%;
+}
+
+.viewPrev,
+.viewNext {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.viewPrev {
+  left: 20px;
+}
+
+.viewNext {
+  right: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoomer,
+  .view[data-zoomed] .zoomer {
+    transition: none;
+  }
+}
+
+/* Phone (≤640px): swipe the photo, dots instead of arrows */
+@media (max-width: 640px) {
+  .stage {
+    border-radius: 28px;
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  .dots {
+    display: flex;
+    bottom: 22px;
+  }
+
+  .zoomHint {
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .thumb {
+    flex-basis: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+
+  .bar {
+    padding: 12px 14px;
+  }
+
+  .viewPrev,
+  .viewNext {
+    top: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    translate: none;
+  }
+}

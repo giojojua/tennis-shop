@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Baseline — Wilson Defyer 100 (mobile)</title>
+<title>Baseline — Wilson Team 6 Pack (mobile)</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -20,6 +20,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 .chip{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
 .chip-dark{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#D9DED9}
 .rail{scrollbar-width:none;scroll-snap-type:x mandatory}.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+.round{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(0,0,0,.1);border-radius:999px;background:#FFFFFF;color:#0B0F0D;cursor:pointer}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tone-court{background:#1F5C45}.tone-clay{background:#E2643B;color:#0B0F0D}.tone-ink{background:#161C19;color:#FFFFFF}.tone-soft{background:var(--surface-2);color:var(--text)}.tone-blue{background:#2F5FD0;color:#FFFFFF}.tone-photo{background:#FFFFFF;color:#0B0F0D}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -59,21 +60,28 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </nav>
 </header>
 <main style="flex: 1; padding: 12px 0 40px">
-<nav aria-label="Breadcrumb" style="padding: 0 16px; font-size: 13px; color: var(--muted)"><a href="Mobile-Home.dc.html" style="color: var(--muted)">Home</a> / <a href="Mobile-Shop.dc.html" style="color: var(--muted)">Wilson</a> / Defyer 100</nav>
-<div style="position: relative; margin: 14px 16px 0; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 28px; background: #FFFFFF; color: #0B0F0D"><svg viewBox="0 0 120 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="height: 70%; transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60" stroke-width="7"></ellipse><path d="M30 36v72M45 22v100M60 18v108M75 22v100M90 36v72M33 32h54M23 52h74M20 72h80M23 92h74M33 112h54" stroke-width="2" opacity="0.6"></path><path d="M40 124l16 36M80 124l-16 36" stroke-width="7"></path><rect x="53" y="160" width="14" height="72" rx="5" stroke-width="7"></rect></svg></div>
+<nav aria-label="Breadcrumb" style="padding: 0 16px; font-size: 13px; color: var(--muted)"><a href="Mobile-Home.dc.html" style="color: var(--muted)">Home</a> / <a href="Mobile-Shop.dc.html" style="color: var(--muted)">Wilson</a> / Team 6 Pack {{colour}}</nav>
+<div style="position: relative; margin: 14px 16px 0; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: #FFFFFF; color: #0B0F0D">
+<button type="button" onClick="{{openViewer}}" aria-label="Zoom: Wilson Team 6 Pack {{colour}}, photo {{photoNo}} of {{photoCount}}" style="position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: zoom-in"><img src="{{photo}}" alt="Wilson Team 6 Pack {{colour}}, photo {{photoNo}} of {{photoCount}}" style="width: 100%; height: 100%; padding: 8%; object-fit: contain; display: block"></button>
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: none"><sc-for list="{{thumbs}}" as="t" hint-placeholder-count="2"><span style="width: 7px; height: 7px; border-radius: 999px; background: {{t.dot}}"></span></sc-for></span>
+<span class="round" aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; pointer-events: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M8 11h6M11 8v6M20 20l-4-4"></path></svg></span>
+</div>
+<div role="group" aria-label="Photos" class="rail" style="display: flex; gap: 10px; padding: 12px 16px 0; overflow-x: auto">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="2"><button type="button" aria-label="Show photo {{t.no}} of {{photoCount}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="flex: none; width: 64px; height: 64px; padding: 0; border: 2px solid {{t.border}}; border-radius: 14px; overflow: hidden; background: #FFFFFF; cursor: pointer"><img src="{{t.src}}" alt="" style="width: 100%; height: 100%; padding: 10%; object-fit: contain; display: block"></button></sc-for>
+</div>
 
 <div style="display: flex; flex-direction: column; gap: 16px; padding: 22px 16px 0">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<span style="color: var(--muted)">Wilson · Adult</span>
-<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -0.04em">Defyer 100</h1>
-<p style="margin: 0; font-size: 24px; font-weight: 800">€280</p>
+<span style="color: var(--muted)">Wilson · Holds 6 rackets</span>
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -0.04em">Team 6 Pack {{colour}}</h1>
+<p style="margin: 0; font-size: 24px; font-weight: 800">€75</p>
 </div>
-<p style="margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6">Strung to your chosen string and tension.</p>
-<div role="group" aria-labelledby="grip-label" style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center"><strong id="grip-label">Grip size</strong><a href="Mobile-Home.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: underline">Size guide</a></div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{grips}}" as="g" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}" style="justify-content: center; padding: 0; background: {{g.bg}}; color: {{g.fg}}; border-color: {{g.border}}">{{g.label}}</button></sc-for>
-</div>
+<p style="margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6">Carries up to 6 rackets, with room for shoes, balls and the rest of your kit.</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0"><strong>Colour</strong> <span style="color: var(--muted)">{{colour}}</span></p>
+<ul aria-label="Colours" class="rail" style="display: flex; gap: 8px; margin: 0 -16px; padding: 2px 16px 4px; list-style: none; overflow-x: auto">
+<sc-for list="{{colourOptions}}" as="c" hint-placeholder-count="2"><li style="flex: none"><a href="Mobile-Product.dc.html" onClick="{{c.pick}}" aria-label="{{c.name}}" aria-current="{{c.current}}" title="{{c.name}}" style="display: block; width: 52px; height: 52px; border: 2px solid {{c.border}}; border-radius: 14px; overflow: hidden; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--surface)"><img src="{{c.src}}" alt="" style="width: 100%; height: 100%; padding: 10%; object-fit: contain; display: block"></a></li></sc-for>
+</ul>
 </div>
 <ul style="display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 18px; list-style: none; border-radius: 22px; border: 1px solid var(--line); background: var(--surface)">
 <li>✓ Strung by hand to your tension</li>
@@ -88,12 +96,12 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </div>
 
 <section aria-labelledby="related" style="padding-top: 32px">
-<h2 id="related" style="margin: 0 0 16px; padding: 0 16px; font-family: 'Unbounded', sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: 26px; line-height: 1">More Wilson Defyer</h2>
+<h2 id="related" style="margin: 0 0 16px; padding: 0 16px; font-family: 'Unbounded', sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: 26px; line-height: 1">Complete the kit</h2>
 <div class="rail" style="display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 12px; overflow-x: auto; padding: 4px 16px 8px">
-<sc-for list="{{related}}" as="p" hint-placeholder-count="3">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="4">
 <article style="display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 6px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface)">
 <div style="position: relative">
-<a href="Mobile-Product.dc.html" class="{{p.toneClass}}" aria-label="{{p.name}}" style="height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px"><sc-if value="{{p.isRacket}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 120 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="height: 70%; transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60" stroke-width="7"></ellipse><path d="M30 36v72M45 22v100M60 18v108M75 22v100M90 36v72M33 32h54M23 52h74M20 72h80M23 92h74M33 112h54" stroke-width="2" opacity="0.6"></path><path d="M40 124l16 36M80 124l-16 36" stroke-width="7"></path><rect x="53" y="160" width="14" height="72" rx="5" stroke-width="7"></rect></svg></sc-if><sc-if value="{{p.isShoe}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="width: 72%; transform: rotate(-10deg)"><path d="M12 72c0-18 16-28 36-32l24-10c12 16 34 22 60 26 14 2 18 10 16 20H12z" fill="var(--bg)"></path><path d="M12 76h136l-2 10H14z" fill="currentColor"></path><path d="M66 38l8 12M76 34l8 14M86 36l6 14" stroke-width="3.5"></path></svg></sc-if><sc-if value="{{p.isBall}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 180 120" aria-hidden="true" style="width: 72%"><circle cx="52" cy="66" r="40" fill="{{accent}}"></circle><path d="M20 40c22 14 22 38 0 52M84 40c-22 14-22 38 0 52" fill="none" stroke="#FFFFFF" stroke-width="4"></path><circle cx="128" cy="58" r="40" fill="{{accent}}"></circle><path d="M96 32c22 14 22 38 0 52M160 32c-22 14-22 38 0 52" fill="none" stroke="#FFFFFF" stroke-width="4"></path></svg></sc-if><sc-if value="{{p.isString}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" style="width: 55%"><circle cx="60" cy="60" r="48"></circle><circle cx="60" cy="60" r="38"></circle><circle cx="60" cy="60" r="28"></circle><circle cx="60" cy="60" r="12" stroke-width="6"></circle></svg></sc-if><sc-if value="{{p.isBag}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" style="width: 70%"><rect x="14" y="30" width="132" height="60" rx="28"></rect><path d="M54 30c0-18 52-18 52 0M40 60h80"></path></svg></sc-if></a>
+<a href="Mobile-Product.dc.html" class="{{p.toneClass}}" aria-label="{{p.name}}" style="height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px"><sc-if value="{{p.hasPhoto}}" hint-placeholder-val="{{ true }}"><img src="{{p.src}}" alt="" style="width: 100%; height: 100%; padding: 8%; object-fit: contain; display: block"></sc-if><sc-if value="{{p.isRacket}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 120 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="height: 70%; transform: rotate(-22deg)"><ellipse cx="60" cy="72" rx="46" ry="60" stroke-width="7"></ellipse><path d="M30 36v72M45 22v100M60 18v108M75 22v100M90 36v72M33 32h54M23 52h74M20 72h80M23 92h74M33 112h54" stroke-width="2" opacity="0.6"></path><path d="M40 124l16 36M80 124l-16 36" stroke-width="7"></path><rect x="53" y="160" width="14" height="72" rx="5" stroke-width="7"></rect></svg></sc-if><sc-if value="{{p.isShoe}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="width: 72%; transform: rotate(-10deg)"><path d="M12 72c0-18 16-28 36-32l24-10c12 16 34 22 60 26 14 2 18 10 16 20H12z" fill="var(--bg)"></path><path d="M12 76h136l-2 10H14z" fill="currentColor"></path><path d="M66 38l8 12M76 34l8 14M86 36l6 14" stroke-width="3.5"></path></svg></sc-if><sc-if value="{{p.isBall}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 180 120" aria-hidden="true" style="width: 72%"><circle cx="52" cy="66" r="40" fill="{{accent}}"></circle><path d="M20 40c22 14 22 38 0 52M84 40c-22 14-22 38 0 52" fill="none" stroke="#FFFFFF" stroke-width="4"></path><circle cx="128" cy="58" r="40" fill="{{accent}}"></circle><path d="M96 32c22 14 22 38 0 52M160 32c-22 14-22 38 0 52" fill="none" stroke="#FFFFFF" stroke-width="4"></path></svg></sc-if><sc-if value="{{p.isString}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" style="width: 55%"><circle cx="60" cy="60" r="48"></circle><circle cx="60" cy="60" r="38"></circle><circle cx="60" cy="60" r="28"></circle><circle cx="60" cy="60" r="12" stroke-width="6"></circle></svg></sc-if><sc-if value="{{p.isBag}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" style="width: 70%"><rect x="14" y="30" width="132" height="60" rx="28"></rect><path d="M54 30c0-18 52-18 52 0M40 60h80"></path></svg></sc-if></a>
 <button type="button" onClick="{{p.add}}" aria-label="Add {{p.name}} to cart" style="position: absolute; right: 8px; bottom: 8px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: {{p.btnBg}}; color: {{p.btnFg}}; cursor: pointer; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg></button>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 6px 8px">
@@ -105,6 +113,20 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </sc-for>
 </div>
 </section>
+<sc-if value="{{viewerOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Wilson Team 6 Pack {{colour}} photos" style="position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #FFFFFF; color: #0B0F0D">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px">
+<span style="margin-right: auto; font-weight: 800">{{photoNo}} / {{photoCount}}</span>
+<button type="button" class="round" onClick="{{toggleZoom}}" aria-pressed="{{zoomPressed}}" aria-label="{{zoomLabel}}" style="background: {{zoomBg}}; color: {{zoomFg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="{{zoomIcon}}"></path></svg></button>
+<button type="button" class="round" onClick="{{closeViewer}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="position: relative; overflow: hidden">
+<button type="button" onClick="{{toggleZoom}}" aria-label="{{zoomLabel}}" style="position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: {{zoomCursor}}"><img src="{{photo}}" alt="" style="width: 100%; height: 100%; padding: 2% 6%; object-fit: contain; display: block; transform: scale({{zoomScale}}); transform-origin: 55% 45%; transition: transform .25s ease"></button>
+<button type="button" class="round" onClick="{{prevPhoto}}" aria-label="Previous photo" style="position: absolute; left: 20px; bottom: 20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="round" onClick="{{nextPhoto}}" aria-label="Next photo" style="position: absolute; right: 20px; bottom: 20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+</sc-if>
 </main>
 <footer style="overflow: hidden; background: #0B0F0D; color: #B9C2BC">
 <div style="display: flex; flex-direction: column; gap: 32px; padding: 48px 20px 32px">
@@ -126,7 +148,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </footer>
 
 <div style="position: sticky; bottom: 0; z-index: 30; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 -16px 40px -24px rgba(0,0,0,0.45)">
-<sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 14px">Added Defyer 100 · Grip {{grip}}. <a href="Mobile-Cart.dc.html" style="font-weight: 800; text-decoration: underline">View cart →</a></p></sc-if>
+<sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 14px">Added Team 6 Pack {{colour}}. <a href="Mobile-Cart.dc.html" style="font-weight: 800; text-decoration: underline">View cart →</a></p></sc-if>
 <div style="display: flex; gap: 10px">
 <div role="group" aria-label="Quantity" style="display: flex; align-items: center; height: 54px; border: 1.5px solid var(--line); border-radius: 999px">
 <button type="button" aria-label="Decrease quantity" onClick="{{dec}}" style="width: 44px; height: 100%; border: 0; background: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
@@ -142,7 +164,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { dark: null, added: [], grip: 'L2', qty: 1, justAdded: false, inCart: 0 };
+    this.state = { dark: null, added: [], colour: 'Navy', photo: 0, viewer: false, zoomed: false, qty: 1, justAdded: false, inCart: 0 };
   }
 
   base() {
@@ -159,7 +181,8 @@ class Component extends DCLogic {
       ...p,
       toneClass: 'tone-' + p.tone,
       priceLabel: this.eur(p.price),
-      isRacket: k === 'racket', isShoe: k === 'shoe', isBall: k === 'ball', isString: k === 'string', isBag: k === 'bag',
+      hasPhoto: !!p.src,
+      isRacket: k === 'racket' && !p.src, isShoe: k === 'shoe', isBall: k === 'ball', isString: k === 'string', isBag: k === 'bag',
       btnBg: added ? accent : '#0B0F0D', btnFg: added ? '#0B0F0D' : '#FFFFFF',
       icon: added ? 'M5 12l4 4L19 6' : 'M12 5v14M5 12h14',
       add: () => { if (!added) this.setState({ added: this.state.added.concat(p.name) }); }
@@ -168,20 +191,46 @@ class Component extends DCLogic {
 
   renderVals() {
     const b = this.base();
-    const { grip, qty } = this.state;
-    const grips = ['L1', 'L2', 'L3', 'L4'].map((g) => ({ label: g, ...this.chip(g === grip), pick: () => this.setState({ grip: g }) }));
+    const { colour, photo, viewer, zoomed, qty } = this.state;
+    const photos = {
+      Navy: ['/_blob/1d7d5827a7d4421246ca0a3d216af69e', '/_blob/473780ed95e26eba2050ce5bdce5fd7d'],
+      Oatmilk: ['/_blob/41f5142936df4e5afb29057111b1a547', '/_blob/b8b1e6f475ccca2df8c0f75e0172eaa7']
+    };
+    const list = photos[colour];
+    const go = (i) => this.setState({ photo: (i + list.length) % list.length, zoomed: false });
     const related = [
-      { name: 'Defyer 98 Pro', price: 290 }, { name: 'Defyer 100L', price: 250 }, { name: 'Defyer 100 UL', price: 240 }
+      { name: 'Blade 98 16x19 v10 Fall Layers 2026', price: 290, src: '/_blob/7bd89a3e556f0fa2e1fd37fdb27d7b07' },
+      { name: 'Blade 100L v10 Fall Layers 2026', price: 250, src: '/_blob/503c53d99606a6ae8138646265a6f215' },
+      { name: 'Blade 100 v10 US Open 2026', price: 250, src: '/_blob/f867865c9b02554e4387bd297de8b69e' },
+      { name: 'Blade 98 16x19 v10 US Open 2026', price: 290, src: '/_blob/727ead15cfebf246e5ca4add92ebfe8b' }
     ].map((p) => this.toCard({ ...p, spec: 'Wilson', tone: 'photo', kind: 'racket' }, b.accent));
     return {
-      ...b, grips, grip, qty, related,
-      lineTotal: this.eur(280 * qty),
+      ...b, qty, related, colour,
+      photo: list[photo], photoNo: photo + 1, photoCount: list.length,
+      prevPhoto: () => go(photo - 1),
+      nextPhoto: () => go(photo + 1),
+      thumbs: list.map((src, i) => ({ src, no: i + 1, pressed: i === photo ? 'true' : 'false', border: i === photo ? 'var(--text)' : 'var(--line)', dot: i === photo ? '#0B0F0D' : 'rgba(0,0,0,0.2)', pick: () => go(i) })),
+      colourOptions: Object.keys(photos).map((name) => ({
+        name, src: photos[name][0], current: name === colour ? 'true' : 'false', border: name === colour ? 'var(--text)' : 'var(--line)',
+        pick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ colour: name, photo: 0, zoomed: false }); }
+      })),
+      viewerOpen: viewer,
+      openViewer: () => this.setState({ viewer: true, zoomed: false }),
+      closeViewer: () => this.setState({ viewer: false, zoomed: false }),
+      toggleZoom: () => this.setState({ zoomed: !zoomed }),
+      zoomScale: zoomed ? 2.5 : 1,
+      zoomPressed: zoomed ? 'true' : 'false',
+      zoomLabel: zoomed ? 'Zoom out' : 'Zoom in',
+      zoomIcon: zoomed ? 'M8 11h6M20 20l-4-4' : 'M8 11h6M11 8v6M20 20l-4-4',
+      zoomBg: zoomed ? '#0B0F0D' : '#FFFFFF', zoomFg: zoomed ? '#FFFFFF' : '#0B0F0D',
+      zoomCursor: zoomed ? 'zoom-out' : 'zoom-in',
+      lineTotal: this.eur(75 * qty),
       inc: () => this.setState({ qty: Math.min(9, qty + 1) }),
       dec: () => this.setState({ qty: Math.max(1, qty - 1) }),
       add: () => this.setState({ justAdded: true, inCart: this.state.inCart + qty }),
       added: this.state.justAdded,
       cartCount: this.state.inCart + this.state.added.length,
-      specs: [{ k: 'Brand', v: 'Wilson' }, { k: 'Line', v: 'Defyer' }, { k: 'Category', v: 'Adult' }, { k: 'Strung', v: 'Strung to order' }]
+      specs: [{ k: 'Brand', v: 'Wilson' }, { k: 'Rackets', v: '6' }]
     };
   }
 }

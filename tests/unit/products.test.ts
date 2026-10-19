@@ -99,3 +99,42 @@ describe("toCard", () => {
     expect(card).toMatchObject({ slug: "wilson-defyer-100", name: "Defyer 100", price: 280, kind: "racket" });
   });
 });
+
+describe("colours", () => {
+  it("groups each shoe model's colourways and points every option at a real product", () => {
+    const shoe = getProduct("nike-men-s-zoom-vapor-12-hc-magnolia")!;
+    expect(shoe.colour).toBe("Magnolia");
+    expect(shoe.colours!.length).toBeGreaterThan(1);
+    for (const o of shoe.colours!) {
+      const p = getProduct(o.slug)!;
+      expect(p.line).toBe(shoe.line);
+      expect(p.gender).toBe(shoe.gender);
+      expect(p.colours).toBe(shoe.colours);
+      expect(o.name).toBe(p.colour);
+      expect(o.image).toBe(p.image);
+    }
+  });
+
+  it("groups bags that differ only by the colour at the end of the name", () => {
+    const navy = getProduct("wilson-team-6-pack-navy")!;
+    expect(navy.colours!.map((o) => o.name)).toEqual(["Navy", "Oatmilk"]);
+    expect(getProduct("wilson-team-6-pack-oatmilk")!.colours).toBe(navy.colours);
+  });
+
+  it("gives every colour a swatch", () => {
+    for (const p of products.filter((p) => p.colour)) {
+      expect(p.swatch!.length).toBeGreaterThan(0);
+      for (const c of p.swatch!) expect(c).toMatch(/^#[0-9a-f]{6}$/);
+    }
+  });
+
+  it("doesn't offer a colour choice for single products", () => {
+    expect(getProduct("wilson-blade-98-16x19-v10")!.colours).toBeUndefined();
+  });
+
+  it("keeps photo lists and colour options off product cards", () => {
+    const card = toCard(getProduct("wilson-team-6-pack-navy")!);
+    expect(card).not.toHaveProperty("images");
+    expect(card).not.toHaveProperty("colours");
+  });
+});

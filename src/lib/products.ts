@@ -4,6 +4,7 @@ import bagData from "@/data/bags.json";
 import racketData from "@/data/rackets.json";
 import shoeData from "@/data/shoes.json";
 import stringData from "@/data/strings.json";
+import { swatch, trailingColour } from "./colours";
 
 // Server-side catalogue. Client components should only `import type` from here
 // so the product JSON never ships to the browser.
@@ -26,14 +27,24 @@ export type Product = {
   line?: string;
   junior?: boolean;
   gender?: "Men" | "Women";
+  /** First photo, used on cards and in the cart. */
   image?: string;
+  /** Every photo of this colourway (empty when there's none). */
+  images: string[];
+  /** Colour name, e.g. "White/Volt Energy", and its swatch colours. */
+  colour?: string;
+  swatch?: string[];
+  /** The same model in each colour it comes in (this one included). */
+  colours?: ColourOption[];
   specs?: Record<string, string>;
 };
 
+export type ColourOption = { slug: string; name: string; swatch: string[]; image?: string };
+
 /** The fields a product card needs — what list pages send to the browser. */
-export type CardProduct = Omit<Product, "description" | "specs" | "line">;
+export type CardProduct = Omit<Product, "description" | "specs" | "line" | "images" | "colour" | "colours">;
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const toCard = ({ description, specs, line, ...card }: Product): CardProduct => card;
+export const toCard = ({ description, specs, line, images, colour, colours, ...card }: Product): CardProduct => card;
 
 export type Collection = {
   slug: string;
@@ -47,8 +58,9 @@ const brandTone: Record<string, Tone> = {
   Luxilon: "clay", Nike: "ink", Adidas: "soft", Asics: "blue", On: "court",
 };
 // Photos are files in public/products/, listed in src/data/photos.json (see scripts/photos).
-const photos: Record<string, { src: string }> = photoData;
-const photo = (id: string) => photos[id]?.src;
+const photos: Record<string, { images: string[] }> = photoData;
+const photo = (id: string) => photos[id]?.images[0];
+const gallery = (id: string) => photos[id]?.images ?? [];
 const tone = (brand: string, id: string): Tone => (photo(id) ? "photo" : (brandTone[brand] ?? "soft"));
 const spec = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" · ");
 
@@ -62,6 +74,7 @@ const rackets = racketData.rackets.map((r): Product => ({
   spec: spec(r.brand, r.category === "junior" && "Junior", r.preStrung && "Pre-strung"),
   price: r.price,
   image: photo(r.id),
+  images: gallery(r.id),
   tone: tone(r.brand, r.id),
   colors: [],
   description: r.category === "junior"
@@ -87,8 +100,10 @@ const shoes = shoeData.shoes.map((s): Product => ({
   spec: spec(s.brand, s.surface),
   price: s.price,
   image: photo(s.id),
+  images: gallery(s.id),
   tone: tone(s.brand, s.id),
   colors: [],
+  colour: s.colour,
   description: `${s.brand} ${s.line} for ${s.gender.toLowerCase()}${s.surface ? `, with a ${s.surface.toLowerCase()} outsole` : ""}. Colour: ${s.colour}.`,
   specs: { Brand: s.brand, Model: s.line, For: s.gender, Court: s.surface ?? "Lifestyle", Colour: s.colour },
 }));
@@ -113,6 +128,7 @@ const balls = ballData.balls.map((b): Product => {
     spec: spec(b.brand, count > 0 && `${count} balls`, b.junior && "Junior"),
     price: b.price,
     image: photo(b.id),
+    images: gallery(b.id),
     tone: tone(b.brand, b.id),
     colors: [],
     description: b.junior
@@ -134,6 +150,7 @@ const bags = bagData.bags.map((b): Product => {
     spec: spec(b.brand, holds ? `Holds ${holds} rackets` : /backpack|racqpack/i.test(b.name) && "Backpack"),
     price: b.price,
     image: photo(b.id),
+    images: gallery(b.id),
     tone: tone(b.brand, b.id),
     colors: [],
     description: holds
@@ -154,6 +171,7 @@ const strings = stringData.strings.map((s): Product => ({
   spec: spec(s.brand, s.gauge, s.pack),
   price: s.price,
   image: photo(s.id),
+  images: gallery(s.id),
   tone: tone(s.brand, s.id),
   colors: [],
   description: s.pack === "Set"
@@ -163,6 +181,35 @@ const strings = stringData.strings.map((s): Product => ({
 }));
 
 export const products: Product[] = [...rackets, ...shoes, ...balls, ...strings, ...bags];
+
+// Colourways of the same model become one set of colour options.
+// Shoes carry their colour; bags and strings only when it ends the name ("Team 6 Pack Navy").
+const families = new Map<string, Product[]>();
+for (const p of products) {
+  let key: string | undefined;
+  if (p.kind === "shoe") key = `shoe|${p.brand}|${p.line}|${p.gender}|${p.specs?.Court}`;
+  else if (p.kind === "bag" || p.kind === "string") {
+    const split = trailingColour(p.name);
+    if (split) {
+      p.colour = split.colour;
+      key = `${p.kind}|${p.brand}|${split.base}`;
+    }
+  }
+  if (p.colour) p.swatch = swatch(p.colour);
+  if (key) families.set(key, [...(families.get(key) ?? []), p]);
+}
+for (const family of families.values()) {
+  if (family.length < 2 && family[0].kind !== "shoe") {
+    delete family[0].colour; // a lone "Black" set isn't a colour choice
+    delete family[0].swatch;
+    continue;
+  }
+  const options = family.map((p): ColourOption => ({ slug: p.slug, name: p.colour!, swatch: p.swatch!, image: p.image }));
+  for (const p of family) {
+    p.colours = options;
+    if (options.length > 1) p.colors = options.slice(0, 5).map((o) => o.swatch[0]);
+  }
+}
 
 const brandsOf = (list: Product[]) => [...new Set(list.map((p) => p.brand!))];
 const note = (list: Product[], noun: string) => `${list.length} ${noun} from ${brandsOf(list).length} brands`;
