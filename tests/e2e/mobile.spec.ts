@@ -49,3 +49,16 @@ test("cart keeps Checkout pinned to the bottom", async ({ page }) => {
   const checkout = page.getByRole("button", { name: "Checkout securely" }).last();
   await expect(checkout).toBeInViewport();
 });
+
+test("swiping the product photo shows the next one, without opening the viewer", async ({ page }) => {
+  await page.goto("/product/wilson-team-6-pack-navy");
+  const stage = page.getByRole("button", { name: /^Zoom:/ });
+  await expect(stage).toHaveAccessibleName(/photo 1 of 3/);
+  const box = (await stage.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(stage).toHaveAccessibleName(/photo 2 of 3/);
+  await expect(page.getByRole("dialog")).toBeHidden();
+});

@@ -5,26 +5,6 @@
   align-items: start;
 }
 
-.media {
-  position: relative;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 32px;
-}
-
-.badge {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 800;
-}
-
 .info {
   display: flex;
   flex-direction: column;
@@ -88,10 +68,6 @@
 @media (max-width: 640px) {
   .layout {
     gap: 22px;
-  }
-
-  .media {
-    border-radius: 28px;
   }
 
   .info {

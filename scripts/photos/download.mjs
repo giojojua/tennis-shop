@@ -1,10 +1,11 @@
 // Downloads every photo in scripts/photos/sources.json into public/products/
-// (<id>.webp, <id>-2.webp, …; max 1600px for zooming, white background) and
+// (<id>.webp, <id>-2.webp, …; max 1200px, enough to zoom, white background) and
 // writes src/data/photos.json for the site.
 import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import sharp from "sharp";
 import { get, path, readJson, writeJson } from "./lib.mjs";
 
+const SIZE = 1200; // px, longest side
 const sources = readJson("scripts/photos/sources.json", {});
 const old = readJson("src/data/photos.json", {});
 const manifest = {};
@@ -17,7 +18,7 @@ let added = 0;
 const failed = [];
 for (const [id, s] of Object.entries(sources)) {
   const files = s.urls.map((_, i) => fileName(id, i));
-  if (old[id]?.size === 1600 && same(old[id].from, s.urls) && files.every((f) => existsSync(path(`public/products/${f}`)))) {
+  if (old[id]?.size === SIZE && same(old[id].from, s.urls) && files.every((f) => existsSync(path(`public/products/${f}`)))) {
     manifest[id] = old[id]; // already downloaded
     continue;
   }
@@ -26,11 +27,11 @@ for (const [id, s] of Object.entries(sources)) {
       const original = await get(url, { as: "buffer" });
       await sharp(original)
         .flatten({ background: "#ffffff" })
-        .resize(1600, 1600, { fit: "inside", withoutEnlargement: true })
-        .webp({ quality: 78 })
+        .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
+        .webp({ quality: 72, effort: 6 })
         .toFile(path(`public/products/${files[i]}`).pathname);
     }
-    manifest[id] = { images: files.map((f) => `/products/${f}`), from: s.urls, source: s.source, size: 1600 };
+    manifest[id] = { images: files.map((f) => `/products/${f}`), from: s.urls, source: s.source, size: SIZE };
     added++;
   } catch (e) {
     failed.push(`${id}: ${e.message}`);

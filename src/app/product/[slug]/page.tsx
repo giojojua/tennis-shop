@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/AddToCart";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductMedia } from "@/components/ProductMedia";
+import { ColourPicker } from "@/components/ColourPicker";
+import { ProductGallery } from "@/components/ProductGallery";
 import { toCartItem } from "@/lib/cart-item";
 import { eur } from "@/lib/format";
 import { getProduct, products } from "@/lib/products";
@@ -22,7 +23,10 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const p = getProduct((await params).slug);
   if (!p) notFound();
 
-  const sameLine = products.filter((x) => x.slug !== p.slug && x.brand && x.brand === p.brand && x.line === p.line).slice(0, 4);
+  const colourways = new Set(p.colours?.map((c) => c.slug));
+  const sameLine = products
+    .filter((x) => x.slug !== p.slug && !colourways.has(x.slug) && x.brand && x.brand === p.brand && x.line === p.line)
+    .slice(0, 4);
   const related = sameLine.length ? sameLine : products.filter((x) => x.kind !== p.kind).slice(0, 4);
 
   return (
@@ -34,10 +38,15 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       </nav>
 
       <div className={styles.layout}>
-        <div className={`${styles.media} tone-${p.tone}`}>
-          {p.badge && <span className={styles.badge}>{p.badge}</span>}
-          <ProductMedia kind={p.kind} image={p.image} alt={`${p.brand ?? ""} ${p.name}`.trim()} sizes="(max-width: 760px) 100vw, 640px" />
-        </div>
+        <ProductGallery
+          key={p.slug}
+          kind={p.kind}
+          tone={p.tone}
+          images={p.images}
+          alt={`${p.brand ?? ""} ${p.name}`.trim()}
+          badge={p.badge}
+          paint={p.swatch?.[0]}
+        />
 
         <div className={styles.info}>
           <span className="muted">{p.spec}</span>
@@ -46,6 +55,8 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
             {eur(p.price)} {p.was && <s className="muted">{eur(p.was)}</s>}
           </p>
           <p className={styles.description}>{p.description}</p>
+
+          {p.colour && p.colours && <ColourPicker current={p.slug} options={p.colours} />}
 
           <AddToCart item={toCartItem(p)} grips={p.kind === "racket" && !p.junior} />
 
