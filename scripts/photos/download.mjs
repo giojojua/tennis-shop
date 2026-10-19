@@ -1,11 +1,13 @@
 // Downloads every photo in scripts/photos/sources.json into public/products/
 // (<id>.webp, <id>-2.webp, …; max 1200px, enough to zoom, white background) and
 // writes src/data/photos.json for the site.
-import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { get, path, readJson, writeJson } from "./lib.mjs";
 
 const SIZE = 1200; // px, longest side
+const FORMAT = `${SIZE}px-q72-unique`; // change to download everything again
 const sources = readJson("scripts/photos/sources.json", {});
 const old = readJson("src/data/photos.json", {});
 const manifest = {};
@@ -17,21 +19,28 @@ const same = (a = [], b = []) => a.length === b.length && a.every((x, i) => x ==
 let added = 0;
 const failed = [];
 for (const [id, s] of Object.entries(sources)) {
-  const files = s.urls.map((_, i) => fileName(id, i));
-  if (old[id]?.size === SIZE && same(old[id].from, s.urls) && files.every((f) => existsSync(path(`public/products/${f}`)))) {
+  if (old[id]?.format === FORMAT && same(old[id].from, s.urls) && old[id].images.every((src) => existsSync(path(`public${src}`)))) {
     manifest[id] = old[id]; // already downloaded
     continue;
   }
   try {
-    for (const [i, url] of s.urls.entries()) {
+    const images = [];
+    const seen = new Set();
+    for (const url of s.urls) {
       const original = await get(url, { as: "buffer" });
-      await sharp(original)
+      const webp = await sharp(original)
         .flatten({ background: "#ffffff" })
         .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
         .webp({ quality: 72, effort: 6 })
-        .toFile(path(`public/products/${files[i]}`).pathname);
+        .toBuffer();
+      const hash = createHash("sha1").update(webp).digest("hex");
+      if (seen.has(hash)) continue; // brands often repeat the main photo
+      seen.add(hash);
+      const file = fileName(id, images.length);
+      writeFileSync(path(`public/products/${file}`), webp);
+      images.push(`/products/${file}`);
     }
-    manifest[id] = { images: files.map((f) => `/products/${f}`), from: s.urls, source: s.source, size: SIZE };
+    manifest[id] = { images, from: s.urls, source: s.source, format: FORMAT };
     added++;
   } catch (e) {
     failed.push(`${id}: ${e.message}`);
