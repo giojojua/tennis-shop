@@ -52,7 +52,7 @@ docs/
 
 - **Theme:** colours are CSS variables. `[data-theme="dark"]` on `<html>` switches them. On a first visit the theme follows the OS; after that the header toggle saves the choice in `localStorage`.
 - **Products:** 1,346 products in `src/data/*.json`, all with original (non-sale) Tennis Warehouse Europe prices in EUR; products have an official brand photo where we've found the exact colourway. Each file's `priceNote` explains how prices were read. Each product gets a static page, and each brand a page at `/shop/<brand>`. The catalogue stays on the server — browser code only imports its types.
-- **Photos:** stored in the repo as `public/products/<id>.webp` and listed in `src/data/photos.json`; `next/image` serves them from the site itself. A product without a photo shows the drawn illustration. See [Product photos](#product-photos).
+- **Photos:** stored in the repo as `public/products/<id>.webp`, `<id>-2.webp`, … (up to 6 per product) and listed in `src/data/photos.json`; `next/image` serves them from the site itself. Product pages show them in a gallery with a zooming viewer, and a colour picker links the colourways of one model (`src/lib/colours.ts` holds the colour swatches). A product without a photo shows the drawn illustration. See [Product photos](#product-photos).
 - **Search:** `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
 - **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
 

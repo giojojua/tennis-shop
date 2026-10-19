@@ -1,15 +1,18 @@
 import { expect, test } from "@playwright/test";
+import photos from "../../src/data/photos.json";
 
 const navy = "/product/wilson-team-6-pack-navy";
+const count = photos["wilson-team-6-pack-navy"].images.length;
 
 test("thumbnails switch the photo", async ({ page }) => {
   await page.goto(navy);
   const thumbs = page.getByRole("group", { name: "Photos" }).getByRole("button");
-  await expect(thumbs).toHaveCount(3);
+  expect(count).toBeGreaterThan(1);
+  await expect(thumbs).toHaveCount(count);
   await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
   await thumbs.nth(1).click();
   await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: /^Zoom:.*photo 2 of 3/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: new RegExp(`^Zoom:.*photo 2 of ${count}`) })).toBeVisible();
 });
 
 test("the viewer opens, zooms, pages and closes", async ({ page }) => {
@@ -17,7 +20,7 @@ test("the viewer opens, zooms, pages and closes", async ({ page }) => {
   await page.getByRole("button", { name: /^Zoom:/ }).click();
   const viewer = page.getByRole("dialog", { name: /photos/ });
   await expect(viewer).toBeVisible();
-  await expect(viewer.getByText("1 / 3")).toBeVisible();
+  await expect(viewer.getByText(`1 / ${count}`)).toBeVisible();
 
   const zoomed = viewer.locator("[data-zoomed]");
   await expect(zoomed).toHaveCount(0);
@@ -26,7 +29,7 @@ test("the viewer opens, zooms, pages and closes", async ({ page }) => {
   await expect(viewer.getByRole("button", { name: "Zoom out" })).toHaveAttribute("aria-pressed", "true");
 
   await page.keyboard.press("ArrowRight");
-  await expect(viewer.getByText("2 / 3")).toBeVisible();
+  await expect(viewer.getByText(`2 / ${count}`)).toBeVisible();
   await expect(zoomed).toHaveCount(0); // a new photo starts unzoomed
 
   await page.keyboard.press("Escape");
