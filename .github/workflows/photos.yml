@@ -27,15 +27,14 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Fetch brand catalogues
-        run: node scripts/photos/fetch.mjs
-        continue-on-error: true
+        run: node scripts/photos/fetch.mjs 2>&1 | tee scripts/photos/last-run.log
       - name: Download photos
-        run: node scripts/photos/download.mjs
+        run: node scripts/photos/download.mjs 2>&1 | tee -a scripts/photos/last-run.log
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add scripts/photos/cache public/products src/data/photos.json
+          git add -A -- scripts/photos public/products src/data/photos.json
           git diff --cached --quiet && exit 0
           git commit -m "Update product photos"
           git push
