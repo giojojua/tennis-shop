@@ -45,7 +45,7 @@
 
 /* Georgian words run longer: a touch smaller and tighter so the header stays on one row */
 :lang(ka) .nav a {
-  padding-inline: 12px;
+  padding-inline: 10px;
   font-size: 14px;
 }
 

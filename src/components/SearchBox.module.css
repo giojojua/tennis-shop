@@ -36,7 +36,7 @@
 
 /* Georgian's longer menu needs the room: the box starts narrower and grows into what's left */
 :lang(ka) .header {
-  flex-basis: 180px;
+  flex-basis: 140px;
 }
 
 .header input::placeholder {
