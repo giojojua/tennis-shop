@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("phone header: logo, cart, search and swipeable categories", async ({ page }) => {
-  await page.goto("/shop/shoes");
+  await page.goto("/en/shop/shoes");
   await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
   const rail = page.getByRole("navigation", { name: "Categories" }).first();
   await expect(rail).toBeVisible();
@@ -10,7 +10,7 @@ test("phone header: logo, cart, search and swipeable categories", async ({ page 
 });
 
 test("filters open in a bottom sheet", async ({ page }) => {
-  await page.goto("/shop/rackets");
+  await page.goto("/en/shop/rackets");
   await page.getByRole("button", { name: "Filters" }).click();
 
   const sheet = page.getByRole("dialog", { name: "Filters" });
@@ -24,15 +24,15 @@ test("filters open in a bottom sheet", async ({ page }) => {
 });
 
 test("Escape closes the filter sheet", async ({ page }) => {
-  await page.goto("/shop/shoes");
+  await page.goto("/en/shop/shoes");
   await page.getByRole("button", { name: "Filters" }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Filters" })).toBeHidden();
 });
 
 test("product page keeps Add to cart pinned to the bottom", async ({ page }) => {
-  await page.goto("/product/wilson-defyer-100");
-  const add = page.getByRole("button", { name: /Add to cart/ });
+  await page.goto("/en/product/wilson-defyer-100");
+  const add = page.getByRole("button", { name: /^Add · / });
   const box = await add.boundingBox();
   expect(box!.y + box!.height).toBeGreaterThan(844 - 100);
 
@@ -43,15 +43,15 @@ test("product page keeps Add to cart pinned to the bottom", async ({ page }) => 
 });
 
 test("cart keeps Checkout pinned to the bottom", async ({ page }) => {
-  await page.goto("/product/dunlop-atp-4-ball-can");
-  await page.getByRole("button", { name: /Add to cart/ }).click();
-  await page.goto("/cart");
+  await page.goto("/en/product/dunlop-atp-4-ball-can");
+  await page.getByRole("button", { name: /^Add · / }).click();
+  await page.goto("/en/cart");
   const checkout = page.getByRole("button", { name: "Checkout securely" }).last();
   await expect(checkout).toBeInViewport();
 });
 
 test("swiping the product photo shows the next one, without opening the viewer", async ({ page }) => {
-  await page.goto("/product/wilson-team-6-pack-navy");
+  await page.goto("/en/product/wilson-team-6-pack-navy");
   const stage = page.getByRole("button", { name: /^Zoom:/ });
   await expect(stage).toHaveAccessibleName(/photo 1 of \d/);
   const box = (await stage.boundingBox())!;
@@ -61,4 +61,13 @@ test("swiping the product photo shows the next one, without opening the viewer",
   await page.mouse.up();
   await expect(stage).toHaveAccessibleName(/photo 2 of \d/);
   await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("the language switch is in the phone header", async ({ page }) => {
+  await page.goto("/ka");
+  const sw = page.getByRole("banner").getByRole("link", { name: "Switch to English" });
+  await expect(sw).toBeVisible();
+  await expect(sw).toHaveText("EN");
+  const box = (await sw.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
 });

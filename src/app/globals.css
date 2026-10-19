@@ -16,8 +16,8 @@
   --panel: #0b0f0d;
   --sale: #c24a1f;
 
-  --font-display: var(--font-unbounded), sans-serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-georgian), sans-serif;
+  --font-body: var(--font-dm-sans), var(--font-georgian), system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --max: 1320px;
   color-scheme: light;
@@ -87,6 +87,12 @@ select {
 
 .h2 {
   font-size: clamp(32px, 4.4vw, 60px);
+}
+
+/* Georgian: no capitals and longer words, so open the tracking and leading a little */
+:lang(ka) .display {
+  letter-spacing: -0.01em;
+  line-height: 1.12;
 }
 
 .muted {

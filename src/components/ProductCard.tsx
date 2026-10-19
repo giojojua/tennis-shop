@@ -1,13 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import { toCartItem } from "@/lib/cart-item";
 import { eur } from "@/lib/format";
+import { href as localHref } from "@/lib/i18n";
 import type { CardProduct } from "@/lib/products";
+import { useLang } from "./LangProvider";
 import { ProductMedia } from "./ProductMedia";
 import { QuickAdd } from "./QuickAdd";
 import styles from "./ProductCard.module.css";
 
 export function ProductCard({ product: p }: { product: CardProduct }) {
-  const href = `/product/${p.slug}`;
+  const { lang, t } = useLang();
+  const href = localHref(lang, `/product/${p.slug}`);
   return (
     <article className={`card lift ${styles.card}`}>
       <div className={styles.top}>
@@ -27,7 +32,7 @@ export function ProductCard({ product: p }: { product: CardProduct }) {
         <div className={styles.row}>
           <span className={`muted ${styles.spec}`}>{p.spec}</span>
           {p.colors.length > 0 && (
-            <span className={styles.swatches} aria-label={`${p.colors.length} colours`}>
+            <span className={styles.swatches} aria-label={t.card.colours(p.colors.length)}>
               {p.colors.map((c) => <span key={c} style={{ background: c }} />)}
             </span>
           )}

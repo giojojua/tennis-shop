@@ -1,7 +1,9 @@
 import { existsSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import photos from "@/data/photos.json";
-import { products } from "@/lib/products";
+import { catalogue } from "@/lib/products";
+
+const { products } = catalogue("en");
 
 const manifest: Record<string, { images: string[]; from: string[]; source: string }> = photos;
 

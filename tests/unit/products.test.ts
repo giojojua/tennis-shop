@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { brandCollections, collections, getCollection, getProduct, products, toCard, type Kind } from "@/lib/products";
+import { catalogue, getCollection as collectionIn, getProduct as productIn, toCard, type Kind } from "@/lib/products";
+
+// These tests read the English catalogue; tests/unit/i18n.test.ts covers Georgian.
+const { products, collections, brandCollections } = catalogue("en");
+const getProduct = (slug: string) => productIn(slug, "en");
+const getCollection = (slug: string) => collectionIn(slug, "en");
 
 const byKind = (kind: Kind) => products.filter((p) => p.kind === kind);
 const brandsOf = (kind: Kind) => [...new Set(byKind(kind).map((p) => p.brand))].sort();

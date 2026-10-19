@@ -35,6 +35,10 @@
   flex: 1 1 240px;
 }
 
+.short {
+  display: none;
+}
+
 /* Phone (≤640px): equal grip buttons and a bar pinned to the bottom of the screen */
 @media (max-width: 640px) {
   .grips {
@@ -71,6 +75,15 @@
   .add {
     flex: 1;
     padding-inline: 16px;
+  }
+
+  /* The pinned bar is narrow: "Add · €75" */
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
   }
 
   /* Room at the end of the page so the bar never covers the footer */

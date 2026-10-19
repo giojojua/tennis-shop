@@ -5,11 +5,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import type { Suggestion } from "@/app/api/search/route";
 import { eur } from "@/lib/format";
+import { href } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
 import styles from "./SearchBox.module.css";
 
 /** Search field with instant suggestions. Enter opens the full results page. */
 export function SearchBox({ defaultValue = "", variant = "header" }: { defaultValue?: string; variant?: "header" | "page" }) {
   const router = useRouter();
+  const { lang, t } = useLang();
   const listId = useId();
   const [q, setQ] = useState(defaultValue);
   const [open, setOpen] = useState(false);
@@ -21,7 +24,7 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
     if (!query) return;
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: ctrl.signal })
+      fetch(`/api/search?lang=${lang}&q=${encodeURIComponent(query)}`, { signal: ctrl.signal })
         .then((r) => r.json())
         .then((data) => setResult({ q: query, ...data }))
         .catch(() => {});
@@ -30,7 +33,7 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [q]);
+  }, [q, lang]);
 
   const items = q.trim() && result ? result.suggestions : [];
   const show = open && q.trim() !== "" && !!result;
@@ -54,13 +57,13 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
   return (
     <form
       role="search"
-      action="/search"
+      action={href(lang, "/search")}
       className={`${styles.box} ${styles[variant]}`}
       onSubmit={(e) => {
         e.preventDefault();
         const item = items[active];
-        if (item) go(`/product/${item.slug}`);
-        else if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
+        if (item) go(href(lang, `/product/${item.slug}`));
+        else if (q.trim()) go(`${href(lang, "/search")}?q=${encodeURIComponent(q.trim())}`);
       }}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
     >
@@ -72,8 +75,8 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
         type="search"
         name="q"
         value={q}
-        placeholder="Search rackets, shoes, strings…"
-        aria-label="Search products"
+        placeholder={t.header.searchPlaceholder}
+        aria-label={t.header.searchLabel}
         autoComplete="off"
         role="combobox"
         aria-expanded={show}
@@ -89,12 +92,12 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
       />
       {show && result && (
         <div className={styles.panel}>
-          <ul id={listId} role="listbox" aria-label="Suggestions">
+          <ul id={listId} role="listbox" aria-label={t.header.suggestions}>
             {items.map((s, i) => (
               <li key={s.slug} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
-                <Link href={`/product/${s.slug}`} onClick={() => setOpen(false)}>
+                <Link href={href(lang, `/product/${s.slug}`)} onClick={() => setOpen(false)}>
                   <span>
-                    <small className="muted">{[s.brand, s.kind].filter(Boolean).join(" · ")}</small>
+                    <small className="muted">{[s.brand, t.kinds[s.kind as keyof typeof t.kinds]].filter(Boolean).join(" · ")}</small>
                     {s.name}
                   </span>
                   <strong>{eur(s.price)}</strong>
@@ -103,11 +106,11 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
             ))}
           </ul>
           {result.total > 0 ? (
-            <Link href={`/search?q=${encodeURIComponent(q.trim())}`} className={styles.all} onClick={() => setOpen(false)}>
-              See all {result.total} results →
+            <Link href={`${href(lang, "/search")}?q=${encodeURIComponent(q.trim())}`} className={styles.all} onClick={() => setOpen(false)}>
+              {t.header.seeAll(result.total)}
             </Link>
           ) : (
-            <p className={styles.all}>No matches for “{result.q}”</p>
+            <p className={styles.all}>{t.header.noMatches(result.q)}</p>
           )}
         </div>
       )}

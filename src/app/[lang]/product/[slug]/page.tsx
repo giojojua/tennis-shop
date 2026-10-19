@@ -7,21 +7,25 @@ import { ColourPicker } from "@/components/ColourPicker";
 import { ProductGallery } from "@/components/ProductGallery";
 import { toCartItem } from "@/lib/cart-item";
 import { eur } from "@/lib/format";
-import { getProduct, products } from "@/lib/products";
+import { dict, href, isLang } from "@/lib/i18n";
+import { catalogue, getProduct } from "@/lib/products";
 import styles from "./page.module.css";
 
-export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => catalogue().products.map((p) => ({ slug: p.slug }));
 
-export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
-  const p = getProduct((await params).slug);
+export async function generateMetadata({ params }: PageProps<"/[lang]/product/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const p = isLang(lang) ? getProduct(slug, lang) : undefined;
   return { title: p && [p.brand, p.name].filter(Boolean).join(" "), description: p?.description };
 }
 
-const perks = ["Strung by hand to your tension", "Next-day dispatch"];
-
-export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
-  const p = getProduct((await params).slug);
+export default async function ProductPage({ params }: PageProps<"/[lang]/product/[slug]">) {
+  const { lang, slug } = await params;
+  if (!isLang(lang)) notFound();
+  const p = getProduct(slug, lang);
   if (!p) notFound();
+  const t = dict[lang];
+  const { products } = catalogue(lang);
 
   const colourways = new Set(p.colours?.map((c) => c.slug));
   const sameLine = products
@@ -31,9 +35,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
   return (
     <main className="container" style={{ paddingBlock: "clamp(12px, 3vw, 32px) clamp(40px, 8vw, 96px)" }}>
-      <nav aria-label="Breadcrumb" className="muted" style={{ fontSize: 14, marginBottom: "clamp(14px, 3vw, 28px)" }}>
-        <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> /{" "}
-        {p.brand && <><Link href={`/shop/${p.brand.toLowerCase()}`}>{p.brand}</Link> / </>}
+      <nav aria-label={t.nav.breadcrumb} className="muted" style={{ fontSize: 14, marginBottom: "clamp(14px, 3vw, 28px)" }}>
+        <Link href={href(lang)}>{t.nav.home}</Link> / <Link href={href(lang, "/shop")}>{t.nav.shop}</Link> /{" "}
+        {p.brand && <><Link href={href(lang, `/shop/${p.brand.toLowerCase()}`)}>{p.brand}</Link> / </>}
         {p.name}
       </nav>
 
@@ -56,12 +60,12 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           </p>
           <p className={styles.description}>{p.description}</p>
 
-          {p.colour && p.colours && <ColourPicker current={p.slug} options={p.colours} />}
+          {p.colour && p.colours && <ColourPicker lang={lang} current={p.slug} options={p.colours} />}
 
           <AddToCart item={toCartItem(p)} grips={p.kind === "racket" && !p.junior} />
 
           <ul className={`card ${styles.perks}`}>
-            {perks.map((perk) => <li key={perk}>✓ {perk}</li>)}
+            {t.product.perks.map((perk) => <li key={perk}>✓ {perk}</li>)}
           </ul>
 
           {p.specs && (
@@ -79,7 +83,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
       <section style={{ marginTop: "clamp(48px, 8vw, 96px)" }} aria-labelledby="related">
         <h2 id="related" className="display h2" style={{ marginBottom: 28 }}>
-          {sameLine.length ? `More ${p.brand} ${p.line}` : "Complete the kit"}
+          {sameLine.length ? t.product.more(p.brand!, p.line!) : t.product.kit}
         </h2>
         <div className={styles.related}>
           {related.map((r) => <ProductCard key={r.slug} product={r} />)}

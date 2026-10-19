@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { search } from "@/lib/search";
+import { search as searchIn } from "@/lib/search";
+
+const search = (q: string) => searchIn(q, "en");
 
 const names = (q: string) => search(q).map((p) => `${p.brand} ${p.name}`);
 

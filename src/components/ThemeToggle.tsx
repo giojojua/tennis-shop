@@ -1,8 +1,10 @@
 "use client";
 
+import { useLang } from "./LangProvider";
 import styles from "./Header.module.css";
 
 export function ThemeToggle() {
+  const { t } = useLang();
   function toggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -13,7 +15,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <button type="button" className={styles.icon} onClick={toggle} aria-label="Toggle dark mode">
+    <button type="button" className={styles.icon} onClick={toggle} aria-label={t.header.theme}>
       <svg className={styles.moon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
         <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
       </svg>

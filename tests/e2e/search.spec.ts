@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("typing shows suggestions and Enter opens the highlighted product", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/en");
   const box = page.getByRole("banner").getByRole("combobox", { name: "Search products" });
   await box.fill("pure aero");
 
@@ -15,7 +15,7 @@ test("typing shows suggestions and Enter opens the highlighted product", async (
 });
 
 test("Enter without a highlight opens all results", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/en");
   const box = page.getByRole("banner").getByRole("combobox", { name: "Search products" });
   await box.fill("rpm blast");
   await expect(page.getByRole("listbox", { name: "Suggestions" })).toBeVisible();
@@ -27,7 +27,7 @@ test("Enter without a highlight opens all results", async ({ page }) => {
 });
 
 test("Escape closes the suggestions", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/en");
   const box = page.getByRole("banner").getByRole("combobox", { name: "Search products" });
   await box.fill("wilson");
   await expect(page.getByRole("listbox", { name: "Suggestions" })).toBeVisible();
@@ -36,7 +36,7 @@ test("Escape closes the suggestions", async ({ page }) => {
 });
 
 test("no matches suggests popular searches", async ({ page }) => {
-  await page.goto("/search?q=xyzzy");
+  await page.goto("/en/search?q=xyzzy");
   await expect(page.getByRole("heading", { name: "Nothing matches “xyzzy”" })).toBeVisible();
   await page.getByRole("navigation", { name: "Popular searches" }).getByRole("link", { name: "Pro Staff" }).click();
   await expect(page.getByRole("heading", { name: "Results for “Pro Staff”" })).toBeVisible();

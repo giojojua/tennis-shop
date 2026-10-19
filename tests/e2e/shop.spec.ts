@@ -6,7 +6,7 @@ const prices = (page: import("@playwright/test").Page) =>
   );
 
 test("brand filter narrows the list", async ({ page }) => {
-  await page.goto("/shop/rackets");
+  await page.goto("/en/shop/rackets");
   await expect(page.getByRole("status")).toHaveText("370 products");
 
   await page.getByRole("group", { name: "Brand" }).getByRole("button", { name: "Prince" }).click();
@@ -18,18 +18,18 @@ test("brand filter narrows the list", async ({ page }) => {
 });
 
 test("junior filter and men/women filter", async ({ page }) => {
-  await page.goto("/shop/rackets");
+  await page.goto("/en/shop/rackets");
   await page.getByRole("group", { name: "Age" }).getByRole("button", { name: "Junior" }).click();
   await expect(page.getByRole("status")).toHaveText("106 products");
 
-  await page.goto("/shop/shoes");
+  await page.goto("/en/shop/shoes");
   await page.getByRole("group", { name: "Gender" }).getByRole("button", { name: "Women" }).click();
   const names = await page.locator("article").evaluateAll((cards) => cards.map((c) => c.textContent ?? ""));
   expect(names.every((n) => n.includes("Women's"))).toBe(true);
 });
 
 test("sorting by price works both ways", async ({ page }) => {
-  await page.goto("/shop/balls");
+  await page.goto("/en/shop/balls");
   await page.getByLabel("Sort").selectOption("priceAsc");
   const up = await prices(page);
   expect(up).toEqual([...up].sort((a, b) => a - b));
@@ -40,7 +40,7 @@ test("sorting by price works both ways", async ({ page }) => {
 });
 
 test("show more loads the next 24", async ({ page }) => {
-  await page.goto("/shop/strings");
+  await page.goto("/en/shop/strings");
   await expect(page.locator("article")).toHaveCount(24);
   await page.getByRole("button", { name: /Show more/ }).click();
   await expect(page.locator("article")).toHaveCount(48);

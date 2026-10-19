@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import photos from "../../src/data/photos.json";
 
-const navy = "/product/wilson-team-6-pack-navy";
+const navy = "/en/product/wilson-team-6-pack-navy";
 const count = photos["wilson-team-6-pack-navy"].images.length;
 
 test("thumbnails switch the photo", async ({ page }) => {
@@ -51,7 +51,7 @@ test("choosing a colour shows that colour's photos", async ({ page }) => {
 });
 
 test("shoes list every colourway, without a photo the drawing takes the colour", async ({ page }) => {
-  await page.goto("/product/nike-men-s-zoom-vapor-12-hc-magnolia");
+  await page.goto("/en/product/nike-men-s-zoom-vapor-12-hc-magnolia");
   const colours = page.getByRole("list", { name: "Colours" }).getByRole("link");
   expect(await colours.count()).toBeGreaterThan(1);
   await expect(page.getByRole("link", { name: "Magnolia" })).toHaveAttribute("aria-current", "true");
@@ -60,7 +60,7 @@ test("shoes list every colourway, without a photo the drawing takes the colour",
 });
 
 test("products in a single colour have no colour choice", async ({ page }) => {
-  await page.goto("/product/wilson-blade-98-16x19-v10");
+  await page.goto("/en/product/wilson-blade-98-16x19-v10");
   await expect(page.getByRole("list", { name: "Colours" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Zoom:/ })).toBeVisible();
 });
