@@ -1,6 +1,6 @@
 # Product photos
 
-**164 of 1346** products have an official brand photo of the exact colourway we sell.
+**160 of 1346** products have an official brand photo of the exact colourway we sell.
 Products without one show the drawn illustration.
 
 | Category · brand | Photos |
@@ -19,7 +19,7 @@ Products without one show the drawn illustration.
 | rackets · Head | 0 / 137 |
 | rackets · Prince | 0 / 36 |
 | rackets · Wilson | 53 / 73 |
-| rackets · Yonex | 17 / 38 |
+| rackets · Yonex | 13 / 38 |
 | shoes · Adidas | 0 / 93 |
 | shoes · Asics | 0 / 132 |
 | shoes · Nike | 0 / 82 |
@@ -626,10 +626,14 @@ Products without one show the drawn illustration.
 
 </details>
 
-<details><summary>rackets · Yonex (21)</summary>
+<details><summary>rackets · Yonex (25)</summary>
 
 - EZONE 100 (300g) Espresso
 - EZONE 98 (305g) Espresso
+- EZONE 98 (305g) Blast Blue
+- EZONE 100 (300g) Blast Blue
+- EZONE 100L (285g) Blast Blue
+- EZONE ACE (260g) Blast Blue (pre-strung)
 - VCORE 100 (300g) Ruby Red
 - VCORE 98 (305g) Ruby Red
 - VCORE 100L (280g) Ruby Red

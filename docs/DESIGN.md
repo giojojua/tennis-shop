@@ -39,7 +39,7 @@ Modern, energetic sport retail. A dark hero with motion, an optic-yellow accent,
 
 ### Product tones
 
-`.tone-court`, `.tone-clay`, `.tone-ink`, `.tone-soft`, `.tone-blue` set the background and illustration colour of product media. `.tone-photo` is plain white in **both** themes, so brand product photos (shot on white) never sit on a dark box. Rackets with a photo use `photo`; rackets without one fall back to a brand tone (Wilson/Dunlop ink, Head court, Yonex blue, Babolat clay, Prince soft) and the drawn illustration.
+`.tone-court`, `.tone-clay`, `.tone-ink`, `.tone-soft`, `.tone-blue` set the background and illustration colour of product media. `.tone-photo` is plain white in **both** themes, so brand product photos (shot on white) never sit on a dark box. Any product with a photo uses `photo`; products without one fall back to a brand tone (Wilson/Dunlop ink, Head court, Yonex blue, Babolat clay, Prince soft) and the drawn illustration.
 
 ## Typography
 
@@ -70,7 +70,7 @@ Headings use sentence or lower case, never all caps. The wordmark is capitalised
 | Search box | `components/SearchBox.tsx` | Translucent pill in the header, big bordered field on `/search`. Accent focus ring. Instant suggestions (top 6, brand · kind, price) in a surface panel; ↑/↓ to move, Enter opens the product or the results page, Esc closes |
 | Theme toggle | `components/ThemeToggle.tsx` | Moon/sun icon, swapped with CSS only (no hydration mismatch) |
 | Product card | `components/ProductCard.tsx` | Tone media (brand tone when there's no photo), badge, quick-add "+" (`QuickAdd.tsx`), colour swatches (hidden when a product has none). **Phone:** compact 2-up card, square media, name (2 lines) · spec · price stacked, 44px quick-add. Spec line: brand · then court (shoes), gauge · set/reel (strings), ball count (balls), rackets held (bags) |
-| Product media | `components/ProductMedia.tsx` | `next/image` brand photo, `object-fit: contain`, 8% padding; falls back to `ProductArt` if missing or broken |
+| Product media | `components/ProductMedia.tsx` | `next/image` of the product's own photo file (`/products/<id>.webp`), `object-fit: contain`, 8% padding; falls back to `ProductArt` if there's no photo or it fails to load. Photos are official brand shots of the exact colourway sold — never another colourway |
 | Product browser | `components/ProductBrowser.tsx` | Brand chips (when >1 brand), Men/Women chips (shoes), Adult/Junior chips, sort select, 24 per page with "Show more". **Phone:** a Filters button (with active-filter count) + full-width sort; the chip groups open in a bottom sheet with Clear and "Show N products"; Esc or the backdrop closes it, and the page doesn't scroll behind it. |
 | Brand strip | `app/page.tsx` | "Shop by brand" cards linking to `/shop/[brand]` |
 | Bento tiles | `app/page.tsx` | 4-column grid: `big` = 2×2, `wide` = 2×1; 2 columns below 820px. **Phone:** 150px rows, Rackets 2×2, the rest 1×1, Sale across the bottom |
@@ -99,6 +99,7 @@ Design boards: the two **Mobile** rows on the canvas (light and dark: Home, Cate
 
 ## Changelog
 
+- **v1.11 (2026-10-19):** Product photos are now stored with the site (`public/products/<id>.webp`, max 900px, white background) instead of loaded from brand websites, and only show the exact colourway we sell. Photos now cover rackets, strings, bags and balls (160 products so far; see `scripts/photos/REPORT.md`). No visual change to cards or pages, so the canvas is unchanged.
 - **v1.10 (2026-10-18):** Canvas now shows every page in light and dark at desktop (1440px), laptop/tablet (1024px) and mobile (390px). The dark and tablet boards import the light designs, so they stay in sync. The canvas files are saved in `design/canvas/`.
 - **v1.9.1 (2026-10-18):** Fixed a light strip behind the header on the home page in light mode (2px on wide screens, about 50px from 641–1240px where the nav wraps). The hero now slides 240px up under the sticky header and pads back down by the same amount, so its dark background always reaches the top, however tall the header is.
 - **v1.9 (2026-10-18):** Nothing is free. Removed free shipping (now a flat €5.90 on every order), the free-shipping progress bar, "Stringing: Free", and "free" from the ticker, hero, floating cards, product perks and racket descriptions. Ticker: Strung to order · Next-day dispatch · Grip size help · 11 top brands. Hero cards: "Strung to order · Any tension" and "Order today · Next-day dispatch".

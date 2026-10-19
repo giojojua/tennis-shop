@@ -51,8 +51,8 @@ docs/
 ## How it works
 
 - **Theme:** colours are CSS variables. `[data-theme="dark"]` on `<html>` switches them. On a first visit the theme follows the OS; after that the header toggle saves the choice in `localStorage`.
-- **Products:** 1,346 products in `src/data/*.json`, all with original (non-sale) Tennis Warehouse Europe prices in EUR; rackets have brand photos where available. Each file's `priceNote` explains how prices were read. Each product gets a static page, and each brand a page at `/shop/<brand>`. The catalogue stays on the server — browser code only imports its types.
-- **Photos:** `next/image` loads brand photos from the hosts allowed in `next.config.ts`; any missing or broken photo falls back to the drawn illustration.
+- **Products:** 1,346 products in `src/data/*.json`, all with original (non-sale) Tennis Warehouse Europe prices in EUR; products have an official brand photo where we've found the exact colourway. Each file's `priceNote` explains how prices were read. Each product gets a static page, and each brand a page at `/shop/<brand>`. The catalogue stays on the server — browser code only imports its types.
+- **Photos:** stored in the repo as `public/products/<id>.webp` and listed in `src/data/photos.json`; `next/image` serves them from the site itself. A product without a photo shows the drawn illustration. See [Product photos](#product-photos).
 - **Search:** `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
 - **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
 
@@ -77,6 +77,17 @@ The site runs on Cloudflare Workers through the [OpenNext adapter](https://openn
   Each merge to `main` then goes live, and every PR branch gets its own preview URL.
 - **Limits on the free plan:** 100,000 requests a day, and the Worker must be under 3 MiB gzipped (it's about 1.3 MiB).
 
+## Product photos
+
+Every photo is an official brand photo of the **exact colourway** we sell. If the brand doesn't show that colourway, the product has no photo rather than a different one.
+
+- `scripts/photos/matches/<brand>.json` — hand-checked list: our product id → the brand's product (and colour, when the brand sells several).
+- `scripts/photos/fetch.mjs` — saves each brand site's catalogue to `scripts/photos/cache/`.
+- `scripts/photos/match.mjs` — turns matches into photo URLs (`sources.json`) and writes the coverage report, [`scripts/photos/REPORT.md`](scripts/photos/REPORT.md).
+- `scripts/photos/download.mjs` — downloads each photo, converts it to WebP (max 900px, white background) into `public/products/`, and updates `src/data/photos.json`.
+
+The **Product photos** GitHub Action runs all of these and commits the result when anything under `scripts/photos/` changes on a `photos/**` or `product-photos` branch (or when run by hand), because brand sites can't be reached from every machine. Locally: `node scripts/photos/fetch.mjs && node scripts/photos/match.mjs && node scripts/photos/download.mjs`.
+
 ## Design
 
 See [`docs/DESIGN.md`](docs/DESIGN.md) and the design canvas linked there; a copy of the canvas files lives in [`design/canvas/`](design/canvas) ([how it's organised](design/README.md)). Update all three whenever the UI changes.
@@ -85,5 +96,5 @@ See [`docs/DESIGN.md`](docs/DESIGN.md) and the design canvas linked there; a cop
 
 - Checkout and payments (for example Stripe), orders and accounts
 - A real product database or CMS, and inventory
-- Photos for shoes, balls, bags and strings, and for Head, Babolat, Prince and older rackets (get them from each brand's dealer programme, which also covers usage rights)
+- Photos for the rest of the catalogue (see `scripts/photos/REPORT.md`); confirm usage rights through each brand's dealer programme
 - Prices, product names, specs and policies in the code are placeholders
