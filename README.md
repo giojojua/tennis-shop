@@ -86,7 +86,7 @@ Every photo is an official brand photo of the **exact colourway** we sell. If th
 - `scripts/photos/match.mjs` — turns matches into photo URLs (`sources.json`) and writes the coverage report, [`scripts/photos/REPORT.md`](scripts/photos/REPORT.md).
 - `scripts/photos/download.mjs` — downloads each photo, converts it to WebP (max 900px, white background) into `public/products/`, and updates `src/data/photos.json`.
 
-The **Product photos** GitHub Action runs all of these and commits the result when anything under `scripts/photos/` changes on a `photos/**` or `product-photos` branch (or when run by hand), because brand sites can't be reached from every machine. Locally: `node scripts/photos/fetch.mjs && node scripts/photos/match.mjs && node scripts/photos/download.mjs`.
+The **Product photos** GitHub Action runs all of these and commits the result when anything under `scripts/photos/` changes on any branch except `main` (or when run by hand), because brand sites can't be reached from every machine. Locally: `node scripts/photos/fetch.mjs && node scripts/photos/match.mjs && node scripts/photos/download.mjs`.
 
 ## Design
 

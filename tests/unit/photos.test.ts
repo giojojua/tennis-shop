@@ -3,21 +3,31 @@ import { describe, expect, it } from "vitest";
 import photos from "@/data/photos.json";
 import { products } from "@/lib/products";
 
-const manifest: Record<string, { src: string; from: string; source: string }> = photos;
+const manifest: Record<string, { images: string[]; from: string[]; source: string }> = photos;
 
 describe("product photos", () => {
   it("serves every photo from the site's own storage", () => {
-    for (const p of products.filter((p) => p.image)) {
-      expect(p.image).toBe(`/products/${p.slug}.webp`);
+    for (const p of products) {
+      for (const src of p.images) expect(src).toMatch(new RegExp(`^/products/${p.slug}(-\\d+)?\\.webp$`));
     }
   });
 
   it("has a WebP file for every photo in the manifest", () => {
     for (const [id, photo] of Object.entries(manifest)) {
-      expect(photo.src).toBe(`/products/${id}.webp`);
-      const file = `public${photo.src}`;
-      expect(existsSync(file), file).toBe(true);
-      expect(statSync(file).size).toBeGreaterThan(1000);
+      expect(photo.images.length).toBeGreaterThan(0);
+      expect(photo.images).toHaveLength(photo.from.length);
+      photo.images.forEach((src, i) => {
+        expect(src).toBe(i === 0 ? `/products/${id}.webp` : `/products/${id}-${i + 1}.webp`);
+        expect(existsSync(`public${src}`), src).toBe(true);
+        expect(statSync(`public${src}`).size).toBeGreaterThan(1000);
+      });
+    }
+  });
+
+  it("gives each product all of its photos, the first one on cards", () => {
+    for (const p of products) {
+      expect(p.images).toEqual(manifest[p.slug]?.images ?? []);
+      expect(p.image).toBe(p.images[0]);
     }
   });
 

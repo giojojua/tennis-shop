@@ -6,6 +6,7 @@ import { readdirSync, writeFileSync } from "node:fs";
 import { catalogue, path, readJson, writeJson } from "./lib.mjs";
 
 const SITES = { wilson: "wilson.com" };
+const MAX = 6; // photos per product
 const sources = {};
 const problems = [];
 
@@ -13,7 +14,8 @@ for (const file of readdirSync(path("scripts/photos/matches/")).sort()) {
   const name = file.replace(/\.json$/, "");
   const matches = readJson(`scripts/photos/matches/${file}`);
   if (name === "legacy") {
-    Object.assign(sources, matches); // photos found before this pipeline, already checked
+    // Photos found before this pipeline, already checked: one photo each.
+    for (const [id, m] of Object.entries(matches)) sources[id] = { urls: [m.url], source: m.source };
     continue;
   }
   const cache = readJson(`scripts/photos/cache/${name}.json`, []);
@@ -25,18 +27,26 @@ for (const file of readdirSync(path("scripts/photos/matches/")).sort()) {
     }
     const colourIndex = product.options.findIndex((o) => /colou?r/i.test(o));
     const colours = new Set(product.variants.map((v) => v.options[colourIndex]));
-    let image;
+    let images = [];
     if (m.colour) {
-      const variant = product.variants.find((v) => v.options[colourIndex] === m.colour);
-      image = variant && product.images.find((im) => im.variants.includes(variant.id));
+      // Shopify lists each colour's photos together, starting with the one tagged with that colour.
+      const variants = new Set(product.variants.filter((v) => v.options[colourIndex] === m.colour).map((v) => v.id));
+      const start = product.images.findIndex((im) => im.variants.some((v) => variants.has(v)));
+      if (start !== -1) {
+        images = [product.images[start]];
+        for (const im of product.images.slice(start + 1)) {
+          if (im.variants.length && !im.variants.some((v) => variants.has(v))) break; // next colour starts
+          images.push(im);
+        }
+      }
     } else if (colourIndex === -1 || colours.size === 1) {
-      image = product.images[0];
+      images = product.images;
     }
-    if (!image) {
+    if (!images.length) {
       problems.push(`${id}: no photo of the right colour on ${product.page}`);
       continue;
     }
-    sources[id] = { url: image.src, source: SITES[name], page: product.page };
+    sources[id] = { urls: images.slice(0, MAX).map((im) => im.src), source: SITES[name], page: product.page };
   }
 }
 writeJson("scripts/photos/sources.json", Object.fromEntries(Object.entries(sources).sort()));
