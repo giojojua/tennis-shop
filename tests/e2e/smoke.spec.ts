@@ -41,3 +41,15 @@ test("nothing on the site is free or mentions a test drive", async ({ page }) =>
     await expect(page.locator("body")).not.toContainText(/test.?drive|30.?day|\bfree\b/i);
   }
 });
+
+test("the tab icon is the logo's tennis ball", async ({ page, request }) => {
+  await page.goto("/");
+  const svg = page.locator('head link[rel="icon"][type="image/svg+xml"]');
+  await expect(svg).toHaveAttribute("href", /\/icon\.svg/);
+  const icon = await request.get((await svg.getAttribute("href"))!);
+  expect(icon.ok()).toBe(true);
+  expect(await icon.text()).toContain("#D7FF3A");
+  await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute("href", /apple-icon/);
+  const ico = await request.get("/favicon.ico");
+  expect(ico.ok()).toBe(true);
+});
