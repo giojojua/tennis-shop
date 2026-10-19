@@ -173,7 +173,7 @@ const ka: Dict = {
   },
   nav: { main: "მთავარი მენიუ", categories: "კატეგორიები", breadcrumb: "ნავიგაციის ბილიკი", home: "მთავარი", shop: "მაღაზია" },
   header: {
-    searchPlaceholder: "მოძებნე ჩოგნები, ფეხსაცმელი, სიმები…",
+    searchPlaceholder: "მოძებნე პროდუქტი…",
     searchLabel: "პროდუქტების ძიება",
     suggestions: "შემოთავაზებები",
     seeAll: (n) => `ყველა შედეგი (${n}) →`,

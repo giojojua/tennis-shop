@@ -55,3 +55,16 @@ test("unknown pages say so in the page's language", async ({ page }) => {
   await page.goto("/en/shop/no-such-category");
   await expect(page.getByText("This page could not be found.")).toBeVisible();
 });
+
+test("the desktop header stays on one row in both languages", async ({ page }) => {
+  for (const width of [1440, 1280, 1241]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const lang of ["ka", "en"]) {
+      await page.goto(`/${lang}/shop/rackets`);
+      await page.evaluate(() => document.fonts.ready);
+      const bar = page.getByRole("banner").locator("> div").first();
+      const height = (await bar.boundingBox())!.height;
+      expect(height, `${lang} header at ${width}px`).toBeLessThan(80);
+    }
+  }
+});
