@@ -1,5 +1,5 @@
-wilson: failed: ENOENT: no such file or directory, open '/home/runner/work/tennis-shop/tennis-shop/scripts/photos/cache/wilson.json'
-downloaded 52, total 52, failed 17
+wilson: 1831 products
+downloaded 0, total 52, failed 17
 dunlop-cx-200-305g: https://dunlopsports.com/Admin/Public/GetImage.ashx?width=1280&format=webp&image=%2FFiles%2FProduct+assets%2FProduct+Images%2FTennis%2FRackets%2FCX+Range%2FCX+Super+Premium+Rackets%2F10349668_DT24_70_CX200_FRONT_grey_1.jpg: HTTP 403
 dunlop-cx-200-tour-18x20-315g: https://dunlopsports.com/Admin/Public/GetImage.ashx?width=1280&format=webp&image=%2FFiles%2FProduct+assets%2FProduct+Images%2FTennis%2FRackets%2FCX+Range%2FCX+Super+Premium+Rackets%2F10349660_DT24_62_CX200Tour18x20+Tour-FRONT_grey_1.jpg: HTTP 403
 dunlop-cx-400: https://dunlopsports.com/Admin/Public/GetImage.ashx?width=1280&format=webp&image=%2FFiles%2FProduct+assets%2FProduct+Images%2FTennis%2FRackets%2FCX+Range%2FCX+Super+Premium+Rackets%2F10349685_DT24_87_CX400_FRONT_grey_1.jpg: HTTP 403
