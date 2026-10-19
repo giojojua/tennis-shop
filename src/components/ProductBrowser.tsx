@@ -2,16 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CardProduct as Product } from "@/lib/products";
+import { useLang } from "./LangProvider";
 import { ProductCard } from "./ProductCard";
 import styles from "./ProductBrowser.module.css";
 
 const PAGE = 24;
 
 const sorts = {
-  featured: { label: "Featured", fn: () => 0 },
-  priceAsc: { label: "Price: low to high", fn: (a: Product, b: Product) => a.price - b.price },
-  priceDesc: { label: "Price: high to low", fn: (a: Product, b: Product) => b.price - a.price },
-  name: { label: "Name", fn: (a: Product, b: Product) => a.name.localeCompare(b.name) },
+  featured: () => 0,
+  priceAsc: (a: Product, b: Product) => a.price - b.price,
+  priceDesc: (a: Product, b: Product) => b.price - a.price,
+  name: (a: Product, b: Product) => a.name.localeCompare(b.name),
 };
 type Sort = keyof typeof sorts;
 type Age = "all" | "adult" | "junior";
@@ -22,6 +23,8 @@ type Gender = NonNullable<Product["gender"]>;
  * Filters sit inline on wide screens and in a bottom sheet on phones.
  */
 export function ProductBrowser({ products }: { products: Product[] }) {
+  const { t: all } = useLang();
+  const t = all.browser;
   const [brand, setBrand] = useState<string | null>(null);
   const [age, setAge] = useState<Age>("all");
   const [gender, setGender] = useState<Gender | null>(null);
@@ -44,7 +47,7 @@ export function ProductBrowser({ products }: { products: Product[] }) {
     .filter((p) => !brand || p.brand === brand)
     .filter((p) => !gender || p.gender === gender)
     .filter((p) => age === "all" || (age === "junior") === !!p.junior)
-    .sort(sorts[sort].fn);
+    .sort(sorts[sort]);
 
   const update = <T,>(set: (v: T) => void) => (v: T) => {
     set(v);
@@ -66,7 +69,7 @@ export function ProductBrowser({ products }: { products: Product[] }) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
               <path d="M4 7h16M7 12h10M10 17h4" />
             </svg>
-            Filters
+            {t.filters}
             {active > 0 && <span className={styles.badge}>{active}</span>}
           </button>
         )}
@@ -76,12 +79,12 @@ export function ProductBrowser({ products }: { products: Product[] }) {
             className={`${styles.filters} ${sheetOpen ? styles.open : ""}`}
             role={sheetOpen ? "dialog" : undefined}
             aria-modal={sheetOpen || undefined}
-            aria-label={sheetOpen ? "Filters" : undefined}
+            aria-label={sheetOpen ? t.filters : undefined}
             onKeyDown={(e) => e.key === "Escape" && setSheetOpen(false)}
           >
             <div className={styles.sheetHead}>
-              <h2 className="display">Filters</h2>
-              <button ref={closeRef} type="button" className={styles.close} aria-label="Close filters" onClick={() => setSheetOpen(false)}>
+              <h2 className="display">{t.filters}</h2>
+              <button ref={closeRef} type="button" className={styles.close} aria-label={t.closeFilters} onClick={() => setSheetOpen(false)}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
@@ -89,53 +92,53 @@ export function ProductBrowser({ products }: { products: Product[] }) {
             </div>
 
             {brands.length > 1 && (
-              <div role="group" aria-label="Brand" className={styles.group}>
-                <strong className={styles.groupLabel}>Brand</strong>
-                <button type="button" className="chip" aria-pressed={!brand} onClick={() => update(setBrand)(null)}>All brands</button>
+              <div role="group" aria-label={t.brand} className={styles.group}>
+                <strong className={styles.groupLabel}>{t.brand}</strong>
+                <button type="button" className="chip" aria-pressed={!brand} onClick={() => update(setBrand)(null)}>{t.allBrands}</button>
                 {brands.map((b) => (
                   <button key={b} type="button" className="chip" aria-pressed={brand === b} onClick={() => update(setBrand)(b)}>{b}</button>
                 ))}
               </div>
             )}
             {genders.length > 1 && (
-              <div role="group" aria-label="Gender" className={styles.group}>
-                <strong className={styles.groupLabel}>For</strong>
+              <div role="group" aria-label={t.gender} className={styles.group}>
+                <strong className={styles.groupLabel}>{t.for}</strong>
                 {genders.map((g) => (
                   <button key={g} type="button" className="chip" aria-pressed={gender === g} onClick={() => update(setGender)(gender === g ? null : g)}>
-                    {g}
+                    {t.genders[g] ?? g}
                   </button>
                 ))}
               </div>
             )}
             {hasJunior && (
-              <div role="group" aria-label="Age" className={styles.group}>
-                <strong className={styles.groupLabel}>Player</strong>
+              <div role="group" aria-label={t.age} className={styles.group}>
+                <strong className={styles.groupLabel}>{t.player}</strong>
                 {(["adult", "junior"] as const).map((a) => (
                   <button key={a} type="button" className="chip" aria-pressed={age === a} onClick={() => update(setAge)(age === a ? "all" : a)}>
-                    {a === "adult" ? "Adult" : "Junior"}
+                    {a === "adult" ? t.adult : t.junior}
                   </button>
                 ))}
               </div>
             )}
 
             <div className={styles.sheetFoot}>
-              <button type="button" className="btn" style={{ border: "1.5px solid var(--line)" }} onClick={clear}>Clear</button>
-              <button type="button" className="btn btn-accent" onClick={() => setSheetOpen(false)}>Show {items.length} products</button>
+              <button type="button" className="btn" style={{ border: "1.5px solid var(--line)" }} onClick={clear}>{t.clear}</button>
+              <button type="button" className="btn btn-accent" onClick={() => setSheetOpen(false)}>{t.show(items.length)}</button>
             </div>
           </div>
         )}
 
         <label className={styles.sort}>
-          <span className={styles.sortLabel}>Sort</span>
-          <select className="field" value={sort} onChange={(e) => update(setSort)(e.target.value as Sort)} aria-label="Sort">
-            {Object.entries(sorts).map(([key, s]) => <option key={key} value={key}>{s.label}</option>)}
+          <span className={styles.sortLabel}>{t.sort}</span>
+          <select className="field" value={sort} onChange={(e) => update(setSort)(e.target.value as Sort)} aria-label={t.sort}>
+            {(Object.keys(sorts) as Sort[]).map((key) => <option key={key} value={key}>{t.sorts[key]}</option>)}
           </select>
         </label>
       </div>
 
-      {sheetOpen && <button type="button" className={styles.backdrop} aria-label="Close filters" tabIndex={-1} onClick={() => setSheetOpen(false)} />}
+      {sheetOpen && <button type="button" className={styles.backdrop} aria-label={t.closeFilters} tabIndex={-1} onClick={() => setSheetOpen(false)} />}
 
-      <p className="muted" role="status" style={{ margin: 0 }}>{items.length} products</p>
+      <p className="muted" role="status" style={{ margin: 0 }}>{t.count(items.length)}</p>
 
       <div className={styles.grid}>
         {items.slice(0, limit).map((p) => <ProductCard key={p.slug} product={p} />)}
@@ -143,7 +146,7 @@ export function ProductBrowser({ products }: { products: Product[] }) {
 
       {items.length > limit && (
         <button type="button" className={`btn btn-solid ${styles.more}`} onClick={() => setLimit(limit + PAGE)}>
-          Show more ({items.length - limit} left)
+          {t.more(items.length - limit)}
         </button>
       )}
     </div>

@@ -52,6 +52,8 @@ Modern, energetic sport retail. A dark hero with motion, an optic-yellow accent,
 
 Headings use sentence or lower case, never all caps. The wordmark is capitalised: **Baseline**.
 
+**Georgian:** Unbounded and DM Sans have no Georgian letters, so **Noto Sans Georgian** (400–900) follows them in both stacks (`--font-display`, `--font-body`): Georgian text uses Noto at the same weights, Latin text (brands, product names, prices) keeps Unbounded / DM Sans. Georgian display text opens up to −0.01em tracking and 1.12 line-height (`:lang(ka) .display`), since Georgian has no capitals and longer words.
+
 ## Shape, space and motion
 
 - **Radius:** 999 pills and buttons · 40 panels · 32 tiles · 28 cards · 20 media · 14 inputs
@@ -68,6 +70,7 @@ Headings use sentence or lower case, never all caps. The wordmark is capitalised
 |---|---|---|
 | Header | `components/Header.tsx` | Frosted dark pill, sticky: logo · nav (15px) · search · theme · "Cart" + count. The current category is marked (`aria-current`, translucent white pill) by `NavLinks.tsx`. From 641–1240px the nav wraps to a second row inside the pill and scrolls sideways. **Phone:** darker pill (92%), cart shows a bag icon instead of the word; logo + theme + cart on top, search across the pill's full width, and the categories move out of the pill into a swipe row of 15px chips (current one solid); over the home hero the header turns ink (`main[data-dark-top]`) and the chips go dark. |
 | Favicon | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` | The logo's ball on its own: accent `#D7FF3A` circle with ink `#0B0F0D` seams (same drawing as `Logo.tsx`). Apple icon: the ball on an ink square. Brand constants, so the same in both themes |
+| Language switch | `components/LangSwitch.tsx` | In the header before the theme toggle: the other language's two letters (**EN** on Georgian pages, **ქა** on English ones) in a 44px outlined pill (1.5px white at 22%, 14px/800). Opens the same page in that language, keeping the search query and scroll position. Same on phones |
 | Search box | `components/SearchBox.tsx` | Translucent pill in the header, big bordered field on `/search`. Accent focus ring. Instant suggestions (top 6, brand · kind, price) in a surface panel; ↑/↓ to move, Enter opens the product or the results page, Esc closes |
 | Theme toggle | `components/ThemeToggle.tsx` | Moon/sun icon, swapped with CSS only (no hydration mismatch) |
 | Product card | `components/ProductCard.tsx` | Tone media (brand tone when there's no photo), badge, quick-add "+" (`QuickAdd.tsx`), colour swatches: the colours the model comes in, up to 5 (hidden when there's only one). **Phone:** compact 2-up card, square media, name (2 lines) · spec · price stacked, 44px quick-add. Spec line: brand · then court (shoes), gauge · set/reel (strings), ball count (balls), rackets held (bags) |
@@ -91,6 +94,8 @@ Design boards: the two **Mobile** rows on the canvas (light and dark: Home, Cate
 
 ## Pages
 
+Every page exists in **Georgian at `/ka/…` (the default)** and **English at `/en/…`**; `/` opens `/ka`, and the old paths without a language (`/shop/rackets`) redirect to Georgian. Brand and product names, colour names and prices are the same in both; everything the shop writes is translated (`src/lib/i18n.ts` for the interface, `src/lib/products.ts` for specs, descriptions and categories).
+
 `/` home · `/shop` and `/shop/[category]` (rackets, shoes, balls, strings, bags, sale, plus one page per brand: wilson, head, yonex, babolat, prince, dunlop, luxilon, nike, adidas, asics, on) · `/product/[slug]` · `/search?q=` · `/cart`
 
 ## Accessibility rules
@@ -102,6 +107,7 @@ Design boards: the two **Mobile** rows on the canvas (light and dark: Home, Cate
 
 ## Changelog
 
+- **v1.14 (2026-10-19):** Two languages: Georgian (default, `/ka`) and English (`/en`), with a language switch in the header (**EN** / **ქა**) and Noto Sans Georgian for Georgian text. On phones the pinned add button reads "Add · €75" / "დამატება · €75" so long Georgian labels fit. Canvas: a **ქართული (Georgian)** page (opens first) has the full set of Georgian boards, desktop, laptop/tablet and mobile, light and dark (`Ka-*`), and the **English** page has the original boards; every board's header has the switch, which links to the same board in the other language.
 - **v1.13 (2026-10-19):** New favicon: the logo's tennis ball (accent `#D7FF3A` ball, ink seams). `app/icon.svg` for modern browsers, `app/favicon.ico` (16/32/48px) as the fallback, and `app/apple-icon.png` (180px, ball on ink) for home screens. No board changes on the canvas.
 - **v1.12 (2026-10-19):** Product pages now have a photo gallery: every photo of the product (up to 6, 1200px), thumbnails, swipe on phones, and a full-screen viewer that zooms where you click and pans. Colourways of one model are linked by a colour picker (photo tiles or swatches), and choosing a colour changes the photos. Cards show the colours a model comes in, and drawn shoes and bags take the product's colour. Canvas: the Product boards (desktop, tablet, mobile; light and dark) now show Wilson Team 6 Pack in Navy and Oatmilk with its gallery, viewer and colour picker; the racket grip picker is unchanged in code (see Add to cart).
 - **v1.11 (2026-10-19):** Product photos are now stored with the site (`public/products/<id>.webp`, max 900px, white background) instead of loaded from brand websites, and only show the exact colourway we sell. Photos now cover rackets, strings, bags and balls (160 products so far; see `scripts/photos/REPORT.md`). No visual change to cards or pages, so the canvas is unchanged.

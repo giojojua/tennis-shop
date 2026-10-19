@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { cart, type CartItem } from "@/lib/cart";
 import { eur } from "@/lib/format";
+import { href } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
 import { QtyStepper } from "./QtyStepper";
 import styles from "./AddToCart.module.css";
 
@@ -11,6 +13,7 @@ const GRIPS = ["L1", "L2", "L3", "L4"];
 
 /** Grip picker, quantity and add button. On phones the quantity + button pin to the bottom of the screen. */
 export function AddToCart({ item, grips }: { item: CartItem; grips: boolean }) {
+  const { lang, t } = useLang();
   const [grip, setGrip] = useState("L2");
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -18,8 +21,8 @@ export function AddToCart({ item, grips }: { item: CartItem; grips: boolean }) {
   return (
     <div className={styles.wrap}>
       {grips && (
-        <div role="group" aria-label="Grip size" className={styles.grips}>
-          <strong className={styles.gripLabel}>Grip</strong>
+        <div role="group" aria-label={t.product.gripSize} className={styles.grips}>
+          <strong className={styles.gripLabel}>{t.product.grip}</strong>
           {GRIPS.map((g) => (
             <button key={g} type="button" className="chip" aria-pressed={g === grip} onClick={() => setGrip(g)}>
               {g}
@@ -31,7 +34,7 @@ export function AddToCart({ item, grips }: { item: CartItem; grips: boolean }) {
       <div className={styles.bar}>
         {added && (
           <p role="status" className={styles.status}>
-            Added to your cart. <Link href="/cart" style={{ fontWeight: 800, textDecoration: "underline" }}>View cart →</Link>
+            {t.product.added} <Link href={href(lang, "/cart")} style={{ fontWeight: 800, textDecoration: "underline" }}>{t.product.viewCart}</Link>
           </p>
         )}
         <div className={styles.buy}>
@@ -40,11 +43,12 @@ export function AddToCart({ item, grips }: { item: CartItem; grips: boolean }) {
             type="button"
             className={`btn btn-solid ${styles.add}`}
             onClick={() => {
-              cart.add(item, qty, grips ? `Grip ${grip}` : undefined);
+              cart.add(item, qty, grips ? `${t.product.grip} ${grip}` : undefined);
               setAdded(true);
             }}
           >
-            Add to cart · {eur(item.price * qty)}
+            <span className={styles.long}>{t.product.addToCart}</span>
+            <span className={styles.short}>{t.product.addShort}</span> · {eur(item.price * qty)}
           </button>
         </div>
       </div>

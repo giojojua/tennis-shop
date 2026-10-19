@@ -19,9 +19,11 @@ The canvas is the source of truth. These files are a versioned snapshot, so desi
 
 Plus `Tokens.dc.html`: colours, type and components in both themes.
 
+The canvas has two **pages** with the same layout: **ქართული (Georgian)**, which opens first, holds the `Ka-*` boards; **English** holds the boards above. `Ka-Main`, `Ka-Shop`, … are the Georgian versions of the ten light boards; `Ka-Desktop-Dark-*`, `Ka-Tablet-*`, `Ka-Tablet-Dark-*` and `Ka-Mobile-Dark-*` are wrappers that import them. The language switch in each board's header links to the same board in the other language.
+
 ## How the boards fit together
 
-- **The ten light boards hold the real designs:** the five desktop ones and the five mobile ones.
+- **The ten light boards hold the real designs:** the five desktop ones and the five mobile ones (and their ten `Ka-*` Georgian copies).
 - **The other twenty boards are thin wrappers.** Each one imports a light board and either turns dark mode on (`dark="{{ true }}"`) or shows it at 1024px. Change a light board and every version of it updates; never edit the wrappers to change a design.
 - **The tablet rows** reuse the desktop designs at 1024px. That's where the site's laptop/tablet layout applies (641–1240px), with the navigation on a second row inside the header.
 

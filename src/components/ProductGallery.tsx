@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import type { Kind, Tone } from "@/lib/products";
+import { useLang } from "./LangProvider";
 import { ProductArt } from "./ProductArt";
 import styles from "./ProductGallery.module.css";
 
@@ -28,6 +29,8 @@ type Props = { kind: Kind; tone: Tone; images: string[]; alt: string; badge?: st
  * full-screen viewer that zooms in where you click or tap and pans as you move.
  */
 export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props) {
+  const { t: all } = useLang();
+  const t = all.gallery;
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const [origin, setOrigin] = useState({ x: 50, y: 50 });
@@ -35,7 +38,7 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const many = images.length > 1;
-  const label = (i: number) => `${alt}, photo ${i + 1} of ${images.length}`;
+  const label = (i: number) => t.photo(alt, i + 1, images.length);
 
   const show = (i: number) => {
     setIndex((i + images.length) % images.length);
@@ -105,7 +108,7 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
           <button
             type="button"
             className={styles.stageButton}
-            aria-label={`Zoom: ${label(index)}`}
+            aria-label={t.zoomPhoto(label(index))}
             onPointerDown={stageDown}
             onPointerUp={stageUp}
             onClick={() => (swiped.current ? (swiped.current = false) : open())}
@@ -118,8 +121,8 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
         )}
         {many && (
           <>
-            <button type="button" className={`${styles.arrow} ${styles.prev}`} aria-label="Previous photo" onClick={() => show(index - 1)}><Arrow back /></button>
-            <button type="button" className={`${styles.arrow} ${styles.next}`} aria-label="Next photo" onClick={() => show(index + 1)}><Arrow /></button>
+            <button type="button" className={`${styles.arrow} ${styles.prev}`} aria-label={t.prev} onClick={() => show(index - 1)}><Arrow back /></button>
+            <button type="button" className={`${styles.arrow} ${styles.next}`} aria-label={t.next} onClick={() => show(index + 1)}><Arrow /></button>
             <span className={styles.dots} aria-hidden="true">
               {images.map((src, i) => <span key={src} className={i === index ? styles.dotOn : undefined} />)}
             </span>
@@ -128,9 +131,9 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
       </div>
 
       {many && (
-        <div className={styles.thumbs} role="group" aria-label="Photos">
+        <div className={styles.thumbs} role="group" aria-label={t.photos}>
           {images.map((src, i) => (
-            <button key={src} type="button" className={`${styles.thumb} tone-photo`} aria-label={`Show photo ${i + 1} of ${images.length}`} aria-pressed={i === index} onClick={() => show(i)}>
+            <button key={src} type="button" className={`${styles.thumb} tone-photo`} aria-label={t.show(i + 1, images.length)} aria-pressed={i === index} onClick={() => show(i)}>
               <Image src={src} alt="" fill sizes="80px" className={styles.photo} />
             </button>
           ))}
@@ -141,7 +144,7 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
         <dialog
           ref={dialog}
           className={`${styles.viewer} tone-photo`}
-          aria-label={`${alt} photos`}
+          aria-label={t.viewer(alt)}
           onClose={() => setZoomed(false)}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight" && many) show(index + 1);
@@ -150,10 +153,10 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
         >
           <div className={styles.bar}>
             <span className={styles.count}>{many ? `${index + 1} / ${images.length}` : ""}</span>
-            <button type="button" className={styles.round} aria-pressed={zoomed} aria-label={zoomed ? "Zoom out" : "Zoom in"} onClick={() => setZoomed(!zoomed)}>
+            <button type="button" className={styles.round} aria-pressed={zoomed} aria-label={zoomed ? t.zoomOut : t.zoomIn} onClick={() => setZoomed(!zoomed)}>
               <Magnifier minus={zoomed} />
             </button>
-            <button type="button" className={styles.round} aria-label="Close" autoFocus onClick={() => dialog.current?.close()}>
+            <button type="button" className={styles.round} aria-label={t.close} autoFocus onClick={() => dialog.current?.close()}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
@@ -173,8 +176,8 @@ export function ProductGallery({ kind, tone, images, alt, badge, paint }: Props)
 
           {many && (
             <>
-              <button type="button" className={`${styles.round} ${styles.viewPrev}`} aria-label="Previous photo" onClick={() => show(index - 1)}><Arrow back /></button>
-              <button type="button" className={`${styles.round} ${styles.viewNext}`} aria-label="Next photo" onClick={() => show(index + 1)}><Arrow /></button>
+              <button type="button" className={`${styles.round} ${styles.viewPrev}`} aria-label={t.prev} onClick={() => show(index - 1)}><Arrow back /></button>
+              <button type="button" className={`${styles.round} ${styles.viewNext}`} aria-label={t.next} onClick={() => show(index + 1)}><Arrow /></button>
             </>
           )}
         </dialog>

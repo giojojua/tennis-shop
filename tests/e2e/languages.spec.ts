@@ -1,0 +1,57 @@
+import { expect, test } from "@playwright/test";
+
+test("the site opens in Georgian", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/ka$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ka");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("დაეუფლე");
+  await expect(page.getByRole("navigation", { name: "მთავარი მენიუ" }).getByRole("link", { name: "ჩოგნები" })).toBeVisible();
+});
+
+test("old English-less links open the Georgian page", async ({ page }) => {
+  await page.goto("/shop/rackets");
+  await expect(page).toHaveURL(/\/ka\/shop\/rackets$/);
+  await expect(page.getByRole("heading", { level: 1, name: "ჩოგნები" })).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("370 პროდუქტი");
+});
+
+test("the header switch opens the same page in the other language and back", async ({ page }) => {
+  await page.goto("/ka/product/wilson-team-6-pack-navy");
+  await expect(page.getByRole("button", { name: /^კალათაში დამატება · / })).toBeVisible();
+
+  await page.getByRole("link", { name: "Switch to English" }).click();
+  await expect(page).toHaveURL(/\/en\/product\/wilson-team-6-pack-navy$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("button", { name: /Add to cart/ })).toBeVisible();
+
+  await page.getByRole("link", { name: "ქართულად" }).click();
+  await expect(page).toHaveURL(/\/ka\/product\/wilson-team-6-pack-navy$/);
+  await expect(page.getByText("ფერი Navy")).toBeVisible();
+});
+
+test("searching in Georgian keeps you in Georgian", async ({ page }) => {
+  await page.goto("/ka");
+  const box = page.getByRole("banner").getByRole("combobox", { name: "პროდუქტების ძიება" });
+  await box.fill("ჩოგნები wilson");
+  await box.press("Enter");
+  await expect(page).toHaveURL(/\/ka\/search\?q=/);
+  await expect(page.getByRole("heading", { level: 2 })).toContainText("შედეგები");
+  await page.locator("main article a").first().click();
+  await expect(page).toHaveURL(/\/ka\/product\/wilson-/);
+});
+
+test("the Georgian cart", async ({ page }) => {
+  await page.goto("/ka/product/dunlop-atp-4-ball-can");
+  await page.getByRole("button", { name: /^კალათაში დამატება · / }).click();
+  await page.getByRole("link", { name: "კალათის ნახვა →" }).click();
+  await expect(page).toHaveURL(/\/ka\/cart$/);
+  await expect(page.getByRole("heading", { level: 1, name: "შენი კალათა" })).toBeVisible();
+  await expect(page.getByText("დღგ-ს ჩათვლით")).toBeVisible();
+});
+
+test("unknown pages say so in the page's language", async ({ page }) => {
+  await page.goto("/ka/product/no-such-racket");
+  await expect(page.getByText("გვერდი ვერ მოიძებნა.")).toBeVisible();
+  await page.goto("/en/shop/no-such-category");
+  await expect(page.getByText("This page could not be found.")).toBeVisible();
+});

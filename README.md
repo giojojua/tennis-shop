@@ -25,14 +25,15 @@ npm run dev        # http://localhost:3000
 ```
 src/
   app/
-    layout.tsx           # fonts, theme bootstrap, header + footer
     globals.css          # design tokens (light/dark) + shared utilities
-    page.tsx             # home: hero, ticker, bento, trending, surface picker, finder
-    shop/                # /shop and /shop/[category]
-    product/[slug]/      # product detail
-    search/              # /search?q= results page
-    api/search/          # JSON suggestions for the header search box
-    cart/                # cart
+    [lang]/              # every page, once per language: /ka (default) and /en
+      layout.tsx         # fonts, <html lang>, theme bootstrap, header + footer
+      page.tsx           # home: hero, ticker, bento, trending, surface picker, finder
+      shop/              # /shop and /shop/[category]
+      product/[slug]/    # product detail
+      search/            # /search?q= results page
+      cart/              # cart
+    api/search/          # JSON suggestions for the header search box (?lang=en)
   components/            # Header, ProductCard, CartView, ThemeToggle, …
   data/
     rackets.json         # 370 rackets (Wilson, Head, Yonex, Babolat, Prince, Dunlop)
@@ -41,7 +42,8 @@ src/
     bags.json            # 226 bags (Wilson, Head, Yonex, Babolat, Dunlop, Prince)
     strings.json         # 335 strings (Wilson, Head, Yonex, Babolat, Dunlop, Prince, Luxilon)
   lib/
-    products.ts          # product catalogue and collections
+    i18n.ts              # languages, links per language, every interface text in Georgian and English
+    products.ts          # product catalogue and collections, built in each language
     search.ts            # search over every product (name, brand, line, spec)
     cart.ts              # tiny cart store (useSyncExternalStore + localStorage)
 docs/
@@ -50,10 +52,11 @@ docs/
 
 ## How it works
 
+- **Languages:** Georgian is the default (`/ka/…`) and English is at `/en/…`; `/` and old links without a language redirect to Georgian (`next.config.ts`). Server components get the language from the URL, client components from `LangProvider`/`useLang()`. To add or change a text, edit both languages in `src/lib/i18n.ts` (a unit test fails if a Georgian text is missing or left in English). Product names and brand colour names stay as the brands write them.
 - **Theme:** colours are CSS variables. `[data-theme="dark"]` on `<html>` switches them. On a first visit the theme follows the OS; after that the header toggle saves the choice in `localStorage`.
 - **Products:** 1,346 products in `src/data/*.json`, all with original (non-sale) Tennis Warehouse Europe prices in EUR; products have an official brand photo where we've found the exact colourway. Each file's `priceNote` explains how prices were read. Each product gets a static page, and each brand a page at `/shop/<brand>`. The catalogue stays on the server — browser code only imports its types.
 - **Photos:** stored in the repo as `public/products/<id>.webp`, `<id>-2.webp`, … (up to 6 per product) and listed in `src/data/photos.json`; `next/image` serves them from the site itself. Product pages show them in a gallery with a zooming viewer, and a colour picker links the colourways of one model (`src/lib/colours.ts` holds the colour swatches). A product without a photo shows the drawn illustration. See [Product photos](#product-photos).
-- **Search:** `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
+- **Search:** works in both languages (Georgian category words like „ჩოგანი“ too). `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
 - **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
 
 ## Tests

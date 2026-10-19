@@ -9,9 +9,9 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;family=Noto+Sans+Georgian:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:'DM Sans',system-ui,sans-serif}
+body{margin:0;font-family:'DM Sans','Noto Sans Georgian',system-ui,sans-serif}
 *{box-sizing:border-box}
 .theme{--bg:#F4F4EF;--surface:#FFFFFF;--surface-2:#ECEEE6;--text:#0B0F0D;--muted:#4D5A52;--line:#E2E4DC;--panel:#0B0F0D;--sale:#C24A1F}
 .theme.dark{--bg:#0B0F0D;--surface:#161C19;--surface-2:#1E2622;--text:#F1F3EE;--muted:#A3AEA7;--line:#26302B;--panel:#161C19;--sale:#FF8A5C}
@@ -27,7 +27,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <div class="bar" style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 8px 8px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(16,22,19,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF">
 <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
 <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="{{accent}}"></circle><path d="M5 7c7 4 7 12 0 16M25 7c-7 4-7 12 0 16" fill="none" stroke="#0B0F0D" stroke-width="2"></path></svg>
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px">Baseline</span>
+<span style="font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 800; font-size: 18px">Baseline</span>
 </a>
 <nav aria-label="Main" class="nav" style="display: flex; gap: 2px; font-weight: 500; font-size: 15px">
 <a href="Shop.dc.html" class="navl" style="color: #D9DED9; padding: 11px 16px; border-radius: 999px">Rackets</a>
@@ -39,6 +39,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </nav>
 <a href="Search.dc.html" role="search" aria-label="Search products" style="flex: 1 1 220px; max-width: 320px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #A3AEA7; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search rackets, shoes, strings…</a>
 <div style="display: flex; align-items: center; gap: 6px">
+<a href="Ka-Cart.dc.html" hreflang="ka" lang="ka" aria-label="ქართულად" title="ქართული" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.22); border-radius: 999px; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, sans-serif">ქა</a>
 <button type="button" onClick="{{toggleTheme}}" aria-label="Toggle dark mode" class="navl" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
 <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
 <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
@@ -49,11 +50,11 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </header>
 
 <main style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 96px">
-<h1 style="margin: 0 0 32px; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em">Your cart</h1>
+<h1 style="margin: 0 0 32px; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 900; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em">Your cart</h1>
 
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 48px 32px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface)">
-<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.04em">Your cart is empty</p>
+<p style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.04em">Your cart is empty</p>
 <a href="Shop.dc.html" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 800">Start shopping</a>
 </div>
 </sc-if>
@@ -69,7 +70,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <sc-if value="{{l.isBall}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 180 120" aria-hidden="true" style="width: 72%"><circle cx="52" cy="66" r="40" fill="{{accent}}"></circle><path d="M20 40c22 14 22 38 0 52M84 40c-22 14-22 38 0 52" fill="none" stroke="#FFFFFF" stroke-width="4"></path><circle cx="128" cy="58" r="40" fill="{{accent}}"></circle><path d="M96 32c22 14 22 38 0 52M160 32c-22 14-22 38 0 52" fill="none" stroke="#FFFFFF" stroke-width="4"></path></svg></sc-if>
 </a>
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<a href="Product.dc.html" style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.04em">{{l.name}}</a>
+<a href="Product.dc.html" style="font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.04em">{{l.name}}</a>
 <span style="color: var(--muted)">{{l.detail}}</span>
 <button type="button" onClick="{{l.remove}}" style="padding: 8px 0 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer">Remove</button>
 </div>
@@ -100,7 +101,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <footer style="margin-top: 40px; overflow: hidden; border-top: 1px solid var(--line); background: #0B0F0D; color: #B9C2BC">
 <div style="max-width: 1320px; margin: 0 auto; padding: 80px 24px 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: #FFFFFF">Stay on the ball.</p>
+<p style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: #FFFFFF">Stay on the ball.</p>
 <p style="margin: 0">Drops, restocks and member-only offers. No spam, just tennis.</p>
 <form style="display: flex; gap: 6px; max-width: 460px; padding: 6px; border-radius: 999px; border: 1px solid #2A332E; background: #161C19">
 <label for="email-cart" class="sr">Email address</label>

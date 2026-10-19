@@ -2,38 +2,35 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { href } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
 import styles from "./Panels.module.css";
 
-const levels = [
-  { label: "Just starting", hint: "Learning the strokes" },
-  { label: "Improver", hint: "Rallying with control" },
-  { label: "Club player", hint: "League & matches" },
-  { label: "Competitive", hint: "Tournaments" },
-];
-
 export function RacketFinder() {
-  const [level, setLevel] = useState(levels[2].label);
+  const { lang, t: all } = useLang();
+  const t = all.finder;
+  const [level, setLevel] = useState(2);
 
   return (
     <section id="finder" className="container" style={{ paddingBottom: "clamp(56px, 9vw, 112px)" }} aria-labelledby="finder-title">
       <div className={`${styles.panel} ${styles.dark}`}>
         <div className={styles.copy}>
-          <small className={styles.eyebrow}>Racket finder · 60 seconds</small>
-          <h2 id="finder-title" className="display h2">Find a racket that fits your game.</h2>
-          <p>Four questions. Three matches.</p>
+          <small className={styles.eyebrow}>{t.eyebrow}</small>
+          <h2 id="finder-title" className="display h2">{t.title}</h2>
+          <p>{t.lead}</p>
         </div>
         <div className={styles.quiz}>
           <div className={styles.progress} aria-hidden="true"><span /></div>
-          <h3>How would you describe your level?</h3>
-          <div role="group" aria-label="Your level" className={styles.options}>
-            {levels.map((l) => (
-              <button key={l.label} type="button" aria-pressed={l.label === level} onClick={() => setLevel(l.label)}>
-                <strong>{l.label}</strong>
-                <small>{l.hint}</small>
+          <h3>{t.question}</h3>
+          <div role="group" aria-label={t.group} className={styles.options}>
+            {t.levels.map(([label, hint], i) => (
+              <button key={label} type="button" aria-pressed={i === level} onClick={() => setLevel(i)}>
+                <strong>{label}</strong>
+                <small>{hint}</small>
               </button>
             ))}
           </div>
-          <Link href="/shop/rackets" className={`btn btn-accent ${styles.next}`}>Next →</Link>
+          <Link href={href(lang, "/shop/rackets")} className={`btn btn-accent ${styles.next}`}>{t.next}</Link>
         </div>
       </div>
     </section>
