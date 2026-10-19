@@ -28,9 +28,15 @@
 /* In the dark header pill, both themes */
 .header {
   flex: 1 1 220px;
+  min-width: 0; /* may shrink below the input's built-in width */
   max-width: 320px;
   background: rgb(255 255 255 / 0.1);
   color: #ffffff;
+}
+
+/* Georgian's longer menu needs the room: the box starts narrower and grows into what's left */
+:lang(ka) .header {
+  flex-basis: 140px;
 }
 
 .header input::placeholder {
