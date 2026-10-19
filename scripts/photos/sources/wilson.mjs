@@ -11,7 +11,7 @@ export async function fetchCatalogue() {
     const { products } = await get(`https://www.wilson.com/products.json?limit=250&page=${page}`);
     if (!products?.length) break;
     for (const p of products) {
-      if (!p.images?.length) continue;
+      if (!p.images?.length || !p.product_type?.startsWith("Racquet Sports")) continue;
       all.push({
         title: p.title,
         type: p.product_type,

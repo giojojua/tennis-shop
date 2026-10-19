@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
       - name: Fetch brand catalogues
         run: node scripts/photos/fetch.mjs 2>&1 | tee scripts/photos/last-run.log
+      - name: Match photos to products
+        run: node scripts/photos/match.mjs 2>&1 | tee -a scripts/photos/last-run.log
       - name: Download photos
         run: node scripts/photos/download.mjs 2>&1 | tee -a scripts/photos/last-run.log
       - name: Commit
