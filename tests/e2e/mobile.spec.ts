@@ -71,3 +71,11 @@ test("the language switch is in the phone header", async ({ page }) => {
   const box = (await sw.boundingBox())!;
   expect(box.height).toBeGreaterThanOrEqual(44);
 });
+
+test("help pages list each other in a swipe row", async ({ page }) => {
+  await page.goto("/en/terms");
+  const row = page.locator("main").getByRole("navigation", { name: "Help" });
+  await expect(row.getByRole("link", { name: "Terms" })).toHaveAttribute("aria-current", "page");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

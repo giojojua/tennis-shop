@@ -52,6 +52,7 @@ docs/
 
 ## How it works
 
+- **Help pages:** Shipping & returns, Size guide, Contact, Privacy and Terms (`/[lang]/[info]`, texts in `src/lib/pages.ts`). Before launch, fill in the shop's real details in `src/lib/shop.ts` (company name, ID number, address, email, phone) and have a lawyer read the Privacy and Terms drafts.
 - **Languages:** Georgian is the default (`/ka/…`) and English is at `/en/…`; `/` and old links without a language redirect to Georgian (`next.config.ts`). Server components get the language from the URL, client components from `LangProvider`/`useLang()`. To add or change a text, edit both languages in `src/lib/i18n.ts` (a unit test fails if a Georgian text is missing or left in English). Product names and brand colour names stay as the brands write them.
 - **Theme:** colours are CSS variables. `[data-theme="dark"]` on `<html>` switches them. On a first visit the theme follows the OS; after that the header toggle saves the choice in `localStorage`.
 - **Products:** 1,346 products in `src/data/*.json`, priced in Georgian lari: the original (non-sale) Tennis Warehouse Europe euro prices × `EUR_TO_GEL` in `src/lib/format.ts`, rounded to a whole lari (change the rate there to reprice the shop); products have an official brand photo where we've found the exact colourway. Each file's `priceNote` explains how prices were read. Each product gets a static page, and each brand a page at `/shop/<brand>`. The catalogue stays on the server — browser code only imports its types.
