@@ -68,3 +68,11 @@ test("the desktop header stays on one row in both languages", async ({ page }) =
     }
   }
 });
+
+test("prices are in lari, written the way each language does", async ({ page }) => {
+  await page.goto("/ka/product/wilson-defyer-100");
+  await expect(page.locator("main").getByText(/^815\s₾/).first()).toBeVisible();
+  await page.goto("/en/product/wilson-defyer-100");
+  await expect(page.locator("main").getByText(/^₾815/).first()).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("€");
+});

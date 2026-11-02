@@ -75,7 +75,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="color: var(--muted)">Wilson · ეტევა 6 ჩოგანი</span>
 <h1 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -0.04em">Team 6 Pack {{colour}}</h1>
-<p style="margin: 0; font-size: 24px; font-weight: 800">€75</p>
+<p style="margin: 0; font-size: 24px; font-weight: 800">218 ₾</p>
 </div>
 <p style="margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6">ეტევა 6-მდე ჩოგანი, ადგილით ფეხსაცმლის, ბურთებისა და დანარჩენი აღჭურვილობისთვის.</p>
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -173,7 +173,7 @@ class Component extends DCLogic {
     const isDark = this.state.dark ?? (this.props.dark ?? false);
     return { accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '', toggleTheme: () => this.setState({ dark: !isDark }) };
   }
-  eur(n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
+  eur(n) { return Math.round(n * 2.91).toLocaleString('ka-GE') + ' ₾'; }
   chip(on) { return { pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' }; }
   toCard(p, accent) {
     const added = this.state.added.indexOf(p.name) !== -1;

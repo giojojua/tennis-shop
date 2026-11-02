@@ -101,7 +101,7 @@ describe("toCard", () => {
     expect(card).not.toHaveProperty("description");
     expect(card).not.toHaveProperty("specs");
     expect(card).not.toHaveProperty("line");
-    expect(card).toMatchObject({ slug: "wilson-defyer-100", name: "Defyer 100", price: 280, kind: "racket" });
+    expect(card).toMatchObject({ slug: "wilson-defyer-100", name: "Defyer 100", price: 815, kind: "racket" });
   });
 });
 

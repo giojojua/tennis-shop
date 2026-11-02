@@ -221,12 +221,12 @@ class Component extends DCLogic {
     const words = ['იჭიმება შეკვეთით', 'გაგზავნა მეორე დღეს', 'დახმარება სახელურის ზომაში', '11 წამყვანი ბრენდი'];
 
     const trending = [
-      { id: 'defyer', name: 'Defyer 100', spec: 'Wilson', price: '€280', tone: 'photo', kind: 'racket' },
-      { id: 'vapor', name: "Men's Zoom Vapor 12 HC White/Volt Energy", spec: 'Nike · მყარი კორტი', price: '€159.99', tone: 'ink', kind: 'shoe' },
-      { id: 'percept', name: 'Percept 100', spec: 'Yonex', price: '€309.90', tone: 'photo', kind: 'racket' },
-      { id: 'fx500', name: 'FX 500 2026', spec: 'Dunlop', price: '€239.99', tone: 'photo', kind: 'racket' },
-      { id: 'roger', name: "Women's The Roger Pro 3 AC White/Pink", spec: 'On · ყველა საფარი', price: '€210', tone: 'court', kind: 'shoe' },
-      { id: 'atp', name: 'ATP 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '€12.99', tone: 'ink', kind: 'ball' }
+      { id: 'defyer', name: 'Defyer 100', spec: 'Wilson', price: '815 ₾', tone: 'photo', kind: 'racket' },
+      { id: 'vapor', name: "Men's Zoom Vapor 12 HC White/Volt Energy", spec: 'Nike · მყარი კორტი', price: '466 ₾', tone: 'ink', kind: 'shoe' },
+      { id: 'percept', name: 'Percept 100', spec: 'Yonex', price: '902 ₾', tone: 'photo', kind: 'racket' },
+      { id: 'fx500', name: 'FX 500 2026', spec: 'Dunlop', price: '698 ₾', tone: 'photo', kind: 'racket' },
+      { id: 'roger', name: "Women's The Roger Pro 3 AC White/Pink", spec: 'On · ყველა საფარი', price: '611 ₾', tone: 'court', kind: 'shoe' },
+      { id: 'atp', name: 'ATP 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '38 ₾', tone: 'ink', kind: 'ball' }
     ].map((p) => {
       const added = this.state.added.indexOf(p.id) !== -1;
       return {
@@ -250,11 +250,11 @@ class Component extends DCLogic {
 
     const surfDefs = {
       clay: { label: 'გრუნტი', bg: '#E2643B', fg: '#0B0F0D', text: 'ხანგრძლივი გათამაშებები და სრიალი. ნაძვისებრი ძირი, რომელიც ფხვიერ გრუნტზე კარგად ეჭიდება, და სიმები, რომლებიც ბრუნს ინარჩუნებენ.',
-        picks: [{ name: "Men's Gel Resolution X Clay White", spec: 'Asics · გრუნტი', price: '€160' }, { name: 'Ultra 100 v5', spec: 'Wilson', price: '€240' }, { name: 'RPM Blast 16 1.30 Set', spec: 'Babolat · 16 / 1.30mm · კომპლექტი', price: '€20.95' }] },
+        picks: [{ name: "Men's Gel Resolution X Clay White", spec: 'Asics · გრუნტი', price: '466 ₾' }, { name: 'Ultra 100 v5', spec: 'Wilson', price: '698 ₾' }, { name: 'RPM Blast 16 1.30 Set', spec: 'Babolat · 16 / 1.30mm · კომპლექტი', price: '61 ₾' }] },
       hard: { label: 'მყარი კორტი', bg: '#2F5FD0', fg: '#FFFFFF', text: 'სწრაფი და ცვეთადი საფარი. რბილი ფეხსაცმელი გამძლე ძირით და ბურთები, რომლებიც დიდხანს ძლებს.',
-        picks: [{ name: "Men's Vapor Pro 3 HC White/Black", spec: 'Nike · მყარი კორტი', price: '€129.99' }, { name: 'EZONE 100 (300g) Blast Blue', spec: 'Yonex', price: '€279.90' }, { name: 'Australian Open 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '€11' }] },
+        picks: [{ name: "Men's Vapor Pro 3 HC White/Black", spec: 'Nike · მყარი კორტი', price: '378 ₾' }, { name: 'EZONE 100 (300g) Blast Blue', spec: 'Yonex', price: '815 ₾' }, { name: 'Australian Open 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '32 ₾' }] },
       grass: { label: 'ბალახი', bg: '#2E7A4E', fg: '#FFFFFF', text: 'დაბალი ასხლეტა, სწრაფი ქულები. მსუბუქი ჩოგნები და რბილი სიმები ბადესთან ზუსტი თამაშისთვის.',
-        picks: [{ name: "Men's adizero Ubersonic 5 Grass White/Iron", spec: 'Adidas · ბალახი', price: '€150' }, { name: 'Blade 100L v10', spec: 'Wilson', price: '€250' }, { name: 'Natural Gut 16 1.30 Set', spec: 'Luxilon · 16 / 1.30mm · კომპლექტი', price: '€70' }] }
+        picks: [{ name: "Men's adizero Ubersonic 5 Grass White/Iron", spec: 'Adidas · ბალახი', price: '436 ₾' }, { name: 'Blade 100L v10', spec: 'Wilson', price: '728 ₾' }, { name: 'Natural Gut 16 1.30 Set', spec: 'Luxilon · 16 / 1.30mm · კომპლექტი', price: '204 ₾' }] }
     };
     const surf = surfDefs[this.state.surface];
     const surfaces = Object.keys(surfDefs).map((k) => {

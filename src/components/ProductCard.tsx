@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { toCartItem } from "@/lib/cart-item";
-import { eur } from "@/lib/format";
+import { gel } from "@/lib/format";
 import { href as localHref } from "@/lib/i18n";
 import type { CardProduct } from "@/lib/products";
 import { useLang } from "./LangProvider";
@@ -26,7 +26,7 @@ export function ProductCard({ product: p }: { product: CardProduct }) {
         <div className={styles.row}>
           <Link href={href} className={styles.name}>{p.name}</Link>
           <span className={styles.price}>
-            {p.was && <s className="muted">{eur(p.was)}</s>} {eur(p.price)}
+            {p.was && <s className="muted">{gel(p.was, lang)}</s>} {gel(p.price, lang)}
           </span>
         </div>
         <div className={styles.row}>

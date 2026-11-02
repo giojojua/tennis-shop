@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cart, type CartItem } from "@/lib/cart";
-import { eur } from "@/lib/format";
+import { gel } from "@/lib/format";
 import { href } from "@/lib/i18n";
 import { useLang } from "./LangProvider";
 import { QtyStepper } from "./QtyStepper";
@@ -48,7 +48,7 @@ export function AddToCart({ item, grips }: { item: CartItem; grips: boolean }) {
             }}
           >
             <span className={styles.long}>{t.product.addToCart}</span>
-            <span className={styles.short}>{t.product.addShort}</span> · {eur(item.price * qty)}
+            <span className={styles.short}>{t.product.addShort}</span> · {gel(item.price * qty, lang)}
           </button>
         </div>
       </div>

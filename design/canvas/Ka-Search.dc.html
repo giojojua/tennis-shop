@@ -164,7 +164,7 @@ class Component extends DCLogic {
       photo: ['#FFFFFF', '#0B0F0D'], court: ['#1F5C45', accent], clay: ['#E2643B', '#0B0F0D'], ink: ['#161C19', '#FFFFFF'], blue: ['#2F5FD0', '#FFFFFF'],
       soft: [isDark ? '#1E2622' : '#ECEEE6', isDark ? '#F1F3EE' : '#0B0F0D']
     };
-    const eur = (n) => '€' + (n % 1 ? n.toFixed(2) : String(n));
+    const eur = (n) => Math.round(n * 2.91).toLocaleString('ka-GE') + ' ₾';
     const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' });
     const norm = (s) => ' ' + s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9.+]+/g, ' ').trim() + ' ';
 

@@ -5,6 +5,7 @@ import racketData from "@/data/rackets.json";
 import shoeData from "@/data/shoes.json";
 import stringData from "@/data/strings.json";
 import { swatch, trailingColour } from "./colours";
+import { toGel } from "./format";
 import { defaultLang, type Lang } from "./i18n";
 
 // Server-side catalogue, built once per language. Client components should only
@@ -158,7 +159,7 @@ function build(lang: Lang) {
     line: r.line,
     junior: r.category === "junior",
     spec: spec(r.brand, r.category === "junior" && t.junior, r.preStrung && t.preStrung),
-    price: r.price,
+    price: toGel(r.price),
     image: photo(r.id),
     images: gallery(r.id),
     tone: tone(r.brand, r.id),
@@ -182,7 +183,7 @@ function build(lang: Lang) {
       line: s.line,
       gender,
       spec: spec(s.brand, s.surface && t.surfaces[s.surface]),
-      price: s.price,
+      price: toGel(s.price),
       image: photo(s.id),
       images: gallery(s.id),
       tone: tone(s.brand, s.id),
@@ -209,7 +210,7 @@ function build(lang: Lang) {
       line: b.line,
       junior: b.junior,
       spec: spec(b.brand, count > 0 && t.ballCount(count), b.junior && t.junior),
-      price: b.price,
+      price: toGel(b.price),
       image: photo(b.id),
       images: gallery(b.id),
       tone: tone(b.brand, b.id),
@@ -229,7 +230,7 @@ function build(lang: Lang) {
       line: b.line,
       junior: b.junior,
       spec: spec(b.brand, holds ? t.holds(holds) : /backpack|racqpack/i.test(b.name) && t.backpack),
-      price: b.price,
+      price: toGel(b.price),
       image: photo(b.id),
       images: gallery(b.id),
       tone: tone(b.brand, b.id),
@@ -246,7 +247,7 @@ function build(lang: Lang) {
     brand: s.brand,
     line: s.line,
     spec: spec(s.brand, s.gauge, t.pack(s.pack)),
-    price: s.price,
+    price: toGel(s.price),
     image: photo(s.id),
     images: gallery(s.id),
     tone: tone(s.brand, s.id),

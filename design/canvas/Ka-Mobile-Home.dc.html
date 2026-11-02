@@ -205,7 +205,7 @@ class Component extends DCLogic {
     const isDark = this.state.dark ?? (this.props.dark ?? false);
     return { accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '', toggleTheme: () => this.setState({ dark: !isDark }) };
   }
-  eur(n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
+  eur(n) { return Math.round(n * 2.91).toLocaleString('ka-GE') + ' ₾'; }
   chip(on) { return { pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' }; }
   toCard(p, accent) {
     const added = this.state.added.indexOf(p.name) !== -1;
@@ -236,11 +236,11 @@ class Component extends DCLogic {
       .map(([name, count]) => ({ name, count }));
     const surfDefs = {
       clay: { label: 'გრუნტი', bg: '#E2643B', fg: '#0B0F0D', text: 'ხანგრძლივი გათამაშებები და სრიალი. ნაძვისებრი ძირი, რომელიც ფხვიერ გრუნტზე კარგად ეჭიდება, და სიმები, რომლებიც ბრუნს ინარჩუნებენ.',
-        picks: [{ name: "Men's Gel Resolution X Clay White", spec: 'Asics · გრუნტი', price: '€160' }, { name: 'Ultra 100 v5', spec: 'Wilson', price: '€240' }, { name: 'RPM Blast 16 1.30 Set', spec: 'Babolat · კომპლექტი', price: '€20.95' }] },
+        picks: [{ name: "Men's Gel Resolution X Clay White", spec: 'Asics · გრუნტი', price: '466 ₾' }, { name: 'Ultra 100 v5', spec: 'Wilson', price: '698 ₾' }, { name: 'RPM Blast 16 1.30 Set', spec: 'Babolat · კომპლექტი', price: '61 ₾' }] },
       hard: { label: 'მყარი', bg: '#2F5FD0', fg: '#FFFFFF', text: 'სწრაფი და ცვეთადი საფარი. რბილი ფეხსაცმელი გამძლე ძირით და ბურთები, რომლებიც დიდხანს ძლებს.',
-        picks: [{ name: "Men's Vapor Pro 3 HC White/Black", spec: 'Nike · მყარი კორტი', price: '€129.99' }, { name: 'EZONE 100 (300g) Blast Blue', spec: 'Yonex', price: '€279.90' }, { name: 'Australian Open 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '€11' }] },
+        picks: [{ name: "Men's Vapor Pro 3 HC White/Black", spec: 'Nike · მყარი კორტი', price: '378 ₾' }, { name: 'EZONE 100 (300g) Blast Blue', spec: 'Yonex', price: '815 ₾' }, { name: 'Australian Open 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '32 ₾' }] },
       grass: { label: 'ბალახი', bg: '#2E7A4E', fg: '#FFFFFF', text: 'დაბალი ასხლეტა, სწრაფი ქულები. მსუბუქი ჩოგნები და რბილი სიმები ბადესთან ზუსტი თამაშისთვის.',
-        picks: [{ name: "Men's adizero Ubersonic 5 Grass White/Iron", spec: 'Adidas · ბალახი', price: '€150' }, { name: 'Blade 100L v10', spec: 'Wilson', price: '€250' }, { name: 'Natural Gut 16 1.30 Set', spec: 'Luxilon · კომპლექტი', price: '€70' }] }
+        picks: [{ name: "Men's adizero Ubersonic 5 Grass White/Iron", spec: 'Adidas · ბალახი', price: '436 ₾' }, { name: 'Blade 100L v10', spec: 'Wilson', price: '728 ₾' }, { name: 'Natural Gut 16 1.30 Set', spec: 'Luxilon · კომპლექტი', price: '204 ₾' }] }
     };
     const surf = surfDefs[this.state.surface];
     const surfaces = Object.keys(surfDefs).map((k) => {

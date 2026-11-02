@@ -84,7 +84,7 @@ Headings use sentence or lower case, never all caps. The wordmark is capitalised
 | Surface picker | `components/SurfacePicker.tsx` | Clay / Hard / Grass segmented control that recolours the panel |
 | Racket finder | `components/RacketFinder.tsx` | Dark panel, level options |
 | Buttons | `globals.css` | `.btn` + `.btn-accent` / `.btn-solid`; `.chip` for pills (`aria-pressed` / `aria-current` = selected) |
-| Cart | `components/CartView.tsx` | Quantity steppers and a summary (subtotal, flat €5.90 shipping, total). **Phone:** compact rows (84px thumb · name/total · spec · qty/remove) and the total + Checkout pinned to the bottom |
+| Cart | `components/CartView.tsx` | Quantity steppers and a summary (subtotal, flat 17 ₾ shipping, total). **Phone:** compact rows (84px thumb · name/total · spec · qty/remove) and the total + Checkout pinned to the bottom |
 
 ## Phone layout (≤640px)
 
@@ -93,6 +93,8 @@ One breakpoint, `max-width: 640px`, in each component's CSS module. Page gutter 
 Design boards: the two **Mobile** rows on the canvas (light and dark: Home, Category + filter sheet, Product, Cart, Search at 390px).
 
 ## Pages
+
+**Prices are in Georgian lari**, in whole lari, written the way each language does: Georgian **815 ₾** (sign after, a space before it, `ka-GE` grouping such as 12 345 ₾), English **₾815** (sign first, `en-GB` grouping such as ₾1,630). One helper does it: `gel()` in `src/lib/format.ts`.
 
 Every page exists in **Georgian at `/ka/…` (the default)** and **English at `/en/…`**; `/` opens `/ka`, and the old paths without a language (`/shop/rackets`) redirect to Georgian. Brand and product names, colour names and prices are the same in both; everything the shop writes is translated (`src/lib/i18n.ts` for the interface, `src/lib/products.ts` for specs, descriptions and categories).
 
@@ -107,6 +109,7 @@ Every page exists in **Georgian at `/ka/…` (the default)** and **English at `/
 
 ## Changelog
 
+- **v1.15 (2026-11-02):** Prices in Georgian lari. Every price is the euro source price × 2.91 (National Bank of Georgia rate, 3 Nov 2026), rounded to a whole lari: Georgian pages write **815 ₾**, English pages **₾815**. Shipping is a flat 17 ₾. Carts saved with euro prices are cleared. On the canvas, every board shows lari: both languages, and the Tokens board.
 - **v1.14.1 (2026-10-19):** Georgian header fixed: the menu was about 220px wider than in English and pushed the language, theme and cart buttons onto a second row. Georgian menu links are now 14px with 10px side padding, and the header search can shrink (`min-width: 0`) and starts at 140px. The header stays on one row at 1241–1440px+ in both languages, on the site and on the canvas's Georgian boards. Shorter Georgian search placeholder: „მოძებნე პროდუქტი…“.
 - **v1.14 (2026-10-19):** Two languages: Georgian (default, `/ka`) and English (`/en`), with a language switch in the header (**EN** / **ქა**) and Noto Sans Georgian for Georgian text. On phones the pinned add button reads "Add · €75" / "დამატება · €75" so long Georgian labels fit. Canvas: a **ქართული (Georgian)** page (opens first) has the full set of Georgian boards, desktop, laptop/tablet and mobile, light and dark (`Ka-*`), and the **English** page has the original boards; every board's header has the switch, which links to the same board in the other language.
 - **v1.13 (2026-10-19):** New favicon: the logo's tennis ball (accent `#D7FF3A` ball, ink seams). `app/icon.svg` for modern browsers, `app/favicon.ico` (16/32/48px) as the fallback, and `app/apple-icon.png` (180px, ball on ink) for home screens. No board changes on the canvas.

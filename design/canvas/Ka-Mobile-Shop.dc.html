@@ -157,7 +157,7 @@ class Component extends DCLogic {
     const isDark = this.state.dark ?? (this.props.dark ?? false);
     return { accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '', toggleTheme: () => this.setState({ dark: !isDark }) };
   }
-  eur(n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
+  eur(n) { return Math.round(n * 2.91).toLocaleString('ka-GE') + ' ₾'; }
   chip(on) { return { pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' }; }
   toCard(p, accent) {
     const added = this.state.added.indexOf(p.name) !== -1;
