@@ -62,10 +62,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
           {p.colour && p.colours && <ColourPicker lang={lang} current={p.slug} options={p.colours} />}
 
-          <AddToCart item={toCartItem(p)} grips={p.kind === "racket" && !p.junior} />
+          <AddToCart item={toCartItem(p)} grips={p.kind === "racket" && !p.junior} sizes={p.sizes} />
 
           <ul className={`card ${styles.perks}`}>
-            {t.product.perks.map((perk) => <li key={perk}>✓ {perk}</li>)}
+            {(p.kind === "racket" ? t.product.perks : t.product.perks.slice(1)).map((perk) => <li key={perk}>✓ {perk}</li>)}
           </ul>
 
           {p.specs && (

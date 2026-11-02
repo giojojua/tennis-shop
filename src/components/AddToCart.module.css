@@ -15,6 +15,51 @@
   margin-right: 6px;
 }
 
+/* Shoe sizes: chips in a grid, the guide link beside the label */
+.sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sizeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.sizeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.sizeGrid :global(.chip) {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Tried to add without a size */
+.missing .sizeGrid :global(.chip) {
+  border-color: var(--sale);
+}
+
+.hint {
+  margin: 0;
+  color: var(--sale);
+  font-weight: 700;
+}
+
 .bar {
   display: flex;
   flex-direction: column;
@@ -45,6 +90,10 @@
     display: grid;
     grid-template-columns: auto repeat(4, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  .sizeGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .grips :global(.chip) {

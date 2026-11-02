@@ -7,7 +7,7 @@ import re
 import sys
 
 D = sys.argv[1]
-BASE = ["Main", "Shop", "Product", "Cart", "Search", "Mobile-Home", "Mobile-Shop", "Mobile-Product", "Mobile-Cart", "Mobile-Search"]
+BASE = ["Main", "Shop", "Product", "Cart", "Search", "Mobile-Home", "Mobile-Shop", "Mobile-Product", "Mobile-Cart", "Mobile-Search", "Shoe", "Mobile-Shoe"]
 FONT_LINK_OLD = "family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap"
 FONT_LINK_NEW = "family=Unbounded:wght@500;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;family=Noto+Sans+Georgian:wght@400;500;700;800;900&amp;display=swap"
 
@@ -65,7 +65,8 @@ WHOLE = {
     "Drops, restocks and member-only offers. No spam, just tennis.": "სიახლეები, მარაგის განახლება და შეთავაზებები მხოლოდ წევრებისთვის. სპამის გარეშე, მხოლოდ ჩოგბურთი.",
     "Email address": "ელფოსტა", "Subscribe": "გამოწერა", "Shop": "მაღაზია", "Help": "დახმარება", "Shipping &amp; returns": "მიწოდება და დაბრუნება",
     "Grip size guide": "სახელურის ზომის გზამკვლევი", "Size guide": "ზომების გზამკვლევი",
-    "Privacy": "კონფიდენციალურობა", "Terms": "წესები და პირობები", "Contact us": "კონტაქტი", "© 2026 Baseline Tennis Shop": "© 2026 Baseline ჩოგბურთის მაღაზია",
+    "Privacy": "კონფიდენციალურობა", "Terms": "წესები და პირობები",
+    "Size (EU)": "ზომა (EU)", "Choose your size first.": "ჯერ აირჩიე ზომა.", "Nike · Hard court": "Nike · მყარი კორტი", "Contact us": "კონტაქტი", "© 2026 Baseline Tennis Shop": "© 2026 Baseline ჩოგბურთის მაღაზია",
     "Privacy · Terms": "კონფიდენციალურობა · პირობები", "Main": "მთავარი მენიუ", "Search products": "პროდუქტების ძიება",
     "Toggle dark mode": "მუქი რეჟიმის გადართვა", "Added": "დაემატა",
     "Home": "მთავარი", "/ Rackets": "/ ჩოგნები", "All": "ყველა", "Sort": "დალაგება", "Featured": "რეკომენდებული",
@@ -113,6 +114,9 @@ PARTS = [
     ("'Nothing matches “' + q.trim() + '”'", "'„' + q.trim() + '“ — ვერაფერი მოიძებნა'"),
     ("const label = { racket: 'Racket', shoe: 'Shoe', ball: 'Ball', string: 'String', bag: 'Bag' };",
      "const label = { racket: 'ჩოგანი', shoe: 'ფეხსაცმელი', ball: 'ბურთი', string: 'სიმი', bag: 'ჩანთა' };"),
+    ("Nike Zoom Vapor 12 for men, with a hard court outsole. Colour: {{colour}}.", "Nike Zoom Vapor 12 მამაკაცებისთვის, მყარი კორტის ძირით. ფერი: {{colour}}."),
+    ("Added Zoom Vapor 12 · EU {{size}}. ", "დაემატა: Zoom Vapor 12 · EU {{size}}. "),
+    ("{ k: 'Model', v: 'Zoom Vapor 12' }, { k: 'For', v: 'Men' }, { k: 'Court', v: 'Hard court' }", "{ k: 'მოდელი', v: 'Zoom Vapor 12' }, { k: 'ვისთვის', v: 'მამაკაცი' }, { k: 'კორტი', v: 'მყარი კორტი' }"),
     ("label: o ?? 'All',", "label: o ? (({ Men: 'მამაკაცი', Women: 'ქალი' })[o] || o) : 'ყველა',"),
     ("spec: p.brand + ' · ' + p.kind,", "spec: p.brand + ' · ' + KINDS[p.kind],"),
     ("meta: p.brand + ' · ' + p.kind,", "meta: p.brand + ' · ' + KINDS[p.kind],"),
@@ -178,7 +182,7 @@ for name in BASE:
 
 # Dark / tablet wrappers import the Georgian boards
 WRAP = {"Desktop-Dark": (None, True), "Tablet": (None, False), "Tablet-Dark": (None, True), "Mobile-Dark": (None, True)}
-pages = {"Home": "Main", "Shop": "Shop", "Product": "Product", "Cart": "Cart", "Search": "Search"}
+pages = {"Home": "Main", "Shop": "Shop", "Product": "Product", "Cart": "Cart", "Search": "Search", "Shoe": "Shoe"}
 for prefix in WRAP:
     for page, board in pages.items():
         src = read(f"{prefix}-{page}")

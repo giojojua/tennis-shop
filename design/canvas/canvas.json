@@ -681,6 +681,118 @@
       "title": "მობილური · დახმარება · მუქი",
       "is_interactive": true,
       "page": "ka"
+    },
+    "Shoe.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 2400,
+      "title": "Product · Shoe sizes",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Shoe.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 2400,
+      "title": "პროდუქტი · ფეხსაცმლის ზომები",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Desktop-Dark-Shoe.dc.html": {
+      "x": 10640,
+      "y": 4820,
+      "w": 1440,
+      "h": 2400,
+      "title": "Product · Shoe sizes · Dark",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Desktop-Dark-Shoe.dc.html": {
+      "x": 10640,
+      "y": 4820,
+      "w": 1440,
+      "h": 2400,
+      "title": "პროდუქტი · ფეხსაცმლის ზომები · მუქი",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Tablet-Shoe.dc.html": {
+      "x": 6624,
+      "y": 9640,
+      "w": 1024,
+      "h": 2500,
+      "title": "Tablet · Product · Shoe sizes",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Shoe.dc.html": {
+      "x": 6624,
+      "y": 9640,
+      "w": 1024,
+      "h": 2500,
+      "title": "პლანშეტი · პროდუქტი · ფეხსაცმლის ზომები",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Tablet-Dark-Shoe.dc.html": {
+      "x": 6624,
+      "y": 14660,
+      "w": 1024,
+      "h": 2500,
+      "title": "Tablet · Product · Shoe sizes · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Dark-Shoe.dc.html": {
+      "x": 6624,
+      "y": 14660,
+      "w": 1024,
+      "h": 2500,
+      "title": "პლანშეტი · პროდუქტი · ფეხსაცმლის ზომები · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Shoe.dc.html": {
+      "x": 2820,
+      "y": 19680,
+      "w": 390,
+      "h": 2600,
+      "title": "Mobile · Product · Shoe sizes",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Shoe.dc.html": {
+      "x": 2820,
+      "y": 19680,
+      "w": 390,
+      "h": 2600,
+      "title": "მობილური · პროდუქტი · ფეხსაცმლის ზომები",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Dark-Shoe.dc.html": {
+      "x": 2820,
+      "y": 24800,
+      "w": 390,
+      "h": 2600,
+      "title": "Mobile · Product · Shoe sizes · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Dark-Shoe.dc.html": {
+      "x": 2820,
+      "y": 24800,
+      "w": 390,
+      "h": 2600,
+      "title": "მობილური · პროდუქტი · ფეხსაცმლის ზომები · მუქი",
+      "is_interactive": true,
+      "page": "ka"
     }
   },
   "createdOnFiles": {
@@ -695,8 +807,8 @@
   "notes": {
     "flow": {
       "kind": "title1",
-      "maxW": 10560,
-      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search · Help pages",
+      "maxW": 12080,
+      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search · Help pages · Shoe sizes",
       "w": 240,
       "x": 0,
       "y": -300,
@@ -704,7 +816,7 @@
     },
     "mobile": {
       "kind": "title1",
-      "maxW": 2740,
+      "maxW": 3210,
       "text": "Mobile · 390 px · Light",
       "w": 240,
       "x": 0,
@@ -716,7 +828,7 @@
       "text": "Desktop · 1440 px · Dark",
       "x": 0,
       "y": 4520,
-      "maxW": 10560,
+      "maxW": 12080,
       "page": "en"
     },
     "tabletLight": {
@@ -724,7 +836,7 @@
       "text": "Laptop / tablet · 1024 px · Light",
       "x": 0,
       "y": 9340,
-      "maxW": 6544,
+      "maxW": 7648,
       "page": "en"
     },
     "tabletDark": {
@@ -732,7 +844,7 @@
       "text": "Laptop / tablet · 1024 px · Dark",
       "x": 0,
       "y": 14360,
-      "maxW": 6544,
+      "maxW": 7648,
       "page": "en"
     },
     "mobileDark": {
@@ -740,13 +852,13 @@
       "text": "Mobile · 390 px · Dark",
       "x": 0,
       "y": 24500,
-      "maxW": 2740,
+      "maxW": 3210,
       "page": "en"
     },
     "ka_flow": {
       "kind": "title1",
-      "maxW": 10560,
-      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება · დახმარება",
+      "maxW": 12080,
+      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება · დახმარება · ფეხსაცმლის ზომები",
       "w": 240,
       "x": 0,
       "y": -300,
@@ -754,7 +866,7 @@
     },
     "ka_mobile": {
       "kind": "title1",
-      "maxW": 2740,
+      "maxW": 3210,
       "text": "მობილური · 390 px · ღია",
       "w": 240,
       "x": 0,
@@ -766,7 +878,7 @@
       "text": "დესკტოპი · 1440 px · მუქი",
       "x": 0,
       "y": 4520,
-      "maxW": 10560,
+      "maxW": 12080,
       "page": "ka"
     },
     "ka_tabletLight": {
@@ -774,7 +886,7 @@
       "text": "ლეპტოპი / პლანშეტი · 1024 px · ღია",
       "x": 0,
       "y": 9340,
-      "maxW": 6544,
+      "maxW": 7648,
       "page": "ka"
     },
     "ka_tabletDark": {
@@ -782,7 +894,7 @@
       "text": "ლეპტოპი / პლანშეტი · 1024 px · მუქი",
       "x": 0,
       "y": 14360,
-      "maxW": 6544,
+      "maxW": 7648,
       "page": "ka"
     },
     "ka_mobileDark": {
@@ -790,7 +902,7 @@
       "text": "მობილური · 390 px · მუქი",
       "x": 0,
       "y": 24500,
-      "maxW": 2740,
+      "maxW": 3210,
       "page": "ka"
     }
   },
@@ -867,7 +979,19 @@
     "Mobile-Info.dc.html",
     "Ka-Mobile-Info.dc.html",
     "Mobile-Dark-Info.dc.html",
-    "Ka-Mobile-Dark-Info.dc.html"
+    "Ka-Mobile-Dark-Info.dc.html",
+    "Shoe.dc.html",
+    "Ka-Shoe.dc.html",
+    "Desktop-Dark-Shoe.dc.html",
+    "Ka-Desktop-Dark-Shoe.dc.html",
+    "Tablet-Shoe.dc.html",
+    "Ka-Tablet-Shoe.dc.html",
+    "Tablet-Dark-Shoe.dc.html",
+    "Ka-Tablet-Dark-Shoe.dc.html",
+    "Mobile-Shoe.dc.html",
+    "Ka-Mobile-Shoe.dc.html",
+    "Mobile-Dark-Shoe.dc.html",
+    "Ka-Mobile-Dark-Shoe.dc.html"
   ],
   "pages": [
     {

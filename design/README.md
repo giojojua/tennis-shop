@@ -10,11 +10,11 @@ The canvas is the source of truth. These files are a versioned snapshot, so desi
 
 | Row | Width | Theme | Files |
 |---|---|---|---|
-| Desktop | 1440px | Light | `Main`, `Shop`, `Product`, `Cart`, `Search`, `Info` (help pages) |
+| Desktop | 1440px | Light | `Main`, `Shop`, `Product`, `Cart`, `Search`, `Info` (help pages), `Shoe` (product with shoe sizes) |
 | Desktop | 1440px | Dark | `Desktop-Dark-*` |
 | Laptop / tablet | 1024px | Light | `Tablet-*` |
 | Laptop / tablet | 1024px | Dark | `Tablet-Dark-*` |
-| Mobile | 390px | Light | `Mobile-Home`, `Mobile-Shop`, `Mobile-Product`, `Mobile-Cart`, `Mobile-Search`, `Mobile-Info` |
+| Mobile | 390px | Light | `Mobile-Home`, `Mobile-Shop`, `Mobile-Product`, `Mobile-Cart`, `Mobile-Search`, `Mobile-Info`, `Mobile-Shoe` |
 | Mobile | 390px | Dark | `Mobile-Dark-*` |
 
 Plus `Tokens.dc.html`: colours, type and components in both themes.
@@ -29,7 +29,7 @@ The canvas has two **pages** with the same layout: **ქართული (Geor
 
 ## Regenerating the Georgian and help boards
 
-`design/tools/ka_boards.py` builds the `Ka-*` boards from the English ones (translations, links, lari format), and `design/tools/info_boards.py` builds the help-page boards from the Cart boards' header and footer plus the page texts in `src/lib/pages.ts`. Edit the English boards, then run them on a copy of the canvas files (`python3 design/tools/ka_boards.py design/canvas`, then `info_boards.py design/canvas pages.json`).
+`design/tools/ka_boards.py` builds the `Ka-*` boards from the English ones (translations, links, lari format), `design/tools/shoe_boards.py` builds the shoe boards from the Product boards (run it before `ka_boards.py`), and `design/tools/info_boards.py` builds the help-page boards from the Cart boards' header and footer plus the page texts in `src/lib/pages.ts`. Edit the English boards, then run them on a copy of the canvas files (`python3 design/tools/ka_boards.py design/canvas`, then `info_boards.py design/canvas pages.json`).
 
 ## File format
 

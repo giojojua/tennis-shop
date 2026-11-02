@@ -20,7 +20,16 @@ export function ProductCard({ product: p }: { product: CardProduct }) {
           <ProductMedia kind={p.kind} image={p.image} alt={p.name} sizes="300px" paint={p.swatch?.[0]} />
         </Link>
         {p.badge && <span className={styles.badge}>{p.badge}</span>}
-        <QuickAdd item={toCartItem(p)} />
+        {p.kind === "shoe" ? (
+          // Shoes need a size, so the card's "+" opens the product page to choose one
+          <Link href={href} className={styles.add} aria-label={t.card.choose(p.name)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </Link>
+        ) : (
+          <QuickAdd item={toCartItem(p)} />
+        )}
       </div>
       <div className={styles.body}>
         <div className={styles.row}>

@@ -6,6 +6,7 @@ import shoeData from "@/data/shoes.json";
 import stringData from "@/data/strings.json";
 import { swatch, trailingColour } from "./colours";
 import { toGel } from "./format";
+import { shoeSizes } from "./pages";
 import { defaultLang, type Lang } from "./i18n";
 
 // Server-side catalogue, built once per language. Client components should only
@@ -42,14 +43,16 @@ export type Product = {
   /** The same model in each colour it comes in (this one included). */
   colours?: ColourOption[];
   specs?: Record<string, string>;
+  /** Shoes: the EU sizes it comes in. */
+  sizes?: string[];
 };
 
 export type ColourOption = { slug: string; name: string; swatch: string[]; image?: string };
 
 /** The fields a product card needs — what list pages send to the browser. */
-export type CardProduct = Omit<Product, "description" | "specs" | "line" | "images" | "colour" | "colours">;
+export type CardProduct = Omit<Product, "description" | "specs" | "line" | "images" | "colour" | "colours" | "sizes">;
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const toCard = ({ description, specs, line, images, colour, colours, ...card }: Product): CardProduct => card;
+export const toCard = ({ description, specs, line, images, colour, colours, sizes, ...card }: Product): CardProduct => card;
 
 export type Collection = {
   slug: string;
@@ -189,6 +192,7 @@ function build(lang: Lang) {
       tone: tone(s.brand, s.id),
       colors: [],
       colour: s.colour,
+      sizes: shoeSizes[gender].map((r) => r[0]),
       description: t.shoe(s.brand, s.line, gender, s.surface ?? null, s.colour),
       specs: {
         [t.brand]: s.brand,
