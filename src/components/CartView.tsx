@@ -2,15 +2,12 @@
 
 import Link from "next/link";
 import { cart, useCart } from "@/lib/cart";
-import { eur } from "@/lib/format";
+import { gel, SHIPPING_GEL as SHIPPING } from "@/lib/format";
 import { href } from "@/lib/i18n";
 import { useLang } from "./LangProvider";
 import { ProductMedia } from "./ProductMedia";
 import { QtyStepper } from "./QtyStepper";
 import styles from "./CartView.module.css";
-
-/** Flat delivery charge, added to every order. */
-const SHIPPING = 5.9;
 
 export function CartView() {
   const lines = useCart();
@@ -43,7 +40,7 @@ export function CartView() {
               <button type="button" className={styles.remove} onClick={() => cart.remove(index)}>{t.remove}</button>
             </div>
             <QtyStepper value={l.qty} onChange={(n) => cart.setQty(index, n)} />
-            <strong className={styles.total}>{eur(l.price * l.qty)}</strong>
+            <strong className={styles.total}>{gel(l.price * l.qty, lang)}</strong>
           </article>
         ))}
       </section>
@@ -51,9 +48,9 @@ export function CartView() {
       <aside aria-labelledby="summary" className={`card ${styles.summary}`}>
         <h2 id="summary" style={{ margin: 0 }}>{t.summary}</h2>
         <dl>
-          <div><dt>{t.subtotal}</dt><dd>{eur(subtotal)}</dd></div>
-          <div><dt>{t.shipping}</dt><dd>{eur(SHIPPING)}</dd></div>
-          <div className={styles.grand}><dt>{t.total}</dt><dd>{eur(subtotal + SHIPPING)}</dd></div>
+          <div><dt>{t.subtotal}</dt><dd>{gel(subtotal, lang)}</dd></div>
+          <div><dt>{t.shipping}</dt><dd>{gel(SHIPPING, lang)}</dd></div>
+          <div className={styles.grand}><dt>{t.total}</dt><dd>{gel(subtotal + SHIPPING, lang)}</dd></div>
         </dl>
         <button type="button" className="btn btn-accent">{t.checkout}</button>
         <p className="muted" style={{ margin: 0, fontSize: 13, textAlign: "center" }}>{t.vat}</p>
@@ -62,7 +59,7 @@ export function CartView() {
       <div className={styles.checkoutBar}>
         <div>
           <small className="muted">{t.total}</small>
-          <strong>{eur(subtotal + SHIPPING)}</strong>
+          <strong>{gel(subtotal + SHIPPING, lang)}</strong>
         </div>
         <button type="button" className="btn btn-accent">{t.checkout}</button>
       </div>

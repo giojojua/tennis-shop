@@ -101,7 +101,7 @@ describe("toCard", () => {
     expect(card).not.toHaveProperty("description");
     expect(card).not.toHaveProperty("specs");
     expect(card).not.toHaveProperty("line");
-    expect(card).toMatchObject({ slug: "wilson-defyer-100", name: "Defyer 100", price: 280, kind: "racket" });
+    expect(card).toMatchObject({ slug: "wilson-defyer-100", name: "Defyer 100", price: 815, kind: "racket" });
   });
 });
 
@@ -141,5 +141,18 @@ describe("colours", () => {
     const card = toCard(getProduct("wilson-team-6-pack-navy")!);
     expect(card).not.toHaveProperty("images");
     expect(card).not.toHaveProperty("colours");
+  });
+});
+
+describe("shoe sizes", () => {
+  it("gives every shoe the EU sizes for its gender, and nothing else sizes", () => {
+    for (const p of products) {
+      if (p.kind !== "shoe") expect(p.sizes).toBeUndefined();
+      else expect(p.sizes).toEqual(p.gender === "Women" ? ["36", "36.5", "37.5", "38", "38.5", "39", "40", "40.5", "41", "42"] : ["40", "40.5", "41", "42", "42.5", "43", "44", "44.5", "45", "46", "47"]);
+    }
+  });
+
+  it("keeps sizes off product cards", () => {
+    expect(toCard(getProduct("nike-men-s-zoom-vapor-12-hc-magnolia")!)).not.toHaveProperty("sizes");
   });
 });

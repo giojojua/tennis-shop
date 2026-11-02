@@ -25,14 +25,18 @@ export function Footer({ lang }: { lang: Lang }) {
         </nav>
         <nav aria-label={t.help} className={styles.links}>
           <strong>{t.help}</strong>
-          <Link href={href(lang)}>{t.shipping}</Link>
-          <Link href={href(lang)}>{t.grip}</Link>
-          <Link href={href(lang)}>{t.contact}</Link>
+          <Link href={href(lang, "/shipping")}>{t.shipping}</Link>
+          <Link href={href(lang, "/size-guide")}>{t.grip}</Link>
+          <Link href={href(lang, "/contact")}>{t.contact}</Link>
         </nav>
       </div>
       <div className={`container ${styles.legal}`}>
         <span>{t.copyright}</span>
-        <span>{t.legal}</span>
+        <nav aria-label={`${t.privacy} · ${t.terms}`} className={styles.legalLinks}>
+          <Link href={href(lang, "/privacy")}>{t.privacy}</Link>
+          <span aria-hidden="true">·</span>
+          <Link href={href(lang, "/terms")}>{t.terms}</Link>
+        </nav>
       </div>
     </footer>
   );

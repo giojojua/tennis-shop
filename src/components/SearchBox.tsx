@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import type { Suggestion } from "@/app/api/search/route";
-import { eur } from "@/lib/format";
+import { gel } from "@/lib/format";
 import { href } from "@/lib/i18n";
 import { useLang } from "./LangProvider";
 import styles from "./SearchBox.module.css";
@@ -100,7 +100,7 @@ export function SearchBox({ defaultValue = "", variant = "header" }: { defaultVa
                     <small className="muted">{[s.brand, t.kinds[s.kind as keyof typeof t.kinds]].filter(Boolean).join(" · ")}</small>
                     {s.name}
                   </span>
-                  <strong>{eur(s.price)}</strong>
+                  <strong>{gel(s.price, lang)}</strong>
                 </Link>
               </li>
             ))}

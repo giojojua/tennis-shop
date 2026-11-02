@@ -109,3 +109,12 @@
     padding-block: 28px 32px;
   }
 }
+
+.legalLinks {
+  display: flex;
+  gap: 8px;
+}
+
+.legalLinks a:hover {
+  color: #ffffff;
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { eur } from "@/lib/format";
+import { gel } from "@/lib/format";
 import { href } from "@/lib/i18n";
 import type { Product } from "@/lib/products";
 import { useLang } from "./LangProvider";
@@ -38,7 +38,7 @@ export function SurfacePicker({ picks }: { picks: Record<Surface, SurfaceItem[]>
               <Link href={href(lang, `/product/${p.slug}`)} className="card lift">
                 <span className="display">{p.name}</span>
                 <span className="muted">{p.spec}</span>
-                <strong>{eur(p.price)}</strong>
+                <strong>{gel(p.price, lang)}</strong>
               </Link>
             </li>
           ))}

@@ -71,3 +71,21 @@ test("the language switch is in the phone header", async ({ page }) => {
   const box = (await sw.boundingBox())!;
   expect(box.height).toBeGreaterThanOrEqual(44);
 });
+
+test("help pages list each other in a swipe row", async ({ page }) => {
+  await page.goto("/en/terms");
+  const row = page.locator("main").getByRole("navigation", { name: "Help" });
+  await expect(row.getByRole("link", { name: "Terms" })).toHaveAttribute("aria-current", "page");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("shoe sizes sit five to a row and the pinned add button asks for a size", async ({ page }) => {
+  await page.goto("/en/product/nike-men-s-zoom-vapor-12-hc-magnolia");
+  const chips = page.getByRole("group", { name: "Size (EU)" }).getByRole("button");
+  const tops = await chips.evaluateAll((els) => els.slice(0, 6).map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(tops.slice(0, 5)).size).toBe(1);
+  expect(tops[5]).toBeGreaterThan(tops[0]);
+  await page.getByRole("button", { name: /^Add · / }).click();
+  await expect(page.locator("main").getByRole("alert")).toBeVisible();
+});

@@ -75,7 +75,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="color: var(--muted)">Wilson · Holds 6 rackets</span>
 <h1 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -0.04em">Team 6 Pack {{colour}}</h1>
-<p style="margin: 0; font-size: 24px; font-weight: 800">€75</p>
+<p style="margin: 0; font-size: 24px; font-weight: 800">₾218</p>
 </div>
 <p style="margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6">Carries up to 6 rackets, with room for shoes, balls and the rest of your kit.</p>
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -85,7 +85,6 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </ul>
 </div>
 <ul style="display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 18px; list-style: none; border-radius: 22px; border: 1px solid var(--line); background: var(--surface)">
-<li>✓ Strung by hand to your tension</li>
 <li>✓ Next-day dispatch</li>
 </ul>
 <details open style="border-top: 1px solid var(--line)">
@@ -142,9 +141,9 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
 <nav aria-label="Shop" style="display: flex; flex-direction: column; gap: 4px"><strong style="margin-bottom: 6px; color: #FFFFFF">Shop</strong><a href="Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">Rackets</a><a href="Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">Shoes</a><a href="Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">Balls</a><a href="Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">Strings</a><a href="Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">Bags</a><a href="Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">Sale</a></nav>
-<nav aria-label="Help" style="display: flex; flex-direction: column; gap: 4px"><strong style="margin-bottom: 6px; color: #FFFFFF">Help</strong><a href="Mobile-Home.dc.html" style="min-height: 36px; color: #B9C2BC">Shipping &amp; returns</a><a href="Mobile-Home.dc.html" style="min-height: 36px; color: #B9C2BC">Grip size guide</a><a href="Mobile-Home.dc.html" style="min-height: 36px; color: #B9C2BC">Contact us</a></nav>
+<nav aria-label="Help" style="display: flex; flex-direction: column; gap: 4px"><strong style="margin-bottom: 6px; color: #FFFFFF">Help</strong><a href="Mobile-Info.dc.html" style="min-height: 36px; color: #B9C2BC">Shipping &amp; returns</a><a href="Mobile-Info.dc.html" style="min-height: 36px; color: #B9C2BC">Size guide</a><a href="Mobile-Info.dc.html" style="min-height: 36px; color: #B9C2BC">Contact us</a></nav>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px"><span>© 2026 Baseline Tennis Shop</span><span>Privacy · Terms</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px"><span>© 2026 Baseline Tennis Shop</span><span><a href="Mobile-Info.dc.html" style="color: #B9C2BC">Privacy</a> · <a href="Mobile-Info.dc.html" style="color: #B9C2BC">Terms</a></span></div>
 </div>
 </footer>
 
@@ -173,7 +172,7 @@ class Component extends DCLogic {
     const isDark = this.state.dark ?? (this.props.dark ?? false);
     return { accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '', toggleTheme: () => this.setState({ dark: !isDark }) };
   }
-  eur(n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
+  eur(n) { return '₾' + Math.round(n * 2.91).toLocaleString('en-GB'); }
   chip(on) { return { pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' }; }
   toCard(p, accent) {
     const added = this.state.added.indexOf(p.name) !== -1;

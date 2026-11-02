@@ -40,7 +40,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <span style="font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 800; font-size: 18px">Baseline</span>
 </a>
 <div style="display: flex; align-items: center; gap: 4px">
-<a href="Ka-Mobile-Home.dc.html" hreflang="en" lang="en" aria-label="Switch to English" title="English" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.22); border-radius: 999px; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, sans-serif">EN</a>
+<a href="Mobile-Home.dc.html" hreflang="en" lang="en" aria-label="Switch to English" title="English" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.22); border-radius: 999px; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, sans-serif">EN</a>
 <button type="button" onClick="{{toggleTheme}}" aria-label="მუქი რეჟიმის გადართვა" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
 <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
 <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
@@ -186,9 +186,9 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
 <nav aria-label="მაღაზია" style="display: flex; flex-direction: column; gap: 4px"><strong style="margin-bottom: 6px; color: #FFFFFF">მაღაზია</strong><a href="Ka-Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">ჩოგნები</a><a href="Ka-Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">ფეხსაცმელი</a><a href="Ka-Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">ბურთები</a><a href="Ka-Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">სიმები</a><a href="Ka-Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">ჩანთები</a><a href="Ka-Mobile-Shop.dc.html" style="min-height: 36px; color: #B9C2BC">ფასდაკლება</a></nav>
-<nav aria-label="დახმარება" style="display: flex; flex-direction: column; gap: 4px"><strong style="margin-bottom: 6px; color: #FFFFFF">დახმარება</strong><a href="Ka-Mobile-Home.dc.html" style="min-height: 36px; color: #B9C2BC">მიწოდება და დაბრუნება</a><a href="Ka-Mobile-Home.dc.html" style="min-height: 36px; color: #B9C2BC">სახელურის ზომის გზამკვლევი</a><a href="Ka-Mobile-Home.dc.html" style="min-height: 36px; color: #B9C2BC">კონტაქტი</a></nav>
+<nav aria-label="დახმარება" style="display: flex; flex-direction: column; gap: 4px"><strong style="margin-bottom: 6px; color: #FFFFFF">დახმარება</strong><a href="Ka-Mobile-Info.dc.html" style="min-height: 36px; color: #B9C2BC">მიწოდება და დაბრუნება</a><a href="Ka-Mobile-Info.dc.html" style="min-height: 36px; color: #B9C2BC">ზომების გზამკვლევი</a><a href="Ka-Mobile-Info.dc.html" style="min-height: 36px; color: #B9C2BC">კონტაქტი</a></nav>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px"><span>© 2026 Baseline ჩოგბურთის მაღაზია</span><span>კონფიდენციალურობა · პირობები</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px"><span>© 2026 Baseline ჩოგბურთის მაღაზია</span><span><a href="Ka-Mobile-Info.dc.html" style="color: #B9C2BC">კონფიდენციალურობა</a> · <a href="Ka-Mobile-Info.dc.html" style="color: #B9C2BC">წესები და პირობები</a></span></div>
 </div>
 </footer>
 </div>
@@ -205,7 +205,7 @@ class Component extends DCLogic {
     const isDark = this.state.dark ?? (this.props.dark ?? false);
     return { accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '', toggleTheme: () => this.setState({ dark: !isDark }) };
   }
-  eur(n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
+  eur(n) { return Math.round(n * 2.91).toLocaleString('ka-GE') + ' ₾'; }
   chip(on) { return { pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' }; }
   toCard(p, accent) {
     const added = this.state.added.indexOf(p.name) !== -1;
@@ -236,11 +236,11 @@ class Component extends DCLogic {
       .map(([name, count]) => ({ name, count }));
     const surfDefs = {
       clay: { label: 'გრუნტი', bg: '#E2643B', fg: '#0B0F0D', text: 'ხანგრძლივი გათამაშებები და სრიალი. ნაძვისებრი ძირი, რომელიც ფხვიერ გრუნტზე კარგად ეჭიდება, და სიმები, რომლებიც ბრუნს ინარჩუნებენ.',
-        picks: [{ name: "Men's Gel Resolution X Clay White", spec: 'Asics · გრუნტი', price: '€160' }, { name: 'Ultra 100 v5', spec: 'Wilson', price: '€240' }, { name: 'RPM Blast 16 1.30 Set', spec: 'Babolat · კომპლექტი', price: '€20.95' }] },
+        picks: [{ name: "Men's Gel Resolution X Clay White", spec: 'Asics · გრუნტი', price: '466 ₾' }, { name: 'Ultra 100 v5', spec: 'Wilson', price: '698 ₾' }, { name: 'RPM Blast 16 1.30 Set', spec: 'Babolat · კომპლექტი', price: '61 ₾' }] },
       hard: { label: 'მყარი', bg: '#2F5FD0', fg: '#FFFFFF', text: 'სწრაფი და ცვეთადი საფარი. რბილი ფეხსაცმელი გამძლე ძირით და ბურთები, რომლებიც დიდხანს ძლებს.',
-        picks: [{ name: "Men's Vapor Pro 3 HC White/Black", spec: 'Nike · მყარი კორტი', price: '€129.99' }, { name: 'EZONE 100 (300g) Blast Blue', spec: 'Yonex', price: '€279.90' }, { name: 'Australian Open 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '€11' }] },
+        picks: [{ name: "Men's Vapor Pro 3 HC White/Black", spec: 'Nike · მყარი კორტი', price: '378 ₾' }, { name: 'EZONE 100 (300g) Blast Blue', spec: 'Yonex', price: '815 ₾' }, { name: 'Australian Open 4 Ball Can', spec: 'Dunlop · 4 ბურთი', price: '32 ₾' }] },
       grass: { label: 'ბალახი', bg: '#2E7A4E', fg: '#FFFFFF', text: 'დაბალი ასხლეტა, სწრაფი ქულები. მსუბუქი ჩოგნები და რბილი სიმები ბადესთან ზუსტი თამაშისთვის.',
-        picks: [{ name: "Men's adizero Ubersonic 5 Grass White/Iron", spec: 'Adidas · ბალახი', price: '€150' }, { name: 'Blade 100L v10', spec: 'Wilson', price: '€250' }, { name: 'Natural Gut 16 1.30 Set', spec: 'Luxilon · კომპლექტი', price: '€70' }] }
+        picks: [{ name: "Men's adizero Ubersonic 5 Grass White/Iron", spec: 'Adidas · ბალახი', price: '436 ₾' }, { name: 'Blade 100L v10', spec: 'Wilson', price: '728 ₾' }, { name: 'Natural Gut 16 1.30 Set', spec: 'Luxilon · კომპლექტი', price: '204 ₾' }] }
     };
     const surf = surfDefs[this.state.surface];
     const surfaces = Object.keys(surfDefs).map((k) => {

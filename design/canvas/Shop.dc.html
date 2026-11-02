@@ -127,9 +127,9 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </form>
 </div>
 <nav aria-label="Shop" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Shop</strong><a href="Shop.dc.html" style="color: #B9C2BC">Rackets</a><a href="Shop.dc.html" style="color: #B9C2BC">Shoes</a><a href="Shop.dc.html" style="color: #B9C2BC">Balls</a><a href="Shop.dc.html" style="color: #B9C2BC">Strings</a><a href="Shop.dc.html" style="color: #B9C2BC">Bags</a><a href="Shop.dc.html" style="color: #B9C2BC">Sale</a></nav>
-<nav aria-label="Help" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Help</strong><a href="Main.dc.html" style="color: #B9C2BC">Shipping &amp; returns</a><a href="Main.dc.html" style="color: #B9C2BC">Grip size guide</a><a href="Main.dc.html" style="color: #B9C2BC">Contact us</a></nav>
+<nav aria-label="Help" style="display: flex; flex-direction: column; gap: 12px"><strong style="color: #FFFFFF">Help</strong><a href="Info.dc.html" style="color: #B9C2BC">Shipping &amp; returns</a><a href="Info.dc.html" style="color: #B9C2BC">Size guide</a><a href="Info.dc.html" style="color: #B9C2BC">Contact us</a></nav>
 </div>
-<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px"><span>© 2026 Baseline Tennis Shop</span><span>Privacy · Terms</span></div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px"><span>© 2026 Baseline Tennis Shop</span><span><a href="Info.dc.html" style="color: #B9C2BC">Privacy</a> · <a href="Info.dc.html" style="color: #B9C2BC">Terms</a></span></div>
 </footer>
 </div>
 </x-dc>
@@ -163,7 +163,7 @@ class Component extends DCLogic {
       photo: ['#FFFFFF', '#0B0F0D'], court: ['#1F5C45', accent], clay: ['#E2643B', '#0B0F0D'],
       soft: [isDark ? '#1E2622' : '#ECEEE6', isDark ? '#F1F3EE' : '#0B0F0D']
     };
-    const eur = (n) => '€' + (n % 1 ? n.toFixed(2) : String(n));
+    const eur = (n) => '₾' + Math.round(n * 2.91).toLocaleString('en-GB');
     const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', border: on ? 'var(--text)' : 'var(--line)' });
 
     const { brand, age, sort } = this.state;

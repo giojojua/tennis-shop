@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ColourPicker } from "@/components/ColourPicker";
 import { ProductGallery } from "@/components/ProductGallery";
 import { toCartItem } from "@/lib/cart-item";
-import { eur } from "@/lib/format";
+import { gel } from "@/lib/format";
 import { dict, href, isLang } from "@/lib/i18n";
 import { catalogue, getProduct } from "@/lib/products";
 import styles from "./page.module.css";
@@ -56,16 +56,16 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
           <span className="muted">{p.spec}</span>
           <h1 className="display h1" style={{ fontSize: "clamp(34px, 4.2vw, 56px)" }}>{p.name}</h1>
           <p className={styles.price}>
-            {eur(p.price)} {p.was && <s className="muted">{eur(p.was)}</s>}
+            {gel(p.price, lang)} {p.was && <s className="muted">{gel(p.was, lang)}</s>}
           </p>
           <p className={styles.description}>{p.description}</p>
 
           {p.colour && p.colours && <ColourPicker lang={lang} current={p.slug} options={p.colours} />}
 
-          <AddToCart item={toCartItem(p)} grips={p.kind === "racket" && !p.junior} />
+          <AddToCart item={toCartItem(p)} grips={p.kind === "racket" && !p.junior} sizes={p.sizes} />
 
           <ul className={`card ${styles.perks}`}>
-            {t.product.perks.map((perk) => <li key={perk}>✓ {perk}</li>)}
+            {(p.kind === "racket" ? t.product.perks : t.product.perks.slice(1)).map((perk) => <li key={perk}>✓ {perk}</li>)}
           </ul>
 
           {p.specs && (

@@ -4,7 +4,8 @@ import type { CartItem } from "./cart-item";
 export type { CartItem };
 export type CartLine = CartItem & { qty: number; option?: string };
 
-const KEY = "baseline-cart";
+// v2: prices are in lari now; carts saved with euro prices are dropped.
+const KEY = "baseline-cart-v2";
 const EMPTY: CartLine[] = [];
 const listeners = new Set<() => void>();
 let lines: CartLine[] | null = null;

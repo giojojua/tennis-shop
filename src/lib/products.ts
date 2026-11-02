@@ -5,6 +5,8 @@ import racketData from "@/data/rackets.json";
 import shoeData from "@/data/shoes.json";
 import stringData from "@/data/strings.json";
 import { swatch, trailingColour } from "./colours";
+import { toGel } from "./format";
+import { shoeSizes } from "./pages";
 import { defaultLang, type Lang } from "./i18n";
 
 // Server-side catalogue, built once per language. Client components should only
@@ -41,14 +43,16 @@ export type Product = {
   /** The same model in each colour it comes in (this one included). */
   colours?: ColourOption[];
   specs?: Record<string, string>;
+  /** Shoes: the EU sizes it comes in. */
+  sizes?: string[];
 };
 
 export type ColourOption = { slug: string; name: string; swatch: string[]; image?: string };
 
 /** The fields a product card needs — what list pages send to the browser. */
-export type CardProduct = Omit<Product, "description" | "specs" | "line" | "images" | "colour" | "colours">;
+export type CardProduct = Omit<Product, "description" | "specs" | "line" | "images" | "colour" | "colours" | "sizes">;
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const toCard = ({ description, specs, line, images, colour, colours, ...card }: Product): CardProduct => card;
+export const toCard = ({ description, specs, line, images, colour, colours, sizes, ...card }: Product): CardProduct => card;
 
 export type Collection = {
   slug: string;
@@ -158,7 +162,7 @@ function build(lang: Lang) {
     line: r.line,
     junior: r.category === "junior",
     spec: spec(r.brand, r.category === "junior" && t.junior, r.preStrung && t.preStrung),
-    price: r.price,
+    price: toGel(r.price),
     image: photo(r.id),
     images: gallery(r.id),
     tone: tone(r.brand, r.id),
@@ -182,12 +186,13 @@ function build(lang: Lang) {
       line: s.line,
       gender,
       spec: spec(s.brand, s.surface && t.surfaces[s.surface]),
-      price: s.price,
+      price: toGel(s.price),
       image: photo(s.id),
       images: gallery(s.id),
       tone: tone(s.brand, s.id),
       colors: [],
       colour: s.colour,
+      sizes: shoeSizes[gender].map((r) => r[0]),
       description: t.shoe(s.brand, s.line, gender, s.surface ?? null, s.colour),
       specs: {
         [t.brand]: s.brand,
@@ -209,7 +214,7 @@ function build(lang: Lang) {
       line: b.line,
       junior: b.junior,
       spec: spec(b.brand, count > 0 && t.ballCount(count), b.junior && t.junior),
-      price: b.price,
+      price: toGel(b.price),
       image: photo(b.id),
       images: gallery(b.id),
       tone: tone(b.brand, b.id),
@@ -229,7 +234,7 @@ function build(lang: Lang) {
       line: b.line,
       junior: b.junior,
       spec: spec(b.brand, holds ? t.holds(holds) : /backpack|racqpack/i.test(b.name) && t.backpack),
-      price: b.price,
+      price: toGel(b.price),
       image: photo(b.id),
       images: gallery(b.id),
       tone: tone(b.brand, b.id),
@@ -246,7 +251,7 @@ function build(lang: Lang) {
     brand: s.brand,
     line: s.line,
     spec: spec(s.brand, s.gauge, t.pack(s.pack)),
-    price: s.price,
+    price: toGel(s.price),
     image: photo(s.id),
     images: gallery(s.id),
     tone: tone(s.brand, s.id),
