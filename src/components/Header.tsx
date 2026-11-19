@@ -1,5 +1,6 @@
 import { catalogue } from "@/lib/products";
 import { dict, type Lang } from "@/lib/i18n";
+import { AccountLink } from "./AccountLink";
 import { CartLink } from "./CartLink";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
@@ -22,6 +23,7 @@ export function Header({ lang }: { lang: Lang }) {
         <div className={styles.actions}>
           <LangSwitch />
           <ThemeToggle />
+          <AccountLink />
           <CartLink />
         </div>
       </div>

@@ -168,6 +168,7 @@
   .bar {
     margin-inline: 12px;
     padding: 8px;
+    column-gap: 6px; /* keeps logo and controls on one row down to 375px */
     background: rgb(16 22 19 / 0.92);
   }
 
@@ -185,8 +186,28 @@
     display: block;
   }
 
+  /* Language, theme, account and cart all fit beside the logo: the 44px tap targets sit
+     side by side and the cart becomes a lime circle with its count as a corner badge */
+  .actions {
+    gap: 2px;
+  }
+
   .cart {
-    padding: 0 14px;
+    position: relative;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 11px;
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   .rail {

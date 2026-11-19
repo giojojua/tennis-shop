@@ -33,6 +33,8 @@ src/
       product/[slug]/    # product detail
       search/            # /search?q= results page
       cart/              # cart
+      login/ register/     # sign in, create an account
+      account/           # your account (signed in only)
     api/search/          # JSON suggestions for the header search box (?lang=en)
   components/            # Header, ProductCard, CartView, ThemeToggle, …
   data/
@@ -46,6 +48,11 @@ src/
     products.ts          # product catalogue and collections, built in each language
     search.ts            # search over every product (name, brand, line, spec)
     cart.ts              # tiny cart store (useSyncExternalStore + localStorage)
+    db.ts                # the Cloudflare D1 (SQLite) database; schema.ts holds its tables
+    accounts.ts          # users, sign-in checks and sessions (works on any Db, so tests use Node's SQLite)
+    password.ts          # PBKDF2 password hashing and session tokens (Web Crypto)
+    session.ts           # the sign-in cookie; auth-actions.ts has the register / login / logout server actions
+migrations/              # the same tables as SQL, for `wrangler d1 migrations apply`
 docs/
   DESIGN.md              # design system — colours, type, components, rules
 ```
@@ -59,17 +66,22 @@ docs/
 - **Photos:** stored in the repo as `public/products/<id>.webp`, `<id>-2.webp`, … (up to 6 per product) and listed in `src/data/photos.json`; `next/image` serves them from the site itself. Product pages show them in a gallery with a zooming viewer, and a colour picker links the colourways of one model (`src/lib/colours.ts` holds the colour swatches). A product without a photo shows the drawn illustration. See [Product photos](#product-photos).
 - **Search:** works in both languages (Georgian category words like „ჩოგანი“ too). `lib/search.ts` matches every query word against the start of words in the brand, name, model line, spec and category synonyms ("racquet", "sneakers"…), and ranks whole-word name hits first. The header box asks `/api/search` for the top 6 as you type; Enter goes to `/search?q=`, which shows every match with the usual filters.
 - **Cart:** stored in the browser (`localStorage`) and shared across components without a context provider.
+- **Accounts:** `/register`, `/login` and `/account`, in both languages. Users and sessions live in **Cloudflare D1**, Cloudflare's SQLite database (binding `DB` in `wrangler.jsonc`). The app creates its tables on first use (`src/lib/schema.ts`, also in `migrations/`), so a new database needs no setup step.
+  - **Passwords** are hashed with PBKDF2-SHA256 (100,000 rounds, a random salt each) and never stored or logged.
+  - **Signing in** sets an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production) holding a random token; the database keeps only the token's SHA-256, so a leaked database can't be used to sign in. Sessions last 30 days, and Sign out deletes them.
+  - **Guessing is limited:** after 10 wrong passwords for one email in 15 minutes, that email can't sign in until the 15 minutes pass. An unknown email gets the same answer, in the same time, as a wrong password.
+  - **Locally,** `npm run dev` and `npm start` use a local copy of the database in `.wrangler/state` (git-ignored); delete that folder to start empty.
 
 ## Tests
 
-- **Unit tests** (`tests/unit`, Vitest) check the logic without a browser: the catalogue (counts, brands, unique slugs, prices, spec lines), search (every word must match, word starts, accents/apostrophes, men vs women, synonyms), the `/api/search` route, the cart store (add, merge, 1–9 quantities, remove, saved cart, broken saved data) and price formatting. They run in about 2 seconds.
-- **Browser tests** (`tests/e2e`, Playwright) click through the real site at desktop size (1440px) and phone size (390px): every main page loads without errors or sideways scrolling, header navigation and the current-page highlight, filters, sorting, "Show more", search suggestions with the keyboard, the results page, adding to the cart, quantities, shipping costs, the dark-mode toggle, the phone filter sheet and the pinned bars.
+- **Unit tests** (`tests/unit`, Vitest) check the logic without a browser: the catalogue (counts, brands, unique slugs, prices, spec lines), search (every word must match, word starts, accents/apostrophes, men vs women, synonyms), the `/api/search` route, the cart store (add, merge, 1–9 quantities, remove, saved cart, broken saved data), price formatting, and accounts (password hashing, the registration rules, one account per email, wrong passwords, the lockout, sessions and their expiry) on an in-memory SQLite database. They run in about 2 seconds.
+- **Browser tests** (`tests/e2e`, Playwright) click through the real site at desktop size (1440px) and phone size (390px): every main page loads without errors or sideways scrolling, header navigation and the current-page highlight, filters, sorting, "Show more", search suggestions with the keyboard, the results page, adding to the cart, quantities, shipping costs, the dark-mode toggle, the phone filter sheet and the pinned bars, and accounts in both languages (register, sign out, sign in with a wrong and the right password, a taken email, field errors, the account page sending signed-out visitors to sign in).
 - **First run:** `npx playwright install chromium` downloads the test browser.
 - **On GitHub:** `.github/workflows/tests.yml` runs lint, unit tests and browser tests on every pull request and on `main`. If browser tests fail, the run has a downloadable report.
 
 ## Hosting (Cloudflare Workers)
 
-The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` (Worker name `tennis-shop`, Cloudflare Images binding for `next/image`) and `open-next.config.ts`.
+The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` (Worker name `tennis-shop`, Cloudflare Images binding for `next/image`, D1 database `tennis-shop` for accounts) and `open-next.config.ts`.
 
 - **Caching:** every page is prerendered at build time and never revalidated, so the read-only static-assets cache serves it. No R2 bucket is needed. If pages ever need revalidation (ISR), switch to the R2 cache.
 - **Auto-deploy from GitHub (recommended):** in the Cloudflare dashboard go to **Workers & Pages → Create application → Import a repository** and pick `tennis-shop`. Then set:
@@ -79,6 +91,7 @@ The site runs on Cloudflare Workers through the [OpenNext adapter](https://openn
   - Preview command (non-production branches): `npx opennextjs-cloudflare upload`
 
   Each merge to `main` then goes live, and every PR branch gets its own preview URL.
+- **Database:** on the first deploy Cloudflare creates the D1 database `tennis-shop` by itself and connects it (the `d1_databases` entry has no `database_id` on purpose); PR previews have no database yet, so their sign-in forms answer "Something went wrong" (branch previews can't create one by themselves; `wrangler.jsonc` says how to add `tennis-shop-preview`). To look inside: `npx wrangler d1 execute tennis-shop --remote --command "SELECT email, created_at FROM users"`. D1's free plan is 5 GB and 5 million row reads a day.
 - **Limits on the free plan:** 100,000 requests a day, and the Worker must be under 3 MiB gzipped (it's about 1.3 MiB).
 
 ## Product photos
@@ -98,7 +111,8 @@ See [`docs/DESIGN.md`](docs/DESIGN.md) and the design canvas linked there; a cop
 
 ## Not built yet
 
-- Checkout and payments (for example Stripe), orders and accounts
+- Checkout and payments (for example Stripe) and orders
+- Account extras: password reset and email confirmation (both need an email sender), changing name, email or password
 - A real product database or CMS, and inventory
 - Photos for the rest of the catalogue (see `scripts/photos/REPORT.md`); confirm usage rights through each brand's dealer programme
 - Prices, product names, specs and policies in the code are placeholders
