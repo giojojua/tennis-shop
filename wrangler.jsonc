@@ -25,11 +25,27 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Accounts and sessions (SQLite). Cloudflare creates the database on the
+  // first deploy; the app creates its tables on first use (src/lib/db.ts).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tennis-shop",
+      "migrations_dir": "migrations"
+    }
+  ],
   // Preview builds (every branch except main) don't inherit bindings,
-  // so the Images binding is repeated here.
+  // so they're repeated here.
   "previews": {
     "images": {
       "binding": "IMAGES"
-    }
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "tennis-shop-preview",
+        "migrations_dir": "migrations"
+      }
+    ]
   }
 }

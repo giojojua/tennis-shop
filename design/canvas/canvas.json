@@ -793,6 +793,118 @@
       "title": "მობილური · პროდუქტი · ფეხსაცმლის ზომები · მუქი",
       "is_interactive": true,
       "page": "ka"
+    },
+    "Account.dc.html": {
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "title": "Account",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Account.dc.html": {
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "title": "ანგარიში",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Desktop-Dark-Account.dc.html": {
+      "x": 12160,
+      "y": 4820,
+      "w": 1440,
+      "h": 1400,
+      "title": "Account · Dark",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Desktop-Dark-Account.dc.html": {
+      "x": 12160,
+      "y": 4820,
+      "w": 1440,
+      "h": 1400,
+      "title": "ანგარიში · მუქი",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Tablet-Account.dc.html": {
+      "x": 7728,
+      "y": 9640,
+      "w": 1024,
+      "h": 1500,
+      "title": "Tablet · Account",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Account.dc.html": {
+      "x": 7728,
+      "y": 9640,
+      "w": 1024,
+      "h": 1500,
+      "title": "პლანშეტი · ანგარიში",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Tablet-Dark-Account.dc.html": {
+      "x": 7728,
+      "y": 14660,
+      "w": 1024,
+      "h": 1500,
+      "title": "Tablet · Account · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Dark-Account.dc.html": {
+      "x": 7728,
+      "y": 14660,
+      "w": 1024,
+      "h": 1500,
+      "title": "პლანშეტი · ანგარიში · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Account.dc.html": {
+      "x": 3290,
+      "y": 19680,
+      "w": 390,
+      "h": 1800,
+      "title": "Mobile · Account",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Account.dc.html": {
+      "x": 3290,
+      "y": 19680,
+      "w": 390,
+      "h": 1800,
+      "title": "მობილური · ანგარიში",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Dark-Account.dc.html": {
+      "x": 3290,
+      "y": 24800,
+      "w": 390,
+      "h": 1800,
+      "title": "Mobile · Account · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Dark-Account.dc.html": {
+      "x": 3290,
+      "y": 24800,
+      "w": 390,
+      "h": 1800,
+      "title": "მობილური · ანგარიში · მუქი",
+      "is_interactive": true,
+      "page": "ka"
     }
   },
   "createdOnFiles": {
@@ -807,8 +919,8 @@
   "notes": {
     "flow": {
       "kind": "title1",
-      "maxW": 12080,
-      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search · Help pages · Shoe sizes",
+      "maxW": 13600,
+      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search · Help pages · Shoe sizes · Account",
       "w": 240,
       "x": 0,
       "y": -300,
@@ -816,7 +928,7 @@
     },
     "mobile": {
       "kind": "title1",
-      "maxW": 3210,
+      "maxW": 3680,
       "text": "Mobile · 390 px · Light",
       "w": 240,
       "x": 0,
@@ -828,7 +940,7 @@
       "text": "Desktop · 1440 px · Dark",
       "x": 0,
       "y": 4520,
-      "maxW": 12080,
+      "maxW": 13600,
       "page": "en"
     },
     "tabletLight": {
@@ -836,7 +948,7 @@
       "text": "Laptop / tablet · 1024 px · Light",
       "x": 0,
       "y": 9340,
-      "maxW": 7648,
+      "maxW": 8752,
       "page": "en"
     },
     "tabletDark": {
@@ -844,7 +956,7 @@
       "text": "Laptop / tablet · 1024 px · Dark",
       "x": 0,
       "y": 14360,
-      "maxW": 7648,
+      "maxW": 8752,
       "page": "en"
     },
     "mobileDark": {
@@ -852,13 +964,13 @@
       "text": "Mobile · 390 px · Dark",
       "x": 0,
       "y": 24500,
-      "maxW": 3210,
+      "maxW": 3680,
       "page": "en"
     },
     "ka_flow": {
       "kind": "title1",
-      "maxW": 12080,
-      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება · დახმარება · ფეხსაცმლის ზომები",
+      "maxW": 13600,
+      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება · დახმარება · ფეხსაცმლის ზომები · ანგარიში",
       "w": 240,
       "x": 0,
       "y": -300,
@@ -866,7 +978,7 @@
     },
     "ka_mobile": {
       "kind": "title1",
-      "maxW": 3210,
+      "maxW": 3680,
       "text": "მობილური · 390 px · ღია",
       "w": 240,
       "x": 0,
@@ -878,7 +990,7 @@
       "text": "დესკტოპი · 1440 px · მუქი",
       "x": 0,
       "y": 4520,
-      "maxW": 12080,
+      "maxW": 13600,
       "page": "ka"
     },
     "ka_tabletLight": {
@@ -886,7 +998,7 @@
       "text": "ლეპტოპი / პლანშეტი · 1024 px · ღია",
       "x": 0,
       "y": 9340,
-      "maxW": 7648,
+      "maxW": 8752,
       "page": "ka"
     },
     "ka_tabletDark": {
@@ -894,7 +1006,7 @@
       "text": "ლეპტოპი / პლანშეტი · 1024 px · მუქი",
       "x": 0,
       "y": 14360,
-      "maxW": 7648,
+      "maxW": 8752,
       "page": "ka"
     },
     "ka_mobileDark": {
@@ -902,7 +1014,7 @@
       "text": "მობილური · 390 px · მუქი",
       "x": 0,
       "y": 24500,
-      "maxW": 3210,
+      "maxW": 3680,
       "page": "ka"
     }
   },
@@ -991,7 +1103,19 @@
     "Mobile-Shoe.dc.html",
     "Ka-Mobile-Shoe.dc.html",
     "Mobile-Dark-Shoe.dc.html",
-    "Ka-Mobile-Dark-Shoe.dc.html"
+    "Ka-Mobile-Dark-Shoe.dc.html",
+    "Account.dc.html",
+    "Ka-Account.dc.html",
+    "Desktop-Dark-Account.dc.html",
+    "Ka-Desktop-Dark-Account.dc.html",
+    "Tablet-Account.dc.html",
+    "Ka-Tablet-Account.dc.html",
+    "Tablet-Dark-Account.dc.html",
+    "Ka-Tablet-Dark-Account.dc.html",
+    "Mobile-Account.dc.html",
+    "Ka-Mobile-Account.dc.html",
+    "Mobile-Dark-Account.dc.html",
+    "Ka-Mobile-Dark-Account.dc.html"
   ],
   "pages": [
     {

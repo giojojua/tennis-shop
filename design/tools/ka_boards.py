@@ -1,4 +1,4 @@
-"""Adds the language switch to the English canvas boards and builds the Georgian (Ka-*) boards from them.
+"""Adds the language switch and the account link to the English canvas boards and builds the Georgian (Ka-*) boards from them.
 
 Run: python3 ka_boards.py <canvas/project dir>
 Reads every file fully before writing it.
@@ -16,6 +16,37 @@ SWITCH = ('<a href="{href}" hreflang="{lang}" lang="{lang}" aria-label="{label}"
           'border: 1.5px solid rgba(255,255,255,0.22); border-radius: 999px; color: #FFFFFF; font-size: 14px; font-weight: 800; '
           "font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, sans-serif\">{text}</a>\n")
 TOGGLE = '<button type="button" onClick="{{toggleTheme}}"'
+
+# Account link: a 44px person icon between the theme toggle and the cart (src/components/AccountLink.tsx)
+ACCOUNT = ('<a href="{href}" aria-label="Account" class="navl" style="width: 44px; height: 44px; display: flex; align-items: center; '
+           'justify-content: center; border-radius: 999px; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
+           'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+           '<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>\n')
+CART_LINK = re.compile(r'<a href="(?:Mobile-)?Cart\.dc\.html" aria-label="Cart, ')
+# Phones: the cart is a 44px lime circle with its count as a corner badge, so four controls fit beside the logo
+PHONE_CART_OLD = ('aria-label="Cart, {{cartCount}} items" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; '
+                  'border-radius: 999px; background: {{accent}}; color: #0B0F0D; font-weight: 800">')
+PHONE_CART_NEW = ('aria-label="Cart, {{cartCount}} items" style="position: relative; display: flex; align-items: center; justify-content: center; '
+                  'width: 44px; height: 44px; border-radius: 999px; background: {{accent}}; color: #0B0F0D; font-weight: 800">')
+PHONE_COUNT_OLD = ('<span style="min-width: 22px; height: 22px; padding: 0 6px; display: flex; align-items: center; justify-content: center; '
+                   'border-radius: 999px; background: #0B0F0D; color: {{accent}}; font-size: 12px">{{cartCount}}</span>')
+PHONE_COUNT_NEW = ('<span style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; display: flex; '
+                   'align-items: center; justify-content: center; border-radius: 999px; background: #0B0F0D; color: {{accent}}; font-size: 11px; '
+                   'box-shadow: 0 0 0 2px {{accent}}">{{cartCount}}</span>')
+PHONE_ROW_OLD = '<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-left: 10px">'
+PHONE_ROW_NEW = '<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-left: 10px">'
+PHONE_ACTIONS = ('<div style="display: flex; align-items: center; gap: 4px">', '<div style="display: flex; align-items: center; gap: 2px">')
+
+
+def account(name, s):
+    phone = name.startswith("Mobile-")
+    assert len(CART_LINK.findall(s)) == 1, name
+    s = CART_LINK.sub(lambda m: ACCOUNT.format(href="Mobile-Account.dc.html" if phone else "Account.dc.html") + m.group(0), s)
+    if phone:
+        for old, new in [(PHONE_CART_OLD, PHONE_CART_NEW), (PHONE_COUNT_OLD, PHONE_COUNT_NEW), (PHONE_ROW_OLD, PHONE_ROW_NEW), PHONE_ACTIONS]:
+            assert s.count(old) == 1, (name, old[:40])
+            s = s.replace(old, new)
+    return s
 
 
 def read(name):
@@ -68,7 +99,7 @@ WHOLE = {
     "Privacy": "კონფიდენციალურობა", "Terms": "წესები და პირობები",
     "Size (EU)": "ზომა (EU)", "Choose your size first.": "ჯერ აირჩიე ზომა.", "Nike · Hard court": "Nike · მყარი კორტი", "Contact us": "კონტაქტი", "© 2026 Baseline Tennis Shop": "© 2026 Baseline ჩოგბურთის მაღაზია",
     "Privacy · Terms": "კონფიდენციალურობა · პირობები", "Main": "მთავარი მენიუ", "Search products": "პროდუქტების ძიება",
-    "Toggle dark mode": "მუქი რეჟიმის გადართვა", "Added": "დაემატა",
+    "Toggle dark mode": "მუქი რეჟიმის გადართვა", "Added": "დაემატა", "Account": "ანგარიში",
     "Home": "მთავარი", "/ Rackets": "/ ჩოგნები", "All": "ყველა", "Sort": "დალაგება", "Featured": "რეკომენდებული",
     "Price: low to high": "ფასი: ზრდადობით", "Price: high to low": "ფასი: კლებადობით", "Name": "სახელი",
     "Breadcrumb": "ნავიგაციის ბილიკი", "Categories": "კატეგორიები", "Brand": "ბრენდი", "Age": "ასაკი", "Gender": "სქესი",
@@ -134,7 +165,7 @@ def switch(s, href, lang, label, title, text):
 
 def georgian(name, s):
     # Links between boards go to the Georgian boards
-    for b in BASE + ["Info", "Mobile-Info"]:
+    for b in BASE + ["Info", "Mobile-Info", "Account", "Mobile-Account"]:
         s = s.replace(f'href="{b}.dc.html"', f'href="Ka-{b}.dc.html"')
     s = s.replace('<html lang="en">', '<html lang="ka">')
     # Lari the Georgian way: "815 ₾" (English boards write "₾815")
@@ -170,6 +201,9 @@ for name in BASE:
     if 'hreflang="ka"' not in en:
         en = fonts(en)
         en = switch(en, f"Ka-{name}.dc.html", "ka", "ქართულად", "ქართული", "ქა")
+        write(name, en)
+    if 'aria-label="Account"' not in en:
+        en = account(name, en)
         write(name, en)
     # Georgian board: from the English one, with the switch pointing back to English
     ka = en.replace(SWITCH.format(href=f"Ka-{name}.dc.html", lang="ka", label="ქართულად", title="ქართული", text="ქა"),

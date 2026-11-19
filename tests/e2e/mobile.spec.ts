@@ -89,3 +89,15 @@ test("shoe sizes sit five to a row and the pinned add button asks for a size", a
   await page.getByRole("button", { name: /^Add · / }).click();
   await expect(page.locator("main").getByRole("alert")).toBeVisible();
 });
+
+test("the logo, language, theme, account and cart share the top row", async ({ page }) => {
+  for (const lang of ["ka", "en"]) {
+    await page.goto(`/${lang}`);
+    await page.evaluate(() => document.fonts.ready);
+    const banner = page.getByRole("banner");
+    const logo = (await banner.getByRole("link", { name: "Baseline" }).first().boundingBox())!;
+    const cart = (await banner.locator(`a[href="/${lang}/cart"]`).boundingBox())!;
+    const account = (await banner.locator(`a[href="/${lang}/account"]`).boundingBox())!;
+    for (const box of [cart, account]) expect(Math.abs(box.y + box.height / 2 - (logo.y + logo.height / 2)), `${lang} header`).toBeLessThan(6);
+  }
+});

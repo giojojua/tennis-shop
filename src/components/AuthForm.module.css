@@ -1,0 +1,121 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-block: clamp(24px, 6vw, 72px) clamp(48px, 8vw, 96px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  text-align: center;
+}
+
+.head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field small {
+  font-size: 14px;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.inputWrap :global(.field) {
+  width: 100%;
+}
+
+.inputWrap :global(.field[aria-invalid]) {
+  border-color: var(--sale);
+}
+
+/* "Show password" sits inside the field on the right */
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  translate: 0 -50%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inputWrap:has(.reveal) :global(.field) {
+  padding-right: 150px;
+}
+
+.error {
+  color: var(--sale);
+  font-weight: 700;
+}
+
+.banner {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--sale);
+  font-weight: 700;
+}
+
+.banner a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.switch {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.switch a {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .head p {
+    font-size: 16px;
+  }
+
+  .form {
+    padding: 20px;
+    border-radius: 22px;
+  }
+}
