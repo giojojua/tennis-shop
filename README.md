@@ -91,7 +91,7 @@ The site runs on Cloudflare Workers through the [OpenNext adapter](https://openn
   - Preview command (non-production branches): `npx opennextjs-cloudflare upload`
 
   Each merge to `main` then goes live, and every PR branch gets its own preview URL.
-- **Database:** on the first deploy Cloudflare creates the D1 database `tennis-shop` by itself and connects it (the `d1_databases` entry has no `database_id` on purpose); PR previews are set up to use their own, `tennis-shop-preview` (the `previews` block), so test sign-ups stay out of the real one. To look inside: `npx wrangler d1 execute tennis-shop --remote --command "SELECT email, created_at FROM users"`. D1's free plan is 5 GB and 5 million row reads a day.
+- **Database:** on the first deploy Cloudflare creates the D1 database `tennis-shop` by itself and connects it (the `d1_databases` entry has no `database_id` on purpose); PR previews have no database yet, so their sign-in forms answer "Something went wrong" (branch previews can't create one by themselves; `wrangler.jsonc` says how to add `tennis-shop-preview`). To look inside: `npx wrangler d1 execute tennis-shop --remote --command "SELECT email, created_at FROM users"`. D1's free plan is 5 GB and 5 million row reads a day.
 - **Limits on the free plan:** 100,000 requests a day, and the Worker must be under 3 MiB gzipped (it's about 1.3 MiB).
 
 ## Product photos

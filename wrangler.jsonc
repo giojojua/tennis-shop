@@ -35,17 +35,14 @@
     }
   ],
   // Preview builds (every branch except main) don't inherit bindings,
-  // so they're repeated here.
+  // so they're repeated here. No database yet: `wrangler preview` can't
+  // create one, so it needs an ID. To give previews accounts, run
+  // `npx wrangler d1 create tennis-shop-preview` and add here:
+  // "d1_databases": [{ "binding": "DB", "database_name": "tennis-shop-preview",
+  //   "database_id": "<id it prints>", "migrations_dir": "migrations" }]
   "previews": {
     "images": {
       "binding": "IMAGES"
-    },
-    "d1_databases": [
-      {
-        "binding": "DB",
-        "database_name": "tennis-shop-preview",
-        "migrations_dir": "migrations"
-      }
-    ]
+    }
   }
 }

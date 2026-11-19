@@ -12,7 +12,9 @@ let ready: Promise<Db> | undefined;
 export function getDb(): Promise<Db> {
   ready ??= (async () => {
     const { env } = await getCloudflareContext({ async: true });
-    const db = (env as unknown as { DB: Db }).DB; // the D1 binding in wrangler.jsonc
+    const db = (env as unknown as { DB?: Db }).DB; // the D1 binding in wrangler.jsonc
+    // Branch previews have no database yet (see "previews" in wrangler.jsonc): the forms say "Something went wrong"
+    if (!db) throw new Error("No D1 database bound as DB");
     await ensureSchema(db);
     return db;
   })().catch((e) => {
