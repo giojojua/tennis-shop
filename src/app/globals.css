@@ -203,7 +203,10 @@ main {
   select {
     font-size: 16px;
   }
+}
 
+/* Hides what the phone header replaces (category chips, the second search box); same breakpoint as the header */
+@media (max-width: 767px) {
   .hide-phone {
     display: none !important;
   }
