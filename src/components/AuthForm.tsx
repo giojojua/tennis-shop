@@ -13,9 +13,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const t = all.account;
   const [state, action, pending] = useActionState<AuthState, FormData>(mode === "login" ? login : register, {});
   const [show, setShow] = useState(false);
-  const err = (field: "name" | "email" | "password") => state.errors?.[field] && t.errors[state.errors[field]!];
+  const err = (field: "name" | "email" | "password" | "confirm") => state.errors?.[field] && t.errors[state.errors[field]!];
 
-  const field = (name: "name" | "email" | "password", props: React.InputHTMLAttributes<HTMLInputElement>) => {
+  const field = (name: "name" | "email" | "password" | "confirm", props: React.InputHTMLAttributes<HTMLInputElement>) => {
     const error = err(name);
     const hint = name === "password" && mode === "register" ? t.passwordHint : undefined;
     const described = [error && `${name}-error`, hint && `${name}-hint`].filter(Boolean).join(" ") || undefined;
@@ -53,6 +53,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         required: true,
         minLength: mode === "register" ? 8 : undefined,
       })}
+      {/* Typed twice when registering; "Show password" reveals both */}
+      {mode === "register" && field("confirm", { type: show ? "text" : "password", autoComplete: "new-password", required: true })}
       <button type="submit" className="btn btn-solid" disabled={pending} aria-busy={pending || undefined}>
         {pending ? t.working : mode === "login" ? t.submitLogin : t.submitRegister}
       </button>

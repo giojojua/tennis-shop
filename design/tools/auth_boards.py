@@ -1,7 +1,7 @@
 """Builds the account boards (Account, Mobile-Account, Ka-Account, Ka-Mobile-Account and their dark/tablet wrappers).
 
 One interactive board per size and language walks through the three screens of src/app/[lang]/{login,register,account}:
-sign in ⇄ create account (with the same field errors as the site) → the signed-in account page → sign out.
+sign in ⇄ create account (password typed twice, with the same field errors as the site) → the signed-in account page → sign out.
 Header and footer come from the Cart boards; the texts come from account.json (the `account` block of src/lib/i18n.ts).
 Run after ka_boards.py: python3 auth_boards.py <canvas/project dir> <account.json>
 """
@@ -84,22 +84,23 @@ SIZES = {
 SCRIPT = """class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', show: false, errors: {}, banner: null, user: null };
+    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null };
   }
   go(mode) {
-    this.setState({ mode, errors: {}, banner: null, password: '', show: false });
+    this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });
   }
   submit() {
-    const { mode, name, email, password } = this.state;
+    const { mode, name, email, password, confirm } = this.state;
     const mail = email.trim().toLowerCase();
     const errors = {};
     if (mode === 'register') {
       if (!name.trim()) errors.name = 'nameRequired'; else if (name.trim().length > 80) errors.name = 'nameLong';
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(mail) || mail.length > 254) errors.email = 'emailInvalid';
       if (password.length < 8) errors.password = 'passwordShort'; else if (password.length > 200) errors.password = 'passwordLong';
+      if (!confirm) errors.confirm = 'confirmRequired'; else if (confirm !== password) errors.confirm = 'passwordsDiffer';
       if (Object.keys(errors).length) return this.setState({ errors, banner: null });
       if (mail === 'taken@example.ge') return this.setState({ errors: {}, banner: 'emailTaken' });
-      return this.setState({ mode: 'account', user: { name: name.trim(), email: mail }, errors: {}, banner: null, password: '' });
+      return this.setState({ mode: 'account', user: { name: name.trim(), email: mail }, errors: {}, banner: null, password: '', confirm: '' });
     }
     if (!mail || !password) return this.setState({ errors: {}, banner: 'wrongLogin' });
     this.setState({ mode: 'account', user: { name: %(sample)s, email: mail }, errors: {}, banner: null, password: '' });
@@ -115,7 +116,7 @@ SCRIPT = """class Component extends DCLogic {
       const error = s.errors[id] ? T.errors[s.errors[id]] : '';
       const hint = id === 'password' && register ? T.passwordHint : '';
       return {
-        id, label: T[id], type: id === 'password' && s.show ? 'text' : type, auto, value: s[id],
+        id, label: T[id], type: (id === 'password' || id === 'confirm') && s.show ? 'text' : type, auto, value: s[id],
         onInput: (e) => this.setState({ [id]: e.target.value }),
         invalid: error ? 'true' : 'false', border: error ? 'var(--sale)' : 'var(--line)',
         isPassword: id === 'password', padRight: id === 'password' ? '150px' : '14px',
@@ -125,7 +126,8 @@ SCRIPT = """class Component extends DCLogic {
     const fields = [
       ...(register ? [field('name', 'text', 'name')] : []),
       field('email', 'email', 'email'),
-      field('password', 'password', register ? 'new-password' : 'current-password')
+      field('password', 'password', register ? 'new-password' : 'current-password'),
+      ...(register ? [field('confirm', 'password', 'new-password')] : [])
     ];
     const user = s.user || { name: %(sample)s, email: 'nino@example.ge' };
     return {
@@ -144,7 +146,7 @@ SCRIPT = """class Component extends DCLogic {
       accountTitle: T.title, hello: T.hello.replace('{{x}}', user.name), since: T.memberSince.replace('{{x}}', T.sampleMonth),
       details: T.details, orders: T.orders, noOrders: T.noOrders, signOutLabel: T.signOut,
       rows: [{ k: T.name, v: user.name }, { k: T.email, v: user.email }],
-      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '' })
+      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '' })
     };
   }
 }

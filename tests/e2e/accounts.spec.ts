@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const t = {
-  en: { account: "Account", name: "Full name", email: "Email", password: "Password", create: "Create account", signIn: "Sign in", signOut: "Sign out", hello: "Hello", taken: "There's already an account", wrong: "The email or password is wrong." },
-  ka: { account: "ანგარიში", name: "სახელი და გვარი", email: "ელფოსტა", password: "პაროლი", create: "ანგარიშის შექმნა", signIn: "შესვლა", signOut: "გასვლა", hello: "გამარჯობა", taken: "ამ ელფოსტით ანგარიში უკვე არსებობს", wrong: "ელფოსტა ან პაროლი არასწორია." },
+  en: { account: "Account", name: "Full name", email: "Email", password: "Password", confirm: "Repeat password", differ: "The passwords don't match.", create: "Create account", signIn: "Sign in", signOut: "Sign out", hello: "Hello", taken: "There's already an account", wrong: "The email or password is wrong." },
+  ka: { account: "ანგარიში", name: "სახელი და გვარი", email: "ელფოსტა", password: "პაროლი", confirm: "გაიმეორე პაროლი", differ: "პაროლები ერთმანეთს არ ემთხვევა.", create: "ანგარიშის შექმნა", signIn: "შესვლა", signOut: "გასვლა", hello: "გამარჯობა", taken: "ამ ელფოსტით ანგარიში უკვე არსებობს", wrong: "ელფოსტა ან პაროლი არასწორია." },
 };
 
 // A fresh email per test, so runs never collide in the shared local database
@@ -17,6 +17,7 @@ for (const lang of ["en", "ka"] as const) {
     await main(page).getByLabel(s.name).fill(name);
     await main(page).getByLabel(s.email).fill(email);
     await main(page).getByLabel(s.password, { exact: true }).fill("forehand-2026");
+    await main(page).getByLabel(s.confirm).fill("forehand-2026");
     await main(page).getByRole("button", { name: s.create }).click();
   }
 
@@ -62,6 +63,19 @@ for (const lang of ["en", "ka"] as const) {
     await main(page).getByRole("button", { name: s.create }).click();
     for (const label of [s.name, s.email]) await expect(main(page).getByLabel(label)).toHaveAttribute("aria-invalid", "true");
     await expect(main(page).getByLabel(s.password, { exact: true })).toHaveAttribute("aria-invalid", "true");
+    await expect(main(page).getByLabel(s.confirm)).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test(`the password must be typed the same twice (${lang})`, async ({ page }) => {
+    await page.goto(`/${lang}/register`);
+    await main(page).getByLabel(s.name).fill("Nino Beridze");
+    await main(page).getByLabel(s.email).fill(newEmail());
+    await main(page).getByLabel(s.password, { exact: true }).fill("forehand-2026");
+    await main(page).getByLabel(s.confirm).fill("forehand-2025");
+    await main(page).getByRole("button", { name: s.create }).click();
+    await expect(main(page).getByLabel(s.confirm)).toHaveAttribute("aria-invalid", "true");
+    await expect(main(page).getByText(s.differ)).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/${lang}/register$`));
   });
 
   test(`the account page needs a sign-in (${lang})`, async ({ page }) => {
@@ -76,6 +90,14 @@ for (const lang of ["en", "ka"] as const) {
     await expect(page).toHaveURL(new RegExp(`/${lang}/login$`));
   });
 }
+
+test("showing the password on Create account shows both fields", async ({ page }) => {
+  await page.goto("/en/register");
+  const fields = [page.getByRole("main").getByLabel("Password", { exact: true }), page.getByRole("main").getByLabel("Repeat password")];
+  for (const f of fields) await expect(f).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  for (const f of fields) await expect(f).toHaveAttribute("type", "text");
+});
 
 test("the password can be shown while typing", async ({ page }) => {
   await page.goto("/en/login");

@@ -121,22 +121,23 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', show: false, errors: {}, banner: null, user: null };
+    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null };
   }
   go(mode) {
-    this.setState({ mode, errors: {}, banner: null, password: '', show: false });
+    this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });
   }
   submit() {
-    const { mode, name, email, password } = this.state;
+    const { mode, name, email, password, confirm } = this.state;
     const mail = email.trim().toLowerCase();
     const errors = {};
     if (mode === 'register') {
       if (!name.trim()) errors.name = 'nameRequired'; else if (name.trim().length > 80) errors.name = 'nameLong';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || mail.length > 254) errors.email = 'emailInvalid';
       if (password.length < 8) errors.password = 'passwordShort'; else if (password.length > 200) errors.password = 'passwordLong';
+      if (!confirm) errors.confirm = 'confirmRequired'; else if (confirm !== password) errors.confirm = 'passwordsDiffer';
       if (Object.keys(errors).length) return this.setState({ errors, banner: null });
       if (mail === 'taken@example.ge') return this.setState({ errors: {}, banner: 'emailTaken' });
-      return this.setState({ mode: 'account', user: { name: name.trim(), email: mail }, errors: {}, banner: null, password: '' });
+      return this.setState({ mode: 'account', user: { name: name.trim(), email: mail }, errors: {}, banner: null, password: '', confirm: '' });
     }
     if (!mail || !password) return this.setState({ errors: {}, banner: 'wrongLogin' });
     this.setState({ mode: 'account', user: { name: "ნინო ბერიძე", email: mail }, errors: {}, banner: null, password: '' });
@@ -144,7 +145,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#D7FF3A';
     const isDark = this.state.dark ?? (this.props.dark ?? false);
-    const T = {"link": "ანგარიში", "loginTitle": "შესვლა", "loginLead": "კეთილი იყოს შენი დაბრუნება. შედი, რომ ნახო შენი ანგარიში და მალე — შეკვეთებიც.", "registerTitle": "ანგარიშის შექმნა", "registerLead": "შეინახე მონაცემები სწრაფი შეკვეთისთვის და ადევნე თვალი შენს შეკვეთებს.", "name": "სახელი და გვარი", "email": "ელფოსტა", "password": "პაროლი", "passwordHint": "მინიმუმ 8 სიმბოლო.", "showPassword": "პაროლის ჩვენება", "hidePassword": "პაროლის დამალვა", "submitLogin": "შესვლა", "submitRegister": "ანგარიშის შექმნა", "working": "ერთი წამით…", "noAccount": "პირველად ხარ აქ?", "haveAccount": "უკვე გაქვს ანგარიში?", "title": "შენი ანგარიში", "hello": "გამარჯობა, {{x}}", "memberSince": "რეგისტრაცია: {{x}}", "details": "შენი მონაცემები", "orders": "შეკვეთები", "noOrders": "შეკვეთები ჯერ არ გაქვს. შეკვეთის შემდეგ აქ გამოჩნდება.", "signOut": "გასვლა", "errors": {"nameRequired": "შეიყვანე სახელი.", "nameLong": "სახელი ძალიან გრძელია.", "emailInvalid": "შეიყვანე სწორი ელფოსტა.", "passwordShort": "გამოიყენე მინიმუმ 8 სიმბოლო.", "passwordLong": "პაროლი ძალიან გრძელია.", "emailTaken": "ამ ელფოსტით ანგარიში უკვე არსებობს. ჯობია, შეხვიდე.", "wrongLogin": "ელფოსტა ან პაროლი არასწორია.", "tooMany": "ძალიან ბევრი მცდელობა. სცადე 15 წუთში.", "server": "რაღაც შეცდომა მოხდა. სცადე თავიდან."}, "header": {"searchPlaceholder": "მოძებნე პროდუქტი…", "searchLabel": "პროდუქტების ძიება", "suggestions": "შემოთავაზებები", "cart": "კალათა", "theme": "მუქი რეჟიმის გადართვა"}, "cart": "კალათა", "tracking": "-0.01em", "leading": "1.12", "sampleMonth": "ნოემბერი, 2026"};
+    const T = {"link": "ანგარიში", "loginTitle": "შესვლა", "loginLead": "კეთილი იყოს შენი დაბრუნება. შედი, რომ ნახო შენი ანგარიში და მალე — შეკვეთებიც.", "registerTitle": "ანგარიშის შექმნა", "registerLead": "შეინახე მონაცემები სწრაფი შეკვეთისთვის და ადევნე თვალი შენს შეკვეთებს.", "name": "სახელი და გვარი", "email": "ელფოსტა", "password": "პაროლი", "passwordHint": "მინიმუმ 8 სიმბოლო.", "confirm": "გაიმეორე პაროლი", "showPassword": "პაროლის ჩვენება", "hidePassword": "პაროლის დამალვა", "submitLogin": "შესვლა", "submitRegister": "ანგარიშის შექმნა", "working": "ერთი წამით…", "noAccount": "პირველად ხარ აქ?", "haveAccount": "უკვე გაქვს ანგარიში?", "title": "შენი ანგარიში", "hello": "გამარჯობა, {{x}}", "memberSince": "რეგისტრაცია: {{x}}", "details": "შენი მონაცემები", "orders": "შეკვეთები", "noOrders": "შეკვეთები ჯერ არ გაქვს. შეკვეთის შემდეგ აქ გამოჩნდება.", "signOut": "გასვლა", "errors": {"nameRequired": "შეიყვანე სახელი.", "nameLong": "სახელი ძალიან გრძელია.", "emailInvalid": "შეიყვანე სწორი ელფოსტა.", "passwordShort": "გამოიყენე მინიმუმ 8 სიმბოლო.", "confirmRequired": "პაროლი კიდევ ერთხელ შეიყვანე.", "passwordsDiffer": "პაროლები ერთმანეთს არ ემთხვევა.", "passwordLong": "პაროლი ძალიან გრძელია.", "emailTaken": "ამ ელფოსტით ანგარიში უკვე არსებობს. ჯობია, შეხვიდე.", "wrongLogin": "ელფოსტა ან პაროლი არასწორია.", "tooMany": "ძალიან ბევრი მცდელობა. სცადე 15 წუთში.", "server": "რაღაც შეცდომა მოხდა. სცადე თავიდან."}, "tracking": "-0.01em", "leading": "1.12", "sampleMonth": "ნოემბერი, 2026"};
     const s = this.state;
     const register = s.mode === 'register';
     const pick = (fn) => (e) => { if (e && e.preventDefault) e.preventDefault(); fn(); };
@@ -152,7 +153,7 @@ class Component extends DCLogic {
       const error = s.errors[id] ? T.errors[s.errors[id]] : '';
       const hint = id === 'password' && register ? T.passwordHint : '';
       return {
-        id, label: T[id], type: id === 'password' && s.show ? 'text' : type, auto, value: s[id],
+        id, label: T[id], type: (id === 'password' || id === 'confirm') && s.show ? 'text' : type, auto, value: s[id],
         onInput: (e) => this.setState({ [id]: e.target.value }),
         invalid: error ? 'true' : 'false', border: error ? 'var(--sale)' : 'var(--line)',
         isPassword: id === 'password', padRight: id === 'password' ? '150px' : '14px',
@@ -162,7 +163,8 @@ class Component extends DCLogic {
     const fields = [
       ...(register ? [field('name', 'text', 'name')] : []),
       field('email', 'email', 'email'),
-      field('password', 'password', register ? 'new-password' : 'current-password')
+      field('password', 'password', register ? 'new-password' : 'current-password'),
+      ...(register ? [field('confirm', 'password', 'new-password')] : [])
     ];
     const user = s.user || { name: "ნინო ბერიძე", email: 'nino@example.ge' };
     return {
@@ -181,7 +183,7 @@ class Component extends DCLogic {
       accountTitle: T.title, hello: T.hello.replace('{{x}}', user.name), since: T.memberSince.replace('{{x}}', T.sampleMonth),
       details: T.details, orders: T.orders, noOrders: T.noOrders, signOutLabel: T.signOut,
       rows: [{ k: T.name, v: user.name }, { k: T.email, v: user.email }],
-      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '' })
+      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '' })
     };
   }
 }
