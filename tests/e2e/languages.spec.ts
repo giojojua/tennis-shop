@@ -56,8 +56,8 @@ test("unknown pages say so in the page's language", async ({ page }) => {
   await expect(page.getByText("This page could not be found.")).toBeVisible();
 });
 
-test("the header has two rows above phone size: logo, search and buttons, then the categories", async ({ page }) => {
-  for (const width of [1440, 1280, 1024, 700]) {
+test("from 768px the header has two rows: logo, search and buttons, then the categories", async ({ page }) => {
+  for (const width of [1440, 1280, 1024, 768]) {
     await page.setViewportSize({ width, height: 800 });
     for (const lang of ["ka", "en"]) {
       await page.goto(`/${lang}/shop/rackets`);
@@ -71,6 +71,27 @@ test("the header has two rows above phone size: logo, search and buttons, then t
       expect(Math.abs(cart.y + cart.height / 2 - (logo.y + logo.height / 2)), where).toBeLessThan(6); // buttons beside the logo
       expect(nav.y, where).toBeGreaterThan(cart.y + cart.height - 2); // categories underneath
       expect((await box(banner.locator("> div").first())).height, where).toBeLessThan(130); // and nothing more
+    }
+  }
+});
+
+test("up to 767px the header uses the phone layout: buttons beside the logo, search below, category chips", async ({ page }) => {
+  for (const width of [767, 700, 641]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const lang of ["ka", "en"]) {
+      await page.goto(`/${lang}/shop/rackets`);
+      await page.evaluate(() => document.fonts.ready);
+      const banner = page.getByRole("banner");
+      const box = async (l: ReturnType<typeof banner.locator>) => (await l.boundingBox())!;
+      const logo = await box(banner.getByRole("link", { name: "Baseline" }).first());
+      const cart = await box(banner.locator(`a[href="/${lang}/cart"]`));
+      const search = await box(banner.getByRole("search"));
+      const where = `${lang} at ${width}px`;
+      expect(Math.abs(cart.y + cart.height / 2 - (logo.y + logo.height / 2)), where).toBeLessThan(6);
+      expect(search.y, where).toBeGreaterThan(cart.y + cart.height - 2); // search on its own row
+      const categories = lang === "en" ? "Categories" : "კატეგორიები";
+      await expect(banner.getByRole("navigation", { name: categories }), where).toBeVisible(); // chips under the pill
+      await expect(page.locator("main").getByRole("navigation", { name: categories }), where).toBeHidden(); // the page's own chips step aside
     }
   }
 });
