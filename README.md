@@ -34,7 +34,8 @@ src/
       search/            # /search?q= results page
       cart/              # cart
       login/ register/     # sign in, create an account
-      account/           # your account (signed in only)
+      account/           # your account and account/orders (signed in only)
+    api/me/              # who's signed in, for the header's account menu
     api/search/          # JSON suggestions for the header search box (?lang=en)
   components/            # Header, ProductCard, CartView, ThemeToggle, …
   data/
@@ -70,6 +71,7 @@ docs/
   - **Passwords** are hashed with PBKDF2-SHA256 (100,000 rounds, a random salt each) and never stored or logged.
   - **Signing in** sets an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production) holding a random token; the database keeps only the token's SHA-256, so a leaked database can't be used to sign in. Sessions last 30 days, and Sign out deletes them.
   - **Guessing is limited:** after 10 wrong passwords for one email in 15 minutes, that email can't sign in until the 15 minutes pass. An unknown email gets the same answer, in the same time, as a wrong password.
+  - **Header menu:** pages are prerendered and served from cache, so the header can't check the session itself. Signing in also sets a `signed_in=1` cookie (no secret, readable by page scripts); when it's there the header shows the account menu, which asks `/api/me` for the name. The real check is always the session cookie on the server.
   - **Locally,** `npm run dev` and `npm start` use a local copy of the database in `.wrangler/state` (git-ignored); delete that folder to start empty.
 
 ## Tests

@@ -75,6 +75,101 @@
   background: rgb(255 255 255 / 0.12);
 }
 
+/* Account menu (signed in): the person icon gets an accent dot, and opens a panel under it */
+.menuWrap {
+  position: relative;
+}
+
+.signedIn {
+  position: relative;
+}
+
+.signedIn::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgb(16 22 19);
+}
+
+.signedIn[aria-expanded="true"] {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  width: 248px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 48px -20px rgb(11 15 13 / 0.45);
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 6px;
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.who strong {
+  font-weight: 800;
+}
+
+.who span {
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuItem:hover,
+.menuItem[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+  opacity: 1;
+}
+
+/* Sign out sits apart, under a line */
+.menuSignOut {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+}
+
 /* Language switch: the other language's two letters in a 44px outlined pill */
 .lang {
   min-width: 44px;

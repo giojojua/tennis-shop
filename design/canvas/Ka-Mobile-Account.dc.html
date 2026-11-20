@@ -45,7 +45,18 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
 <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
 </button>
-<a href="Ka-Mobile-Account.dc.html" aria-label="ანგარიში" aria-current="page" class="navl" style="background: rgba(255,255,255,0.12); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<div style="position: relative">
+<sc-if value="{{signedOut}}" hint-placeholder-val="{{ true }}"><a href="Ka-Mobile-Account.dc.html" aria-label="ანგარიში" aria-current="page" class="navl" style="background: rgba(255,255,255,0.12); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a></sc-if>
+<sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuExpanded}}" aria-controls="account-menu" class="navl" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: #FFFFFF; border: 0; background: {{menuButtonBg}}; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg><span aria-hidden="true" style="position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 0 2px #101613"></span></button></sc-if>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div id="account-menu" style="position: absolute; top: calc(100% + 10px); right: 0; z-index: 30; width: 248px; padding: 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); text-align: left; box-shadow: 0 24px 48px -20px rgba(11,15,13,0.45)">
+<p style="display: flex; flex-direction: column; gap: 2px; margin: 0 0 6px; padding: 8px 12px 12px; border-bottom: 1px solid var(--line)"><strong style="font-weight: 800">{{userName}}</strong><span style="color: var(--muted); font-size: 14px; overflow-wrap: anywhere">{{userEmail}}</span></p>
+<ul style="margin: 0; padding: 0; list-style: none">
+<li><a href="Ka-Mobile-Account.dc.html" onClick="{{toProfile}}" aria-current="{{profileCurrent}}" style="display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; background: {{profileBg}}">{{profileLabel}}</a></li>
+<li><a href="Ka-Mobile-Account.dc.html" onClick="{{toOrders}}" aria-current="{{ordersCurrent}}" style="display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; background: {{ordersBg}}">{{orders}}</a></li>
+</ul>
+<button type="button" onClick="{{signOut}}" style="display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; margin-top: 6px; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: none">{{signOutLabel}}</button>
+</div></sc-if>
+</div>
 <a href="Ka-Mobile-Cart.dc.html" aria-label="კალათა, {{cartCount}} ნივთი" style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: {{accent}}; color: #0B0F0D; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><span style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #0B0F0D; color: {{accent}}; font-size: 11px; box-shadow: 0 0 0 2px {{accent}}">{{cartCount}}</span></a>
 </div>
 </div>
@@ -107,6 +118,18 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: var(--muted)"><a href="Ka-Mobile-Account.dc.html" onClick="{{toProfile}}" style="color: var(--muted)">{{accountTitle}}</a></p>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 900; font-size: 40px; line-height: {{leading}}; letter-spacing: {{tracking}}">{{orders}}</h1>
+</header>
+<section aria-label="{{orders}}" style="max-width: 640px; display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface)">
+<p style="margin: 0; color: var(--muted)">{{noOrders}}</p>
+<div><a href="Ka-Mobile-Shop.dc.html" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 800">{{startShopping}}</a></div>
+</section>
+</div>
+</sc-if>
 </main>
 <footer style="overflow: hidden; background: #0B0F0D; color: #B9C2BC">
 <div style="display: flex; flex-direction: column; gap: 32px; padding: 48px 20px 32px">
@@ -133,7 +156,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null };
+    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null, menu: false };
   }
   go(mode) {
     this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });
@@ -157,9 +180,11 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#D7FF3A';
     const isDark = this.state.dark ?? (this.props.dark ?? false);
-    const T = {"link": "ანგარიში", "loginTitle": "შესვლა", "loginLead": "კეთილი იყოს შენი დაბრუნება. შედი, რომ ნახო შენი ანგარიში და მალე — შეკვეთებიც.", "registerTitle": "ანგარიშის შექმნა", "registerLead": "შეინახე მონაცემები სწრაფი შეკვეთისთვის და ადევნე თვალი შენს შეკვეთებს.", "name": "სახელი და გვარი", "email": "ელფოსტა", "password": "პაროლი", "passwordHint": "მინიმუმ 8 სიმბოლო.", "confirm": "გაიმეორე პაროლი", "showPassword": "პაროლის ჩვენება", "hidePassword": "პაროლის დამალვა", "submitLogin": "შესვლა", "submitRegister": "ანგარიშის შექმნა", "working": "ერთი წამით…", "noAccount": "პირველად ხარ აქ?", "haveAccount": "უკვე გაქვს ანგარიში?", "title": "შენი ანგარიში", "hello": "გამარჯობა, {{x}}", "memberSince": "რეგისტრაცია: {{x}}", "details": "შენი მონაცემები", "orders": "შეკვეთები", "noOrders": "შეკვეთები ჯერ არ გაქვს. შეკვეთის შემდეგ აქ გამოჩნდება.", "signOut": "გასვლა", "errors": {"nameRequired": "შეიყვანე სახელი.", "nameLong": "სახელი ძალიან გრძელია.", "emailInvalid": "შეიყვანე სწორი ელფოსტა.", "passwordShort": "გამოიყენე მინიმუმ 8 სიმბოლო.", "confirmRequired": "პაროლი კიდევ ერთხელ შეიყვანე.", "passwordsDiffer": "პაროლები ერთმანეთს არ ემთხვევა.", "passwordLong": "პაროლი ძალიან გრძელია.", "emailTaken": "ამ ელფოსტით ანგარიში უკვე არსებობს. ჯობია, შეხვიდე.", "wrongLogin": "ელფოსტა ან პაროლი არასწორია.", "tooMany": "ძალიან ბევრი მცდელობა. სცადე 15 წუთში.", "server": "რაღაც შეცდომა მოხდა. სცადე თავიდან."}, "tracking": "-0.01em", "leading": "1.12", "sampleMonth": "ნოემბერი, 2026"};
+    const T = {"link": "ანგარიში", "menu": "ანგარიშის მენიუ", "profile": "პროფილი", "loginTitle": "შესვლა", "loginLead": "კეთილი იყოს შენი დაბრუნება. შედი, რომ ნახო შენი ანგარიში და მალე — შეკვეთებიც.", "registerTitle": "ანგარიშის შექმნა", "registerLead": "შეინახე მონაცემები სწრაფი შეკვეთისთვის და ადევნე თვალი შენს შეკვეთებს.", "name": "სახელი და გვარი", "email": "ელფოსტა", "password": "პაროლი", "passwordHint": "მინიმუმ 8 სიმბოლო.", "confirm": "გაიმეორე პაროლი", "showPassword": "პაროლის ჩვენება", "hidePassword": "პაროლის დამალვა", "submitLogin": "შესვლა", "submitRegister": "ანგარიშის შექმნა", "working": "ერთი წამით…", "noAccount": "პირველად ხარ აქ?", "haveAccount": "უკვე გაქვს ანგარიში?", "title": "შენი ანგარიში", "hello": "გამარჯობა, {{x}}", "memberSince": "რეგისტრაცია: {{x}}", "details": "შენი მონაცემები", "orders": "შეკვეთები", "noOrders": "შეკვეთები ჯერ არ გაქვს. შეკვეთის შემდეგ აქ გამოჩნდება.", "signOut": "გასვლა", "errors": {"nameRequired": "შეიყვანე სახელი.", "nameLong": "სახელი ძალიან გრძელია.", "emailInvalid": "შეიყვანე სწორი ელფოსტა.", "passwordShort": "გამოიყენე მინიმუმ 8 სიმბოლო.", "confirmRequired": "პაროლი კიდევ ერთხელ შეიყვანე.", "passwordsDiffer": "პაროლები ერთმანეთს არ ემთხვევა.", "passwordLong": "პაროლი ძალიან გრძელია.", "emailTaken": "ამ ელფოსტით ანგარიში უკვე არსებობს. ჯობია, შეხვიდე.", "wrongLogin": "ელფოსტა ან პაროლი არასწორია.", "tooMany": "ძალიან ბევრი მცდელობა. სცადე 15 წუთში.", "server": "რაღაც შეცდომა მოხდა. სცადე თავიდან."}, "startShopping": "დაიწყე შოპინგი", "tracking": "-0.01em", "leading": "1.12", "sampleMonth": "ნოემბერი, 2026"};
     const s = this.state;
     const register = s.mode === 'register';
+    const signedIn = s.mode === 'account' || s.mode === 'orders';
+    const view = (mode) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ mode, menu: false }); };
     const pick = (fn) => (e) => { if (e && e.preventDefault) e.preventDefault(); fn(); };
     const field = (id, type, auto) => {
       const error = s.errors[id] ? T.errors[s.errors[id]] : '';
@@ -183,7 +208,13 @@ class Component extends DCLogic {
       accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '',
       toggleTheme: () => this.setState({ dark: !isDark }),
       count: 0, cartCount: 0, tracking: T.tracking, leading: T.leading,
-      isForm: s.mode !== 'account', isAccount: s.mode === 'account',
+      isForm: !signedIn, isAccount: s.mode === 'account', isOrders: s.mode === 'orders',
+      signedIn, signedOut: !signedIn, menuOpen: signedIn && s.menu, menuExpanded: s.menu ? 'true' : 'false',
+      menuButtonBg: s.menu ? 'rgba(255,255,255,0.12)' : 'transparent', menuLabel: T.menu, profileLabel: T.profile,
+      toggleMenu: () => this.setState({ menu: !s.menu }), toProfile: view('account'), toOrders: view('orders'),
+      profileCurrent: s.mode === 'account' ? 'page' : 'false', ordersCurrent: s.mode === 'orders' ? 'page' : 'false',
+      profileBg: s.mode === 'account' ? 'var(--surface-2)' : 'none', ordersBg: s.mode === 'orders' ? 'var(--surface-2)' : 'none',
+      userName: user.name, userEmail: user.email, startShopping: T.startShopping,
       title: register ? T.registerTitle : T.loginTitle, lead: register ? T.registerLead : T.loginLead,
       hasBanner: !!s.banner, banner: s.banner ? T.errors[s.banner] : '', bannerLink: s.banner === 'emailTaken' ? T.submitLogin + ' →' : '',
       toLogin: pick(() => this.go('login')),
@@ -195,7 +226,7 @@ class Component extends DCLogic {
       accountTitle: T.title, hello: T.hello.replace('{{x}}', user.name), since: T.memberSince.replace('{{x}}', T.sampleMonth),
       details: T.details, orders: T.orders, noOrders: T.noOrders, signOutLabel: T.signOut,
       rows: [{ k: T.name, v: user.name }, { k: T.email, v: user.email }],
-      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '' })
+      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '', menu: false })
     };
   }
 }

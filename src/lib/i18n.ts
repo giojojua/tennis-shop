@@ -155,6 +155,8 @@ const en = {
   },
   account: {
     link: "Account",
+    menu: "Account menu",
+    profile: "Profile",
     loginTitle: "Sign in",
     loginLead: "Welcome back. Sign in to see your account and, soon, your orders.",
     registerTitle: "Create an account",
@@ -345,6 +347,8 @@ const ka: Dict = {
   },
   account: {
     link: "ანგარიში",
+    menu: "ანგარიშის მენიუ",
+    profile: "პროფილი",
     loginTitle: "შესვლა",
     loginLead: "კეთილი იყოს შენი დაბრუნება. შედი, რომ ნახო შენი ანგარიში და მალე — შეკვეთებიც.",
     registerTitle: "ანგარიშის შექმნა",

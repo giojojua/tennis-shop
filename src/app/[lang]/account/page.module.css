@@ -84,3 +84,8 @@
     border-radius: 22px;
   }
 }
+
+/* Orders page: one card, as wide as a reading column */
+.empty {
+  max-width: 640px;
+}
