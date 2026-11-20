@@ -56,17 +56,30 @@ test("unknown pages say so in the page's language", async ({ page }) => {
   await expect(page.getByText("This page could not be found.")).toBeVisible();
 });
 
-test("the desktop header stays on one row in both languages", async ({ page }) => {
-  for (const width of [1440, 1280, 1241]) {
+test("the header has two rows above phone size: logo, search and buttons, then the categories", async ({ page }) => {
+  for (const width of [1440, 1280, 1024, 700]) {
     await page.setViewportSize({ width, height: 800 });
     for (const lang of ["ka", "en"]) {
       await page.goto(`/${lang}/shop/rackets`);
       await page.evaluate(() => document.fonts.ready);
-      const bar = page.getByRole("banner").locator("> div").first();
-      const height = (await bar.boundingBox())!.height;
-      expect(height, `${lang} header at ${width}px`).toBeLessThan(80);
+      const banner = page.getByRole("banner");
+      const box = async (l: ReturnType<typeof banner.locator>) => (await l.boundingBox())!;
+      const logo = await box(banner.getByRole("link", { name: "Baseline" }).first());
+      const cart = await box(banner.locator(`a[href="/${lang}/cart"]`));
+      const nav = await box(banner.getByRole("navigation").first());
+      const where = `${lang} at ${width}px`;
+      expect(Math.abs(cart.y + cart.height / 2 - (logo.y + logo.height / 2)), where).toBeLessThan(6); // buttons beside the logo
+      expect(nav.y, where).toBeGreaterThan(cart.y + cart.height - 2); // categories underneath
+      expect((await box(banner.locator("> div").first())).height, where).toBeLessThan(130); // and nothing more
     }
   }
+});
+
+test("the cart button is a bag icon and the count, without the word", async ({ page }) => {
+  await page.goto("/en");
+  const cart = page.getByRole("banner").getByRole("link", { name: "Cart, 0 items" });
+  await expect(cart.locator("svg")).toBeVisible();
+  await expect(cart).toHaveText("0");
 });
 
 test("prices are in lari, written the way each language does", async ({ page }) => {

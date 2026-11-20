@@ -15,16 +15,22 @@
   gap: 8px 12px;
   padding: 8px 8px 8px 22px;
   border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 999px;
+  border-radius: 28px;
   background: rgb(16 22 19 / 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: #ffffff;
 }
 
+/* Two rows at every width above phones: logo, search and buttons on top, the categories below
+   (scrolling sideways when they don't fit) */
 .nav {
+  order: 3;
+  width: 100%;
   display: flex;
   gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .nav a {
@@ -43,19 +49,8 @@
   color: #ffffff;
 }
 
-/* Georgian words run longer: a touch smaller and tighter so the header stays on one row */
-:lang(ka) .nav a {
-  padding-inline: 10px;
-  font-size: 14px;
-}
-
 .nav .sale {
   color: #ff8a5c;
-}
-
-/* The bag icon replaces the "Cart" label on phones only */
-.cartIcon {
-  display: none;
 }
 
 .actions {
@@ -117,7 +112,7 @@
   align-items: center;
   gap: 8px;
   height: 44px;
-  padding: 0 18px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--ink);
@@ -134,19 +129,6 @@
   background: var(--ink);
   color: var(--accent);
   font-size: 12px;
-}
-
-@media (max-width: 1240px) {
-  .bar {
-    border-radius: 28px;
-  }
-
-  .nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
 }
 
 /* Phone: logo + actions on top, search below, categories as a swipe row */
@@ -177,13 +159,8 @@
     margin-left: 10px;
   }
 
-  .nav,
-  .cartLabel {
+  .nav {
     display: none;
-  }
-
-  .cartIcon {
-    display: block;
   }
 
   /* Language, theme, account and cart all fit beside the logo: the 44px tap targets sit
