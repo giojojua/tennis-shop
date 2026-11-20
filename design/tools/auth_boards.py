@@ -1,7 +1,8 @@
 """Builds the account boards (Account, Mobile-Account, Ka-Account, Ka-Mobile-Account and their dark/tablet wrappers).
 
 One interactive board per size and language walks through the three screens of src/app/[lang]/{login,register,account}:
-sign in ⇄ create account (password typed twice, with the same field errors as the site) → the signed-in account page → sign out.
+sign in ⇄ create account (password typed twice, with the same field errors as the site) → signed in: the account page, and
+the header's account menu (Profile, Orders, Sign out) with the Orders screen → sign out.
 Header and footer come from the Cart boards; the texts come from account.json (the `account` block of src/lib/i18n.ts).
 Run after ka_boards.py: python3 auth_boards.py <canvas/project dir> <account.json>
 """
@@ -70,8 +71,35 @@ MAIN = """<main style="%(mainStyle)s">
 </div>
 </div>
 </sc-if>
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: var(--muted)"><a href="%(self)s" onClick="{{toProfile}}" style="color: var(--muted)">{{accountTitle}}</a></p>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 900; font-size: %(h1)s; line-height: {{leading}}; letter-spacing: {{tracking}}">{{orders}}</h1>
+</header>
+<section aria-label="{{orders}}" style="max-width: 640px; display: flex; flex-direction: column; gap: 18px; padding: %(cardPad)s; border: 1px solid var(--line); border-radius: %(radius)s; background: var(--surface)">
+<p style="margin: 0; color: var(--muted)">{{noOrders}}</p>
+<div><a href="%(shop)s" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 800">{{startShopping}}</a></div>
+</section>
+</div>
+</sc-if>
 </main>
 """
+
+# Same look as src/components/AccountMenu.tsx; Header.module.css .menu, .who, .menuItem
+ITEM = "display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer"
+MENU = ('''<div style="position: relative">
+<sc-if value="{{{{signedOut}}}}" hint-placeholder-val="{{{{ true }}}}"><a href="{href}" aria-label="{label}" aria-current="page" class="navl" style="background: rgba(255,255,255,0.12); {style}">{svg}</a></sc-if>
+<sc-if value="{{{{signedIn}}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" onClick="{{{{toggleMenu}}}}" aria-label="{{{{menuLabel}}}}" aria-expanded="{{{{menuExpanded}}}}" aria-controls="account-menu" class="navl" style="position: relative; {style}; border: 0; background: {{{{menuButtonBg}}}}; cursor: pointer">{svg}<span aria-hidden="true" style="position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: {{{{accent}}}}; box-shadow: 0 0 0 2px #101613"></span></button></sc-if>
+<sc-if value="{{{{menuOpen}}}}" hint-placeholder-val="{{{{ false }}}}"><div id="account-menu" style="position: absolute; top: calc(100% + 10px); right: 0; z-index: 30; width: 248px; padding: 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); text-align: left; box-shadow: 0 24px 48px -20px rgba(11,15,13,0.45)">
+<p style="display: flex; flex-direction: column; gap: 2px; margin: 0 0 6px; padding: 8px 12px 12px; border-bottom: 1px solid var(--line)"><strong style="font-weight: 800">{{{{userName}}}}</strong><span style="color: var(--muted); font-size: 14px; overflow-wrap: anywhere">{{{{userEmail}}}}</span></p>
+<ul style="margin: 0; padding: 0; list-style: none">
+<li><a href="{href}" onClick="{{{{toProfile}}}}" aria-current="{{{{profileCurrent}}}}" style="{item}; background: {{{{profileBg}}}}">{{{{profileLabel}}}}</a></li>
+<li><a href="{href}" onClick="{{{{toOrders}}}}" aria-current="{{{{ordersCurrent}}}}" style="{item}; background: {{{{ordersBg}}}}">{{{{orders}}}}</a></li>
+</ul>
+<button type="button" onClick="{{{{signOut}}}}" style="{item}; margin-top: 6px; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: none">{{{{signOutLabel}}}}</button>
+</div></sc-if>
+</div>''').replace("{item}", ITEM)
 
 SIZES = {
     "desktop": {"mainStyle": "max-width: 1320px; margin: 0 auto; padding: 72px 24px 96px", "h1": "clamp(40px, 6vw, 80px)", "lead": "17px",
@@ -84,7 +112,7 @@ SIZES = {
 SCRIPT = """class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null };
+    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null, menu: false };
   }
   go(mode) {
     this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });
@@ -111,6 +139,8 @@ SCRIPT = """class Component extends DCLogic {
     const T = %(data)s;
     const s = this.state;
     const register = s.mode === 'register';
+    const signedIn = s.mode === 'account' || s.mode === 'orders';
+    const view = (mode) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ mode, menu: false }); };
     const pick = (fn) => (e) => { if (e && e.preventDefault) e.preventDefault(); fn(); };
     const field = (id, type, auto) => {
       const error = s.errors[id] ? T.errors[s.errors[id]] : '';
@@ -134,7 +164,13 @@ SCRIPT = """class Component extends DCLogic {
       accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '',
       toggleTheme: () => this.setState({ dark: !isDark }),
       count: 0, cartCount: 0, tracking: T.tracking, leading: T.leading,
-      isForm: s.mode !== 'account', isAccount: s.mode === 'account',
+      isForm: !signedIn, isAccount: s.mode === 'account', isOrders: s.mode === 'orders',
+      signedIn, signedOut: !signedIn, menuOpen: signedIn && s.menu, menuExpanded: s.menu ? 'true' : 'false',
+      menuButtonBg: s.menu ? 'rgba(255,255,255,0.12)' : 'transparent', menuLabel: T.menu, profileLabel: T.profile,
+      toggleMenu: () => this.setState({ menu: !s.menu }), toProfile: view('account'), toOrders: view('orders'),
+      profileCurrent: s.mode === 'account' ? 'page' : 'false', ordersCurrent: s.mode === 'orders' ? 'page' : 'false',
+      profileBg: s.mode === 'account' ? 'var(--surface-2)' : 'none', ordersBg: s.mode === 'orders' ? 'var(--surface-2)' : 'none',
+      userName: user.name, userEmail: user.email, startShopping: T.startShopping,
       title: register ? T.registerTitle : T.loginTitle, lead: register ? T.registerLead : T.loginLead,
       hasBanner: !!s.banner, banner: s.banner ? T.errors[s.banner] : '', bannerLink: s.banner === 'emailTaken' ? T.submitLogin + ' →' : '',
       toLogin: pick(() => this.go('login')),
@@ -146,7 +182,7 @@ SCRIPT = """class Component extends DCLogic {
       accountTitle: T.title, hello: T.hello.replace('{{x}}', user.name), since: T.memberSince.replace('{{x}}', T.sampleMonth),
       details: T.details, orders: T.orders, noOrders: T.noOrders, signOutLabel: T.signOut,
       rows: [{ k: T.name, v: user.name }, { k: T.email, v: user.email }],
-      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '' })
+      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '', menu: false })
     };
   }
 }
@@ -155,16 +191,17 @@ SCRIPT = """class Component extends DCLogic {
 
 def build(template_name, out_name, lang, kind):
     s = read(template_name)
-    main = MAIN % {**SIZES[kind], "self": f"{out_name}.dc.html"}
+    shop = ("Ka-" if lang == "ka" else "") + ("Mobile-Shop" if kind == "mobile" else "Shop") + ".dc.html"
+    main = MAIN % {**SIZES[kind], "self": f"{out_name}.dc.html", "shop": shop}
     s = re.sub(r"<main\b.*?</main>\n", lambda m: main, s, count=1, flags=re.S)
     if kind == "mobile":
         # The cart's pinned checkout bar doesn't belong on the account pages
         s = re.sub(r'\n<sc-if value="\{\{hasItems\}\}"[^>]*>\n<div style="position: sticky; bottom: 0;.*?</sc-if>\n(?=</div>\n</x-dc>)', "\n", s, count=1, flags=re.S)
         assert "Checkout" not in s and "გადახდა" not in s, out_name
-    # The account icon in the header shows this is the current page
-    s = re.sub(r'(<a href="(?:Ka-)?(?:Mobile-)?Account\.dc\.html") aria-label="([^"]+)" class="navl" style="',
-               lambda m: f'{m.group(1)} aria-label="{m.group(2)}" aria-current="page" class="navl" style="background: rgba(255,255,255,0.12); ', s, count=1)
-    assert 'aria-current="page"' in s, out_name
+    # The header's account icon: the current-page link while signed out, the account menu once signed in
+    s, n = re.subn(r'<a href="((?:Ka-)?(?:Mobile-)?Account\.dc\.html)" aria-label="([^"]+)" class="navl" style="([^"]*)">(<svg.*?</svg>)</a>',
+                   lambda m: MENU.format(href=m.group(1), label=m.group(2), style=m.group(3), svg=m.group(4)), s, count=1)
+    assert n == 1, out_name
     t = dict(data[lang])
     t["tracking"] = "-0.01em" if lang == "ka" else "-0.04em"
     t["leading"] = "1.12" if lang == "ka" else "1"

@@ -15,16 +15,22 @@
   gap: 8px 12px;
   padding: 8px 8px 8px 22px;
   border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 999px;
+  border-radius: 28px;
   background: rgb(16 22 19 / 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: #ffffff;
 }
 
+/* Two rows at every width above phones: logo, search and buttons on top, the categories below
+   (scrolling sideways when they don't fit) */
 .nav {
+  order: 3;
+  width: 100%;
   display: flex;
   gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .nav a {
@@ -43,19 +49,8 @@
   color: #ffffff;
 }
 
-/* Georgian words run longer: a touch smaller and tighter so the header stays on one row */
-:lang(ka) .nav a {
-  padding-inline: 10px;
-  font-size: 14px;
-}
-
 .nav .sale {
   color: #ff8a5c;
-}
-
-/* The bag icon replaces the "Cart" label on phones only */
-.cartIcon {
-  display: none;
 }
 
 .actions {
@@ -78,6 +73,101 @@
 
 .icon:hover {
   background: rgb(255 255 255 / 0.12);
+}
+
+/* Account menu (signed in): the person icon gets an accent dot, and opens a panel under it */
+.menuWrap {
+  position: relative;
+}
+
+.signedIn {
+  position: relative;
+}
+
+.signedIn::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgb(16 22 19);
+}
+
+.signedIn[aria-expanded="true"] {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  width: 248px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 48px -20px rgb(11 15 13 / 0.45);
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 6px;
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.who strong {
+  font-weight: 800;
+}
+
+.who span {
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuItem:hover,
+.menuItem[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+  opacity: 1;
+}
+
+/* Sign out sits apart, under a line */
+.menuSignOut {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
 }
 
 /* Language switch: the other language's two letters in a 44px outlined pill */
@@ -117,7 +207,7 @@
   align-items: center;
   gap: 8px;
   height: 44px;
-  padding: 0 18px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--ink);
@@ -134,19 +224,6 @@
   background: var(--ink);
   color: var(--accent);
   font-size: 12px;
-}
-
-@media (max-width: 1240px) {
-  .bar {
-    border-radius: 28px;
-  }
-
-  .nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
 }
 
 /* Phone: logo + actions on top, search below, categories as a swipe row */
@@ -177,13 +254,8 @@
     margin-left: 10px;
   }
 
-  .nav,
-  .cartLabel {
+  .nav {
     display: none;
-  }
-
-  .cartIcon {
-    display: block;
   }
 
   /* Language, theme, account and cart all fit beside the logo: the 44px tap targets sit

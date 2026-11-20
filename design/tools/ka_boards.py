@@ -172,12 +172,6 @@ def georgian(name, s):
     s = s.replace("'₾' + Math.round(n * 2.91).toLocaleString('en-GB')", "Math.round(n * 2.91).toLocaleString('ka-GE') + ' ₾'")
     s = s.replace("lineTotal: '₾' + Math.round(75 * 2.91 * qty).toLocaleString('en-GB'),", "lineTotal: Math.round(75 * 2.91 * qty).toLocaleString('ka-GE') + ' ₾',")
     s = re.sub(r"₾(\d{1,3}(?:,\d{3})*)", lambda m: m.group(1).replace(",", " ") + " ₾", s)
-    # Georgian words run longer: tighter menu and a search box that starts narrower, so the header stays on one row
-    s = s.replace('class="nav" style="display: flex; gap: 2px; font-weight: 500; font-size: 15px"', 'class="nav" style="display: flex; gap: 2px; font-weight: 500; font-size: 14px"')
-    s = s.replace('class="navl" style="color: #D9DED9; padding: 11px 16px;', 'class="navl" style="color: #D9DED9; padding: 11px 10px;')
-    s = s.replace('class="navl" style="color: #FF8A5C; padding: 11px 16px;', 'class="navl" style="color: #FF8A5C; padding: 11px 10px;')
-    s = s.replace('style="flex: 1 1 220px; min-width: 0; max-width: 320px;', 'style="flex: 1 1 140px; min-width: 0; max-width: 320px;')
-    s = s.replace('<div style="position: relative; flex: 1 1 220px; min-width: 0; max-width: 320px">', '<div style="position: relative; flex: 1 1 140px; min-width: 0; max-width: 320px">')
     s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{m.group(1)} · ქართული</title>", s, count=1)
     for a, b in PARTS:
         s = s.replace(a, b)

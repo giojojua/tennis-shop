@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const t = {
-  en: { account: "Account", name: "Full name", email: "Email", password: "Password", confirm: "Repeat password", differ: "The passwords don't match.", create: "Create account", signIn: "Sign in", signOut: "Sign out", hello: "Hello", taken: "There's already an account", wrong: "The email or password is wrong." },
-  ka: { account: "ანგარიში", name: "სახელი და გვარი", email: "ელფოსტა", password: "პაროლი", confirm: "გაიმეორე პაროლი", differ: "პაროლები ერთმანეთს არ ემთხვევა.", create: "ანგარიშის შექმნა", signIn: "შესვლა", signOut: "გასვლა", hello: "გამარჯობა", taken: "ამ ელფოსტით ანგარიში უკვე არსებობს", wrong: "ელფოსტა ან პაროლი არასწორია." },
+  en: { account: "Account", menu: "Account menu", profile: "Profile", orders: "Orders", name: "Full name", email: "Email", password: "Password", confirm: "Repeat password", differ: "The passwords don't match.", create: "Create account", signIn: "Sign in", signOut: "Sign out", hello: "Hello", taken: "There's already an account", wrong: "The email or password is wrong." },
+  ka: { account: "ანგარიში", menu: "ანგარიშის მენიუ", profile: "პროფილი", orders: "შეკვეთები", name: "სახელი და გვარი", email: "ელფოსტა", password: "პაროლი", confirm: "გაიმეორე პაროლი", differ: "პაროლები ერთმანეთს არ ემთხვევა.", create: "ანგარიშის შექმნა", signIn: "შესვლა", signOut: "გასვლა", hello: "გამარჯობა", taken: "ამ ელფოსტით ანგარიში უკვე არსებობს", wrong: "ელფოსტა ან პაროლი არასწორია." },
 };
 
 // A fresh email per test, so runs never collide in the shared local database
@@ -84,6 +84,42 @@ for (const lang of ["en", "ka"] as const) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(s.signIn);
   });
 
+  test(`signed in, the header's account button opens a menu (${lang})`, async ({ page }) => {
+    const email = newEmail();
+    await register(page, email);
+    await expect(page).toHaveURL(new RegExp(`/${lang}/account$`));
+    const banner = page.getByRole("banner");
+    const button = banner.getByRole("button", { name: s.menu });
+    await expect(banner.getByRole("link", { name: s.account, exact: true })).toHaveCount(0);
+
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    const menu = banner.locator("#account-menu");
+    await expect(menu).toContainText("Nino Beridze");
+    await expect(menu).toContainText(email);
+    await expect(menu.getByRole("link", { name: s.profile })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(button).toBeFocused();
+
+    await button.click();
+    await menu.getByRole("link", { name: s.orders }).click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}/account/orders$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(s.orders);
+    await expect(menu).toBeHidden(); // closes after following a link
+
+    await button.click();
+    await page.getByRole("heading", { level: 1 }).click(); // a click outside closes it
+    await expect(menu).toBeHidden();
+
+    await button.click();
+    await menu.getByRole("button", { name: s.signOut }).click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}$`));
+    await expect(banner.getByRole("link", { name: s.account, exact: true })).toBeVisible();
+    await page.goto(`/${lang}/account/orders`);
+    await expect(page).toHaveURL(new RegExp(`/${lang}/login$`)); // orders need a sign-in too
+  });
+
   test(`the header links to the account (${lang})`, async ({ page }) => {
     await page.goto(`/${lang}`);
     await page.getByRole("banner").getByRole("link", { name: s.account }).click();
@@ -105,4 +141,13 @@ test("the password can be shown while typing", async ({ page }) => {
   await expect(password).toHaveAttribute("type", "password");
   await page.getByRole("button", { name: "Show password" }).click();
   await expect(password).toHaveAttribute("type", "text");
+});
+
+test("a stale signed-in cookie without a session falls back to the plain account link", async ({ page, context }) => {
+  await context.addCookies([{ name: "signed_in", value: "1", url: "http://localhost:3100" }]);
+  await page.goto("/en");
+  const banner = page.getByRole("banner");
+  await banner.getByRole("button", { name: "Account menu" }).click();
+  await expect(banner.getByRole("link", { name: "Account", exact: true })).toBeVisible();
+  expect((await context.cookies()).some((c) => c.name === "signed_in")).toBe(false);
 });

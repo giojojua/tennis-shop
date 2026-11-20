@@ -31,7 +31,6 @@ const en = {
     suggestions: "Suggestions",
     seeAll: (n: number) => `See all ${n} results →`,
     noMatches: (q: string) => `No matches for “${q}”`,
-    cart: "Cart",
     cartLabel: (n: number) => `Cart, ${n} items`,
     theme: "Toggle dark mode",
   },
@@ -156,6 +155,8 @@ const en = {
   },
   account: {
     link: "Account",
+    menu: "Account menu",
+    profile: "Profile",
     loginTitle: "Sign in",
     loginLead: "Welcome back. Sign in to see your account and, soon, your orders.",
     registerTitle: "Create an account",
@@ -222,7 +223,6 @@ const ka: Dict = {
     suggestions: "შემოთავაზებები",
     seeAll: (n) => `ყველა შედეგი (${n}) →`,
     noMatches: (q) => `„${q}“ — შედეგი ვერ მოიძებნა`,
-    cart: "კალათა",
     cartLabel: (n) => `კალათა, ${n} ნივთი`,
     theme: "მუქი რეჟიმის გადართვა",
   },
@@ -347,6 +347,8 @@ const ka: Dict = {
   },
   account: {
     link: "ანგარიში",
+    menu: "ანგარიშის მენიუ",
+    profile: "პროფილი",
     loginTitle: "შესვლა",
     loginLead: "კეთილი იყოს შენი დაბრუნება. შედი, რომ ნახო შენი ანგარიში და მალე — შეკვეთებიც.",
     registerTitle: "ანგარიშის შექმნა",

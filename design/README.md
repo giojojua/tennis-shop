@@ -25,7 +25,7 @@ The canvas has two **pages** with the same layout: **ქართული (Geor
 
 - **The ten light boards hold the real designs:** the five desktop ones and the five mobile ones (and their ten `Ka-*` Georgian copies).
 - **The other twenty boards are thin wrappers.** Each one imports a light board and either turns dark mode on (`dark="{{ true }}"`) or shows it at 1024px. Change a light board and every version of it updates; never edit the wrappers to change a design.
-- **The tablet rows** reuse the desktop designs at 1024px. That's where the site's laptop/tablet layout applies (641–1240px), with the navigation on a second row inside the header.
+- **The tablet rows** reuse the desktop designs at 1024px. The header has the same two rows there as on desktop (navigation on a second row inside the pill); the boards show how the rest of the page reflows at 641–1240px.
 
 ## Regenerating the Georgian and help boards
 
