@@ -23,7 +23,7 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
   const lang = langOf(form);
   const input = { name: text(form, "name"), email: text(form, "email"), password: text(form, "password") };
   const values = { name: input.name, email: input.email };
-  const errors = validateRegistration(input);
+  const errors = validateRegistration({ ...input, confirm: text(form, "confirm") });
   if (Object.keys(errors).length) return { errors, values };
   try {
     const db = await getDb();

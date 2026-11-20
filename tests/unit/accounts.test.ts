@@ -27,10 +27,17 @@ describe("passwords", () => {
 });
 
 describe("registration form", () => {
+  const form = { ...nino, confirm: nino.password };
   it("needs a name, a valid email and 8+ characters", () => {
-    expect(validateRegistration({ name: " ", email: "nope", password: "short" })).toEqual({ name: "nameRequired", email: "emailInvalid", password: "passwordShort" });
-    expect(validateRegistration(nino)).toEqual({});
-    expect(validateRegistration({ ...nino, name: "x".repeat(81) }).name).toBe("nameLong");
+    expect(validateRegistration({ name: " ", email: "nope", password: "short", confirm: "short" })).toEqual({ name: "nameRequired", email: "emailInvalid", password: "passwordShort" });
+    expect(validateRegistration(form)).toEqual({});
+    expect(validateRegistration({ ...form, name: "x".repeat(81) }).name).toBe("nameLong");
+  });
+
+  it("needs the password typed twice, the same both times", () => {
+    expect(validateRegistration({ ...form, confirm: "" })).toEqual({ confirm: "confirmRequired" });
+    expect(validateRegistration({ ...form, confirm: "forehand-2025" })).toEqual({ confirm: "passwordsDiffer" });
+    expect(validateRegistration({ ...form, confirm: "Forehand-2026" })).toEqual({ confirm: "passwordsDiffer" }); // case counts
   });
 });
 
