@@ -1,8 +1,9 @@
 """Builds the account boards (Account, Mobile-Account, Ka-Account, Ka-Mobile-Account and their dark/tablet wrappers).
 
 One interactive board per size and language walks through the three screens of src/app/[lang]/{login,register,account}:
-sign in ⇄ create account (password typed twice, with the same field errors as the site) → signed in: the account page, and
-the header's account menu (Profile, Orders, Sign out) with the Orders screen → sign out.
+sign in ⇄ create account (first and last name, password typed twice, with the same field errors as the site) → signed in:
+the profile (edit name and email, change password; a new email or password needs the current one, i.e. the password used
+to sign in on the board), the header's account menu (Profile, Orders, Sign out) with the Orders screen → sign out.
 Header and footer come from the Cart boards; the texts come from account.json (the `account` block of src/lib/i18n.ts).
 Run after ka_boards.py: python3 auth_boards.py <canvas/project dir> <account.json>
 """
@@ -33,40 +34,33 @@ MAIN = """<main style="%(mainStyle)s">
 </div>
 <div style="width: 100%%; max-width: 460px; display: flex; flex-direction: column; gap: 18px; padding: %(cardPad)s; border: 1px solid var(--line); border-radius: %(radius)s; background: var(--surface)">
 <sc-if value="{{hasBanner}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); color: var(--sale); font-weight: 700">{{banner}} <a href="%(self)s" onClick="{{toLogin}}" style="color: var(--text); text-decoration: underline">{{bannerLink}}</a></p></sc-if>
-<sc-for list="{{fields}}" as="f" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="{{f.id}}" style="font-weight: 700">{{f.label}}</label>
-<div style="position: relative">
-<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
-<sc-if value="{{f.isPassword}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{toggleShow}}" aria-pressed="{{showPressed}}" style="position: absolute; top: 50%%; right: 6px; transform: translateY(-50%%); min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{showLabel}}</button></sc-if>
-</div>
-<sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--muted)">{{f.hint}}</small></sc-if>
-<sc-if value="{{f.hasError}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--sale); font-weight: 700">{{f.error}}</small></sc-if>
-</div>
-</sc-for>
-<button type="button" onClick="{{submit}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{submitLabel}}</button>
+%(fields:fields)s<button type="button" onClick="{{submit}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{submitLabel}}</button>
 <p style="margin: 0; color: var(--muted); text-align: center">{{switchText}} <a href="%(self)s" onClick="{{switchMode}}" style="color: var(--text); font-weight: 800; text-decoration: underline">{{switchLink}}</a></p>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{isAccount}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px">
 <header style="display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; color: var(--muted)">{{accountTitle}}</p>
 <h1 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-weight: 900; font-size: %(h1)s; line-height: {{leading}}; letter-spacing: {{tracking}}">{{hello}}</h1>
 <p style="margin: 0; color: var(--muted)">{{since}}</p>
 </header>
+<button type="button" onClick="{{signOut}}" style="min-height: 54px; padding: 0 28px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{signOutLabel}}</button>
+</div>
 <div style="display: grid; grid-template-columns: %(cols)s; gap: %(gap)s; align-items: start">
 <section aria-label="{{details}}" style="display: flex; flex-direction: column; gap: 18px; padding: %(cardPad)s; border: 1px solid var(--line); border-radius: %(radius)s; background: var(--surface)">
 <h2 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-size: 24px; font-weight: 800">{{details}}</h2>
-<dl style="display: flex; flex-direction: column; gap: 12px; margin: 0">
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--line)"><dt style="color: var(--muted)">{{r.k}}</dt><dd style="margin: 0; font-weight: 700; overflow-wrap: anywhere; text-align: right">{{r.v}}</dd></div></sc-for>
-</dl>
-<div><button type="button" onClick="{{signOut}}" style="min-height: 54px; padding: 0 28px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{signOutLabel}}</button></div>
+<sc-if value="{{dt.hasBanner}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); color: var(--sale); font-weight: 700">{{dt.banner}}</p></sc-if>
+%(fields:detailFields)s<sc-if value="{{dt.saved}}" hint-placeholder-val="{{ false }}"><p role="status" style="display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--surface-2); font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; padding: 4px; border-radius: 50%%; background: {{accent}}; color: #0B0F0D"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{savedLabel}}</p></sc-if>
+<div><button type="button" onClick="{{saveDetails}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{saveLabel}}</button></div>
 </section>
-<section aria-label="{{orders}}" style="display: flex; flex-direction: column; gap: 18px; padding: %(cardPad)s; border: 1px solid var(--line); border-radius: %(radius)s; background: var(--surface)">
-<h2 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-size: 24px; font-weight: 800">{{orders}}</h2>
-<p style="margin: 0; color: var(--muted)">{{noOrders}}</p>
+<section aria-label="{{passwordTitle}}" style="display: flex; flex-direction: column; gap: 18px; padding: %(cardPad)s; border: 1px solid var(--line); border-radius: %(radius)s; background: var(--surface)">
+<h2 style="margin: 0; font-family: 'Unbounded', 'Noto Sans Georgian', sans-serif; font-size: 24px; font-weight: 800">{{passwordTitle}}</h2>
+<sc-if value="{{pw.hasBanner}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); color: var(--sale); font-weight: 700">{{pw.banner}}</p></sc-if>
+%(fields:passwordFields)s<sc-if value="{{pw.saved}}" hint-placeholder-val="{{ false }}"><p role="status" style="display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--surface-2); font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; padding: 4px; border-radius: 50%%; background: {{accent}}; color: #0B0F0D"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{passwordChanged}}</p></sc-if>
+<div><button type="button" onClick="{{savePassword}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{changePasswordLabel}}</button></div>
 </section>
 </div>
 </div>
@@ -101,6 +95,21 @@ MENU = ('''<div style="position: relative">
 </div></sc-if>
 </div>''').replace("{item}", ITEM)
 
+FIELDS = """<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px">
+<sc-for list="{{LIST}}" as="f" hint-placeholder-count="3">
+<div style="grid-column: {{f.span}}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="{{f.id}}" style="font-weight: 700">{{f.label}}</label>
+<div style="position: relative">
+<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
+<sc-if value="{{f.hasReveal}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{f.onReveal}}" aria-pressed="{{f.revealPressed}}" style="position: absolute; top: 50%%; right: 6px; transform: translateY(-50%%); min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{f.revealLabel}}</button></sc-if>
+</div>
+<sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--muted)">{{f.hint}}</small></sc-if>
+<sc-if value="{{f.hasError}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--sale); font-weight: 700">{{f.error}}</small></sc-if>
+</div>
+</sc-for>
+</div>
+"""
+
 SIZES = {
     "desktop": {"mainStyle": "max-width: 1320px; margin: 0 auto; padding: 72px 24px 96px", "h1": "clamp(40px, 6vw, 80px)", "lead": "17px",
                 "cardPad": "28px", "radius": "28px", "cols": "repeat(auto-fit, minmax(320px, 1fr))", "gap": "24px"},
@@ -112,26 +121,69 @@ SIZES = {
 SCRIPT = """class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { dark: null, mode: 'login', name: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null, user: null, menu: false };
+    this.state = {
+      dark: null, mode: 'login', menu: false, user: null, secret: '',
+      // sign in / create account
+      firstName: '', lastName: '', email: '', password: '', confirm: '', show: false, errors: {}, banner: null,
+      // profile: personal details (d*) and password (w*)
+      dFirst: '', dLast: '', dEmail: '', dCurrent: '', dErrors: {}, dBanner: null, dSaved: false,
+      wCurrent: '', wNew: '', wConfirm: '', wShow: false, wErrors: {}, wSaved: false
+    };
   }
   go(mode) {
     this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });
   }
-  submit() {
-    const { mode, name, email, password, confirm } = this.state;
-    const mail = email.trim().toLowerCase();
+  signIn(user, secret) {
+    this.setState({
+      mode: 'account', user, secret, errors: {}, banner: null, password: '', confirm: '',
+      dFirst: user.firstName, dLast: user.lastName, dEmail: user.email, dCurrent: '', dErrors: {}, dBanner: null, dSaved: false,
+      wCurrent: '', wNew: '', wConfirm: '', wErrors: {}, wSaved: false
+    });
+  }
+  // Same rules as src/lib/validate.ts
+  names(first, last, mail) {
     const errors = {};
+    if (!first.trim()) errors.firstName = 'firstNameRequired'; else if (first.trim().length > 50) errors.firstName = 'nameLong';
+    if (!last.trim()) errors.lastName = 'lastNameRequired'; else if (last.trim().length > 50) errors.lastName = 'nameLong';
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(mail) || mail.length > 254) errors.email = 'emailInvalid';
+    return errors;
+  }
+  newPassword(password, confirm, errors) {
+    if (password.length < 8) errors.password = 'passwordShort'; else if (password.length > 200) errors.password = 'passwordLong';
+    if (!confirm) errors.confirm = 'confirmRequired'; else if (confirm !== password) errors.confirm = 'passwordsDiffer';
+    return errors;
+  }
+  submit() {
+    const { mode, firstName, lastName, email, password, confirm } = this.state;
+    const mail = email.trim().toLowerCase();
     if (mode === 'register') {
-      if (!name.trim()) errors.name = 'nameRequired'; else if (name.trim().length > 80) errors.name = 'nameLong';
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(mail) || mail.length > 254) errors.email = 'emailInvalid';
-      if (password.length < 8) errors.password = 'passwordShort'; else if (password.length > 200) errors.password = 'passwordLong';
-      if (!confirm) errors.confirm = 'confirmRequired'; else if (confirm !== password) errors.confirm = 'passwordsDiffer';
+      const errors = this.newPassword(password, confirm, this.names(firstName, lastName, mail));
       if (Object.keys(errors).length) return this.setState({ errors, banner: null });
       if (mail === 'taken@example.ge') return this.setState({ errors: {}, banner: 'emailTaken' });
-      return this.setState({ mode: 'account', user: { name: name.trim(), email: mail }, errors: {}, banner: null, password: '', confirm: '' });
+      return this.signIn({ firstName: firstName.trim(), lastName: lastName.trim(), email: mail }, password);
     }
     if (!mail || !password) return this.setState({ errors: {}, banner: 'wrongLogin' });
-    this.setState({ mode: 'account', user: { name: %(sample)s, email: mail }, errors: {}, banner: null, password: '' });
+    this.signIn({ firstName: %(sampleFirst)s, lastName: %(sampleLast)s, email: mail }, password);
+  }
+  // A new email needs the current password (the one used to sign in or register on this board)
+  saveDetails() {
+    const s = this.state;
+    const mail = s.dEmail.trim().toLowerCase();
+    const errors = this.names(s.dFirst, s.dLast, mail);
+    const moved = mail !== s.user.email;
+    if (!Object.keys(errors).length && moved && !s.dCurrent) errors.current = 'currentRequired';
+    else if (!Object.keys(errors).length && moved && s.dCurrent !== s.secret) errors.current = 'currentWrong';
+    if (Object.keys(errors).length) return this.setState({ dErrors: errors, dSaved: false, dBanner: null });
+    if (moved && mail === 'taken@example.ge') return this.setState({ dErrors: {}, dSaved: false, dBanner: 'emailTaken' });
+    const user = { firstName: s.dFirst.trim(), lastName: s.dLast.trim(), email: mail };
+    this.setState({ user, dFirst: user.firstName, dLast: user.lastName, dEmail: mail, dCurrent: '', dErrors: {}, dBanner: null, dSaved: true });
+  }
+  savePassword() {
+    const s = this.state;
+    const errors = this.newPassword(s.wNew, s.wConfirm, s.wCurrent ? {} : { current: 'currentRequired' });
+    if (!errors.current && s.wCurrent !== s.secret) errors.current = 'currentWrong';
+    if (Object.keys(errors).length) return this.setState({ wErrors: errors, wSaved: false });
+    this.setState({ secret: s.wNew, wCurrent: '', wNew: '', wConfirm: '', wErrors: {}, wSaved: true });
   }
   renderVals() {
     const accent = this.props.accent ?? '#D7FF3A';
@@ -142,24 +194,44 @@ SCRIPT = """class Component extends DCLogic {
     const signedIn = s.mode === 'account' || s.mode === 'orders';
     const view = (mode) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ mode, menu: false }); };
     const pick = (fn) => (e) => { if (e && e.preventDefault) e.preventDefault(); fn(); };
-    const field = (id, type, auto) => {
-      const error = s.errors[id] ? T.errors[s.errors[id]] : '';
-      const hint = id === 'password' && register ? T.passwordHint : '';
+    // One input with its label, hint and error; `key` is the state field it edits
+    const field = (o) => {
+      const error = o.error ? T.errors[o.error] : '';
+      const reveal = !!o.reveal;
       return {
-        id, label: T[id], type: (id === 'password' || id === 'confirm') && s.show ? 'text' : type, auto, value: s[id],
-        onInput: (e) => this.setState({ [id]: e.target.value }),
-        invalid: error ? 'true' : 'false', border: error ? 'var(--sale)' : 'var(--line)',
-        isPassword: id === 'password', padRight: id === 'password' ? '150px' : '14px',
-        hasError: !!error, error, hasHint: !!hint && !error, hint
+        id: o.id, label: o.label, type: o.type, auto: o.auto, value: s[o.key], span: o.half ? 'span 1' : '1 / -1',
+        onInput: (e) => this.setState({ [o.key]: e.target.value, ...(o.clear || {}) }),
+        invalid: error ? 'true' : 'false', border: error ? 'var(--sale)' : 'var(--line)', padRight: reveal ? '150px' : '14px',
+        hasReveal: reveal, onReveal: reveal ? o.reveal.toggle : null, revealPressed: reveal && o.reveal.on ? 'true' : 'false',
+        revealLabel: reveal ? (o.reveal.on ? T.hidePassword : T.showPassword) : '',
+        hasError: !!error, error, hasHint: !!o.hint && !error, hint: o.hint || ''
       };
     };
+    const shown = (on, type) => (on ? 'text' : type);
+    const authReveal = { on: s.show, toggle: () => this.setState({ show: !s.show }) };
     const fields = [
-      ...(register ? [field('name', 'text', 'name')] : []),
-      field('email', 'email', 'email'),
-      field('password', 'password', register ? 'new-password' : 'current-password'),
-      ...(register ? [field('confirm', 'password', 'new-password')] : [])
+      ...(register ? [
+        field({ id: 'firstName', key: 'firstName', label: T.firstName, type: 'text', auto: 'given-name', half: true, error: s.errors.firstName }),
+        field({ id: 'lastName', key: 'lastName', label: T.lastName, type: 'text', auto: 'family-name', half: true, error: s.errors.lastName })
+      ] : []),
+      field({ id: 'email', key: 'email', label: T.email, type: 'email', auto: 'email', error: s.errors.email }),
+      field({ id: 'password', key: 'password', label: T.password, type: shown(s.show, 'password'), auto: register ? 'new-password' : 'current-password', reveal: authReveal, hint: register ? T.passwordHint : '', error: s.errors.password }),
+      ...(register ? [field({ id: 'confirm', key: 'confirm', label: T.confirm, type: shown(s.show, 'password'), auto: 'new-password', error: s.errors.confirm })] : [])
     ];
-    const user = s.user || { name: %(sample)s, email: 'nino@example.ge' };
+    const user = s.user || { firstName: %(sampleFirst)s, lastName: %(sampleLast)s, email: 'nino@example.ge' };
+    const emailMoved = !!s.user && s.dEmail.trim().toLowerCase() !== s.user.email;
+    const detailFields = [
+      field({ id: 'd-firstName', key: 'dFirst', label: T.firstName, type: 'text', auto: 'given-name', half: true, error: s.dErrors.firstName, clear: { dSaved: false } }),
+      field({ id: 'd-lastName', key: 'dLast', label: T.lastName, type: 'text', auto: 'family-name', half: true, error: s.dErrors.lastName, clear: { dSaved: false } }),
+      field({ id: 'd-email', key: 'dEmail', label: T.email, type: 'email', auto: 'email', error: s.dErrors.email, clear: { dSaved: false } }),
+      ...(emailMoved ? [field({ id: 'd-current', key: 'dCurrent', label: T.current, type: 'password', auto: 'current-password', hint: T.currentForEmail, error: s.dErrors.current })] : [])
+    ];
+    const pwReveal = { on: s.wShow, toggle: () => this.setState({ wShow: !s.wShow }) };
+    const passwordFields = [
+      field({ id: 'p-current', key: 'wCurrent', label: T.current, type: shown(s.wShow, 'password'), auto: 'current-password', reveal: pwReveal, error: s.wErrors.current, clear: { wSaved: false } }),
+      field({ id: 'p-password', key: 'wNew', label: T.newPassword, type: shown(s.wShow, 'password'), auto: 'new-password', hint: T.passwordHint, error: s.wErrors.password }),
+      field({ id: 'p-confirm', key: 'wConfirm', label: T.confirm, type: shown(s.wShow, 'password'), auto: 'new-password', error: s.wErrors.confirm })
+    ];
     return {
       accent, isDark, isLight: !isDark, themeClass: isDark ? 'dark' : '',
       toggleTheme: () => this.setState({ dark: !isDark }),
@@ -170,19 +242,21 @@ SCRIPT = """class Component extends DCLogic {
       toggleMenu: () => this.setState({ menu: !s.menu }), toProfile: view('account'), toOrders: view('orders'),
       profileCurrent: s.mode === 'account' ? 'page' : 'false', ordersCurrent: s.mode === 'orders' ? 'page' : 'false',
       profileBg: s.mode === 'account' ? 'var(--surface-2)' : 'none', ordersBg: s.mode === 'orders' ? 'var(--surface-2)' : 'none',
-      userName: user.name, userEmail: user.email, startShopping: T.startShopping,
+      userName: user.firstName + ' ' + user.lastName, userEmail: user.email, startShopping: T.startShopping,
       title: register ? T.registerTitle : T.loginTitle, lead: register ? T.registerLead : T.loginLead,
       hasBanner: !!s.banner, banner: s.banner ? T.errors[s.banner] : '', bannerLink: s.banner === 'emailTaken' ? T.submitLogin + ' →' : '',
       toLogin: pick(() => this.go('login')),
-      fields, toggleShow: () => this.setState({ show: !s.show }), showPressed: s.show ? 'true' : 'false',
-      showLabel: s.show ? T.hidePassword : T.showPassword,
-      submit: () => this.submit(), submitLabel: register ? T.submitRegister : T.submitLogin,
+      fields, submit: () => this.submit(), submitLabel: register ? T.submitRegister : T.submitLogin,
       switchText: register ? T.haveAccount : T.noAccount, switchLink: register ? T.submitLogin : T.registerTitle,
       switchMode: pick(() => this.go(register ? 'login' : 'register')),
-      accountTitle: T.title, hello: T.hello.replace('{{x}}', user.name), since: T.memberSince.replace('{{x}}', T.sampleMonth),
+      accountTitle: T.title, hello: T.hello.replace('{{x}}', user.firstName), since: T.memberSince.replace('{{x}}', T.sampleMonth),
       details: T.details, orders: T.orders, noOrders: T.noOrders, signOutLabel: T.signOut,
-      rows: [{ k: T.name, v: user.name }, { k: T.email, v: user.email }],
-      signOut: () => this.setState({ mode: 'login', user: null, name: '', email: '', password: '', confirm: '', menu: false })
+      detailFields, passwordFields, passwordTitle: T.passwordTitle,
+      dt: { hasBanner: !!s.dBanner, banner: s.dBanner ? T.errors[s.dBanner] : '', saved: s.dSaved },
+      pw: { hasBanner: false, banner: '', saved: s.wSaved },
+      saveDetails: () => this.saveDetails(), savePassword: () => this.savePassword(),
+      saveLabel: T.save, savedLabel: T.saved, changePasswordLabel: T.changePassword, passwordChanged: T.passwordChanged,
+      signOut: () => this.setState({ mode: 'login', user: null, firstName: '', lastName: '', email: '', password: '', confirm: '', menu: false })
     };
   }
 }
@@ -192,7 +266,10 @@ SCRIPT = """class Component extends DCLogic {
 def build(template_name, out_name, lang, kind):
     s = read(template_name)
     shop = ("Ka-" if lang == "ka" else "") + ("Mobile-Shop" if kind == "mobile" else "Shop") + ".dc.html"
-    main = MAIN % {**SIZES[kind], "self": f"{out_name}.dc.html", "shop": shop}
+    main = MAIN
+    for slot in ("fields", "detailFields", "passwordFields"):
+        main = main.replace(f"%(fields:{slot})s", FIELDS.replace("{{LIST}}", "{{" + slot + "}}"))
+    main = main % {**SIZES[kind], "self": f"{out_name}.dc.html", "shop": shop}
     s = re.sub(r"<main\b.*?</main>\n", lambda m: main, s, count=1, flags=re.S)
     if kind == "mobile":
         # The cart's pinned checkout bar doesn't belong on the account pages
@@ -206,15 +283,15 @@ def build(template_name, out_name, lang, kind):
     t["tracking"] = "-0.01em" if lang == "ka" else "-0.04em"
     t["leading"] = "1.12" if lang == "ka" else "1"
     t["sampleMonth"] = "ნოემბერი, 2026" if lang == "ka" else "November 2026"
-    sample = json.dumps("ნინო ბერიძე" if lang == "ka" else "Nino Beridze", ensure_ascii=False)
-    script = SCRIPT % {"data": json.dumps(t, ensure_ascii=False), "sample": sample}
+    first, last = ("ნინო", "ბერიძე") if lang == "ka" else ("Nino", "Beridze")
+    script = SCRIPT % {"data": json.dumps(t, ensure_ascii=False), "sampleFirst": json.dumps(first, ensure_ascii=False), "sampleLast": json.dumps(last, ensure_ascii=False)}
     s = re.sub(r"class Component extends DCLogic \{.*?\n\}\n(?=</script>)", lambda m: script, s, count=1, flags=re.S)
     s = re.sub(r"<title>.*?</title>", f"<title>Baseline — {'Account' if lang == 'en' else 'ანგარიში'}{' (mobile)' if kind == 'mobile' else ''}</title>", s, count=1)
     # The header's language switch points at this board's twin
     twin = out_name[3:] if lang == "ka" else f"Ka-{out_name}"
     own = template_name[3:] if lang == "ka" else f"Ka-{template_name}"
     s = s.replace(f'href="{own}.dc.html" hreflang', f'href="{twin}.dc.html" hreflang')
-    s = re.sub(r'("\$preview":\{"width":\d+,"height":)\d+', lambda m: m.group(1) + ("1800" if kind == "mobile" else "1400"), s)
+    s = re.sub(r'("\$preview":\{"width":\d+,"height":)\d+', lambda m: m.group(1) + ("2200" if kind == "mobile" else "1600"), s)
     write(out_name, s)
 
 
@@ -225,10 +302,10 @@ build("Ka-Mobile-Cart", "Ka-Mobile-Account", "ka", "mobile")
 
 # Dark and tablet versions import the boards above
 for prefix, target, dark, size in [
-    ("Desktop-Dark", "Account", True, "1440px,1400px"),
-    ("Tablet", "Account", False, "1024px,1500px"),
-    ("Tablet-Dark", "Account", True, "1024px,1500px"),
-    ("Mobile-Dark", "Mobile-Account", True, "390px,1800px"),
+    ("Desktop-Dark", "Account", True, "1440px,1600px"),
+    ("Tablet", "Account", False, "1024px,1800px"),
+    ("Tablet-Dark", "Account", True, "1024px,1800px"),
+    ("Mobile-Dark", "Mobile-Account", True, "390px,2200px"),
 ]:
     for ka in (False, True):
         src = read(("Ka-" if ka else "") + f"{prefix}-Cart")

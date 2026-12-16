@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const t = {
-  en: { account: "Account", menu: "Account menu", profile: "Profile", orders: "Orders", name: "Full name", email: "Email", password: "Password", confirm: "Repeat password", differ: "The passwords don't match.", create: "Create account", signIn: "Sign in", signOut: "Sign out", hello: "Hello", taken: "There's already an account", wrong: "The email or password is wrong." },
-  ka: { account: "ანგარიში", menu: "ანგარიშის მენიუ", profile: "პროფილი", orders: "შეკვეთები", name: "სახელი და გვარი", email: "ელფოსტა", password: "პაროლი", confirm: "გაიმეორე პაროლი", differ: "პაროლები ერთმანეთს არ ემთხვევა.", create: "ანგარიშის შექმნა", signIn: "შესვლა", signOut: "გასვლა", hello: "გამარჯობა", taken: "ამ ელფოსტით ანგარიში უკვე არსებობს", wrong: "ელფოსტა ან პაროლი არასწორია." },
+  en: { account: "Account", menu: "Account menu", profile: "Profile", orders: "Orders", first: "First name", last: "Last name", email: "Email", password: "Password", confirm: "Repeat password", differ: "The passwords don't match.", create: "Create account", signIn: "Sign in", signOut: "Sign out", hello: "Hello", taken: "There's already an account", wrong: "The email or password is wrong." },
+  ka: { account: "ანგარიში", menu: "ანგარიშის მენიუ", profile: "პროფილი", orders: "შეკვეთები", first: "სახელი", last: "გვარი", email: "ელფოსტა", password: "პაროლი", confirm: "გაიმეორე პაროლი", differ: "პაროლები ერთმანეთს არ ემთხვევა.", create: "ანგარიშის შექმნა", signIn: "შესვლა", signOut: "გასვლა", hello: "გამარჯობა", taken: "ამ ელფოსტით ანგარიში უკვე არსებობს", wrong: "ელფოსტა ან პაროლი არასწორია." },
 };
 
 // A fresh email per test, so runs never collide in the shared local database
@@ -12,9 +12,10 @@ for (const lang of ["en", "ka"] as const) {
   const s = t[lang];
   const main = (page: Page) => page.getByRole("main"); // only the visible page (Next keeps the last one hidden)
 
-  async function register(page: Page, email: string, name = "Nino Beridze") {
+  async function register(page: Page, email: string, first = "Nino", last = "Beridze") {
     await page.goto(`/${lang}/register`);
-    await main(page).getByLabel(s.name).fill(name);
+    await main(page).getByLabel(s.first).fill(first);
+    await main(page).getByLabel(s.last).fill(last);
     await main(page).getByLabel(s.email).fill(email);
     await main(page).getByLabel(s.password, { exact: true }).fill("forehand-2026");
     await main(page).getByLabel(s.confirm).fill("forehand-2026");
@@ -25,8 +26,8 @@ for (const lang of ["en", "ka"] as const) {
     const email = newEmail();
     await register(page, email);
     await expect(page).toHaveURL(new RegExp(`/${lang}/account$`));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${s.hello}, Nino Beridze`);
-    await expect(main(page)).toContainText(email);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${s.hello}, Nino`);
+    await expect(main(page).getByLabel(s.email)).toHaveValue(email); // in the profile form
 
     await main(page).getByRole("button", { name: s.signOut }).click();
     await expect(page).toHaveURL(new RegExp(`/${lang}$`));
@@ -49,7 +50,7 @@ for (const lang of ["en", "ka"] as const) {
     await register(page, email);
     await expect(page).toHaveURL(new RegExp(`/${lang}/account$`));
     await context.clearCookies();
-    await register(page, email, "Someone Else");
+    await register(page, email, "Someone", "Else");
     await expect(main(page).getByRole("alert")).toContainText(s.taken);
     await expect(page).toHaveURL(new RegExp(`/${lang}/register$`));
   });
@@ -61,14 +62,15 @@ for (const lang of ["en", "ka"] as const) {
     // Skip the browser's own checks to reach the server's messages
     await main(page).locator("form").evaluate((f) => ((f as HTMLFormElement).noValidate = true));
     await main(page).getByRole("button", { name: s.create }).click();
-    for (const label of [s.name, s.email]) await expect(main(page).getByLabel(label)).toHaveAttribute("aria-invalid", "true");
+    for (const label of [s.first, s.last, s.email]) await expect(main(page).getByLabel(label)).toHaveAttribute("aria-invalid", "true");
     await expect(main(page).getByLabel(s.password, { exact: true })).toHaveAttribute("aria-invalid", "true");
     await expect(main(page).getByLabel(s.confirm)).toHaveAttribute("aria-invalid", "true");
   });
 
   test(`the password must be typed the same twice (${lang})`, async ({ page }) => {
     await page.goto(`/${lang}/register`);
-    await main(page).getByLabel(s.name).fill("Nino Beridze");
+    await main(page).getByLabel(s.first).fill("Nino");
+    await main(page).getByLabel(s.last).fill("Beridze");
     await main(page).getByLabel(s.email).fill(newEmail());
     await main(page).getByLabel(s.password, { exact: true }).fill("forehand-2026");
     await main(page).getByLabel(s.confirm).fill("forehand-2025");

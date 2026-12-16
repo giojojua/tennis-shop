@@ -10,7 +10,7 @@ import { validateRegistration, type FieldErrors } from "./validate";
 export type AuthState = {
   errors?: FieldErrors;
   error?: "emailTaken" | "wrongLogin" | "tooMany" | "server";
-  values?: { name?: string; email?: string };
+  values?: { firstName?: string; lastName?: string; email?: string };
 };
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "");
@@ -21,8 +21,8 @@ const langOf = (form: FormData): Lang => {
 
 export async function register(_: AuthState, form: FormData): Promise<AuthState> {
   const lang = langOf(form);
-  const input = { name: text(form, "name"), email: text(form, "email"), password: text(form, "password") };
-  const values = { name: input.name, email: input.email };
+  const input = { firstName: text(form, "firstName"), lastName: text(form, "lastName"), email: text(form, "email"), password: text(form, "password") };
+  const values = { firstName: input.firstName, lastName: input.lastName, email: input.email };
   const errors = validateRegistration({ ...input, confirm: text(form, "confirm") });
   if (Object.keys(errors).length) return { errors, values };
   try {

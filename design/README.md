@@ -10,7 +10,7 @@ The canvas is the source of truth. These files are a versioned snapshot, so desi
 
 | Row | Width | Theme | Files |
 |---|---|---|---|
-| Desktop | 1440px | Light | `Main`, `Shop`, `Product`, `Cart`, `Search`, `Info` (help pages), `Shoe` (product with shoe sizes), `Account` (sign in, create account, account page) |
+| Desktop | 1440px | Light | `Main`, `Shop`, `Product`, `Cart`, `Search`, `Info` (help pages), `Shoe` (product with shoe sizes), `Account` (sign in, create account, profile with editing, orders) |
 | Desktop | 1440px | Dark | `Desktop-Dark-*` |
 | Laptop / tablet | 1024px | Light | `Tablet-*` |
 | Laptop / tablet | 1024px | Dark | `Tablet-Dark-*` |

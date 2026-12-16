@@ -2,9 +2,9 @@
 // so the same code runs on Cloudflare D1 and in the unit tests.
 import type { Db } from "./db-types";
 import { hashPassword, newToken, sha256, verifyPassword } from "./password";
-import { normalizeEmail } from "./validate";
+import { cleanName, normalizeEmail } from "./validate";
 
-export type User = { id: string; email: string; name: string; createdAt: number };
+export type User = { id: string; email: string; firstName: string; lastName: string; name: string; createdAt: number };
 
 /** How long a sign-in lasts. */
 export const SESSION_DAYS = 30;
@@ -16,22 +16,33 @@ export const ATTEMPT_WINDOW = 15 * 60 * 1000;
 
 let dummy: Promise<string> | undefined;
 
-type Row = { id: string; email: string; name: string; password_hash: string; created_at: number };
-const toUser = (r: Row): User => ({ id: r.id, email: r.email, name: r.name, createdAt: r.created_at });
+type Row = { id: string; email: string; name: string; first_name: string; last_name: string; password_hash: string; created_at: number };
+const toUser = (r: Row): User => ({
+  id: r.id,
+  email: r.email,
+  firstName: r.first_name,
+  lastName: r.last_name,
+  name: [r.first_name, r.last_name].filter(Boolean).join(" ") || r.name,
+  createdAt: r.created_at,
+});
 
-export async function createUser(db: Db, input: { name: string; email: string; password: string }, now = Date.now()) {
+const isUniqueError = (e: unknown) => String(e).includes("UNIQUE");
+
+export async function createUser(db: Db, input: { firstName: string; lastName: string; email: string; password: string }, now = Date.now()) {
   const email = normalizeEmail(input.email);
   const taken = await db.prepare("SELECT 1 FROM users WHERE email = ?").bind(email).first();
   if (taken) return { error: "emailTaken" as const };
-  const user: User = { id: crypto.randomUUID(), email, name: input.name.trim(), createdAt: now };
+  const firstName = cleanName(input.firstName);
+  const lastName = cleanName(input.lastName);
+  const user: User = { id: crypto.randomUUID(), email, firstName, lastName, name: `${firstName} ${lastName}`, createdAt: now };
   try {
     await db
-      .prepare("INSERT INTO users (id, email, name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(user.id, user.email, user.name, await hashPassword(input.password), now)
+      .prepare("INSERT INTO users (id, email, name, first_name, last_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(user.id, user.email, user.name, firstName, lastName, await hashPassword(input.password), now)
       .run();
   } catch (e) {
     // Two sign-ups with the same email at once: the UNIQUE index catches the second
-    if (String(e).includes("UNIQUE")) return { error: "emailTaken" as const };
+    if (isUniqueError(e)) return { error: "emailTaken" as const };
     throw e;
   }
   return { user };
@@ -58,6 +69,55 @@ export async function checkLogin(db: Db, emailInput: string, password: string, n
   }
   await db.prepare("DELETE FROM login_attempts WHERE email = ?").bind(email).run();
   return { user: toUser(row) };
+}
+
+/** The current password of a signed-in user, with the same lockout as signing in. */
+async function checkCurrent(db: Db, user: User, password: string, now: number) {
+  const result = await checkLogin(db, user.email, password, now);
+  if ("error" in result) return result.error === "tooMany" ? ("tooMany" as const) : ("currentWrong" as const);
+  return null;
+}
+
+/**
+ * Name and email from the profile form. A new email needs the current password,
+ * so someone at an unlocked computer can't take the account over.
+ */
+export async function updateDetails(
+  db: Db,
+  user: User,
+  input: { firstName: string; lastName: string; email: string; current?: string },
+  now = Date.now(),
+) {
+  const email = normalizeEmail(input.email);
+  if (email !== user.email) {
+    if (!input.current) return { error: "currentRequired" as const };
+    const problem = await checkCurrent(db, user, input.current, now);
+    if (problem) return { error: problem };
+    if (await db.prepare("SELECT 1 FROM users WHERE email = ? AND id != ?").bind(email, user.id).first()) return { error: "emailTaken" as const };
+  }
+  const firstName = cleanName(input.firstName);
+  const lastName = cleanName(input.lastName);
+  try {
+    await db
+      .prepare("UPDATE users SET first_name = ?, last_name = ?, name = ?, email = ? WHERE id = ?")
+      .bind(firstName, lastName, `${firstName} ${lastName}`, email, user.id)
+      .run();
+  } catch (e) {
+    if (isUniqueError(e)) return { error: "emailTaken" as const };
+    throw e;
+  }
+  return { user: { ...user, firstName, lastName, name: `${firstName} ${lastName}`, email } };
+}
+
+/** A new password. Every other sign-in of this account ends; `keepToken`'s session stays. */
+export async function changePassword(db: Db, user: User, current: string, password: string, keepToken: string | undefined, now = Date.now()) {
+  const problem = await checkCurrent(db, user, current, now);
+  if (problem) return { error: problem };
+  await db.batch([
+    db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(await hashPassword(password), user.id),
+    db.prepare("DELETE FROM sessions WHERE user_id = ? AND id != ?").bind(user.id, keepToken ? await sha256(keepToken) : ""),
+  ]);
+  return { ok: true as const };
 }
 
 /** Starts a session and returns the token for the cookie. Only its hash is stored. */

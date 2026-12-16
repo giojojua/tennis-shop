@@ -18,9 +18,14 @@ export async function startSession(db: Db, userId: string) {
   jar.set(SIGNED_IN, "1", options);
 }
 
+/** The session token from the cookie (to keep this sign-in when ending the others). */
+export async function sessionToken() {
+  return (await cookies()).get(COOKIE)?.value;
+}
+
 /** The signed-in user, or null. */
 export async function currentUser() {
-  const token = (await cookies()).get(COOKIE)?.value;
+  const token = await sessionToken();
   if (!token) return null;
   return userForSession(await getDb(), token);
 }
