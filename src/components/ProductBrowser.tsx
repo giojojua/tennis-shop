@@ -128,17 +128,20 @@ export function ProductBrowser({ products }: { products: Product[] }) {
           </div>
         )}
 
-        <label className={styles.sort}>
-          <span className={styles.sortLabel}>{t.sort}</span>
-          <select className="field" value={sort} onChange={(e) => update(setSort)(e.target.value as Sort)} aria-label={t.sort}>
-            {(Object.keys(sorts) as Sort[]).map((key) => <option key={key} value={key}>{t.sorts[key]}</option>)}
-          </select>
-        </label>
       </div>
 
       {sheetOpen && <button type="button" className={styles.backdrop} aria-label={t.closeFilters} tabIndex={-1} onClick={() => setSheetOpen(false)} />}
 
-      <p className="muted" role="status" style={{ margin: 0 }}>{t.count(items.length)}</p>
+      {/* The count on the left, sort on the right; on phones the sort moves up beside the Filters button */}
+      <div className={styles.summary}>
+        <p className={`muted ${styles.count}`} role="status">{t.count(items.length)}</p>
+          <label className={styles.sort}>
+            <span className={styles.sortLabel}>{t.sort}</span>
+            <select className="field" value={sort} onChange={(e) => update(setSort)(e.target.value as Sort)} aria-label={t.sort}>
+              {(Object.keys(sorts) as Sort[]).map((key) => <option key={key} value={key}>{t.sorts[key]}</option>)}
+            </select>
+          </label>
+      </div>
 
       <div className={styles.grid}>
         {items.slice(0, limit).map((p) => <ProductCard key={p.slug} product={p} />)}
