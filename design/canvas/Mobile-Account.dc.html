@@ -196,6 +196,12 @@ class Component extends DCLogic {
       dFirst: '', dLast: '', dEmail: '', dCurrent: '', dErrors: {}, dBanner: null, dSaved: false,
       wCurrent: '', wNew: '', wConfirm: '', wShow: false, wErrors: {}, wSaved: false
     };
+    // The Profile and Orders boards open signed in as the sample customer, whose password is forehand-2026
+    const start = "login";
+    if (start !== 'login') {
+      const user = { firstName: "Nino", lastName: "Beridze", email: 'nino@example.ge' };
+      Object.assign(this.state, { mode: start, user, secret: 'forehand-2026', dFirst: user.firstName, dLast: user.lastName, dEmail: user.email });
+    }
   }
   go(mode) {
     this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });

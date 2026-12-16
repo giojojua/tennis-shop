@@ -1,4 +1,5 @@
-"""Builds the account boards (Account, Mobile-Account, Ka-Account, Ka-Mobile-Account and their dark/tablet wrappers).
+"""Builds the account boards: Account (opens on Sign in), Profile and Orders (open signed in as the sample customer),
+each as desktop, mobile, Ka- versions and their dark/tablet wrappers.
 
 One interactive board per size and language walks through the three screens of src/app/[lang]/{login,register,account}:
 sign in ⇄ create account (first and last name, password typed twice, with the same field errors as the site) → signed in:
@@ -129,6 +130,12 @@ SCRIPT = """class Component extends DCLogic {
       dFirst: '', dLast: '', dEmail: '', dCurrent: '', dErrors: {}, dBanner: null, dSaved: false,
       wCurrent: '', wNew: '', wConfirm: '', wShow: false, wErrors: {}, wSaved: false
     };
+    // The Profile and Orders boards open signed in as the sample customer, whose password is forehand-2026
+    const start = %(start)s;
+    if (start !== 'login') {
+      const user = { firstName: %(sampleFirst)s, lastName: %(sampleLast)s, email: 'nino@example.ge' };
+      Object.assign(this.state, { mode: start, user, secret: 'forehand-2026', dFirst: user.firstName, dLast: user.lastName, dEmail: user.email });
+    }
   }
   go(mode) {
     this.setState({ mode, errors: {}, banner: null, password: '', confirm: '', show: false });
@@ -263,7 +270,7 @@ SCRIPT = """class Component extends DCLogic {
 """
 
 
-def build(template_name, out_name, lang, kind):
+def build(template_name, out_name, lang, kind, start="login"):
     s = read(template_name)
     shop = ("Ka-" if lang == "ka" else "") + ("Mobile-Shop" if kind == "mobile" else "Shop") + ".dc.html"
     main = MAIN
@@ -284,36 +291,43 @@ def build(template_name, out_name, lang, kind):
     t["leading"] = "1.12" if lang == "ka" else "1"
     t["sampleMonth"] = "ნოემბერი, 2026" if lang == "ka" else "November 2026"
     first, last = ("ნინო", "ბერიძე") if lang == "ka" else ("Nino", "Beridze")
-    script = SCRIPT % {"data": json.dumps(t, ensure_ascii=False), "sampleFirst": json.dumps(first, ensure_ascii=False), "sampleLast": json.dumps(last, ensure_ascii=False)}
+    script = SCRIPT % {"start": json.dumps(start), "data": json.dumps(t, ensure_ascii=False), "sampleFirst": json.dumps(first, ensure_ascii=False), "sampleLast": json.dumps(last, ensure_ascii=False)}
     s = re.sub(r"class Component extends DCLogic \{.*?\n\}\n(?=</script>)", lambda m: script, s, count=1, flags=re.S)
-    s = re.sub(r"<title>.*?</title>", f"<title>Baseline — {'Account' if lang == 'en' else 'ანგარიში'}{' (mobile)' if kind == 'mobile' else ''}</title>", s, count=1)
+    label = {"login": ("Account", "ანგარიში"), "account": ("Profile", "პროფილი"), "orders": ("Orders", "შეკვეთები")}[start][lang == "ka"]
+    s = re.sub(r"<title>.*?</title>", f"<title>Baseline — {label}{' (mobile)' if kind == 'mobile' else ''}</title>", s, count=1)
     # The header's language switch points at this board's twin
     twin = out_name[3:] if lang == "ka" else f"Ka-{out_name}"
     own = template_name[3:] if lang == "ka" else f"Ka-{template_name}"
     s = s.replace(f'href="{own}.dc.html" hreflang', f'href="{twin}.dc.html" hreflang')
-    s = re.sub(r'("\$preview":\{"width":\d+,"height":)\d+', lambda m: m.group(1) + ("2200" if kind == "mobile" else "1600"), s)
+    s = re.sub(r'("\$preview":\{"width":\d+,"height":)\d+', lambda m: m.group(1) + str(HEIGHTS[start][kind == "mobile" and 2 or 0]), s)
     write(out_name, s)
 
 
-build("Cart", "Account", "en", "desktop")
-build("Mobile-Cart", "Mobile-Account", "en", "mobile")
-build("Ka-Cart", "Ka-Account", "ka", "desktop")
-build("Ka-Mobile-Cart", "Ka-Mobile-Account", "ka", "mobile")
+# Board heights per start screen: desktop, tablet, mobile
+HEIGHTS = {"login": (1600, 1800, 2200), "account": (1600, 1800, 2200), "orders": (1200, 1300, 1500)}
+BOARDS = {"Account": "login", "Profile": "account", "Orders": "orders"}
 
-# Dark and tablet versions import the boards above
-for prefix, target, dark, size in [
-    ("Desktop-Dark", "Account", True, "1440px,1600px"),
-    ("Tablet", "Account", False, "1024px,1800px"),
-    ("Tablet-Dark", "Account", True, "1024px,1800px"),
-    ("Mobile-Dark", "Mobile-Account", True, "390px,2200px"),
-]:
-    for ka in (False, True):
-        src = read(("Ka-" if ka else "") + f"{prefix}-Cart")
-        name = ("Ka-" if ka else "") + target
-        src = re.sub(r'<dc-import name="[^"]+"[^>]*></dc-import>', f'<dc-import name="{name}" dark="{{{{ {"true" if dark else "false"} }}}}" hint-size="{size}"></dc-import>', src, count=1)
-        w, h = size.replace("px", "").split(",")
-        src = re.sub(r'("\$preview":\{"width":)\d+,"height":\d+', lambda m: m.group(1) + f'{w},"height":{h}', src)
-        src = re.sub(r"min-height: \d+px", f"min-height: {h}px", src, count=1)
-        src = re.sub(r"<title>.*?</title>", f"<title>Baseline — Account ({prefix.lower()}){' · ქართული' if ka else ''}</title>", src, count=1)
-        write(("Ka-" if ka else "") + f"{prefix}-Account", src)
+for board, start in BOARDS.items():
+    build("Cart", board, "en", "desktop", start)
+    build("Mobile-Cart", f"Mobile-{board}", "en", "mobile", start)
+    build("Ka-Cart", f"Ka-{board}", "ka", "desktop", start)
+    build("Ka-Mobile-Cart", f"Ka-Mobile-{board}", "ka", "mobile", start)
+
+    # Dark and tablet versions import the boards above
+    desk, tab, mob = HEIGHTS[start]
+    for prefix, target, dark, size in [
+        ("Desktop-Dark", board, True, f"1440px,{desk}px"),
+        ("Tablet", board, False, f"1024px,{tab}px"),
+        ("Tablet-Dark", board, True, f"1024px,{tab}px"),
+        ("Mobile-Dark", f"Mobile-{board}", True, f"390px,{mob}px"),
+    ]:
+        for ka in (False, True):
+            src = read(("Ka-" if ka else "") + f"{prefix}-Cart")
+            name = ("Ka-" if ka else "") + target
+            src = re.sub(r'<dc-import name="[^"]+"[^>]*></dc-import>', f'<dc-import name="{name}" dark="{{{{ {"true" if dark else "false"} }}}}" hint-size="{size}"></dc-import>', src, count=1)
+            w, h = size.replace("px", "").split(",")
+            src = re.sub(r'("\$preview":\{"width":)\d+,"height":\d+', lambda m: m.group(1) + f'{w},"height":{h}', src)
+            src = re.sub(r"min-height: \d+px", f"min-height: {h}px", src, count=1)
+            src = re.sub(r"<title>.*?</title>", f"<title>Baseline — {board} ({prefix.lower()}){' · ქართული' if ka else ''}</title>", src, count=1)
+            write(("Ka-" if ka else "") + f"{prefix}-{board}", src)
 print("ok")

@@ -799,7 +799,7 @@
       "y": 0,
       "w": 1440,
       "h": 1600,
-      "title": "Account",
+      "title": "Account · Sign in",
       "is_interactive": true,
       "page": "en",
       "expand": "fill"
@@ -809,7 +809,7 @@
       "y": 0,
       "w": 1440,
       "h": 1600,
-      "title": "ანგარიში",
+      "title": "ანგარიში · შესვლა",
       "is_interactive": true,
       "page": "ka",
       "expand": "fill"
@@ -819,7 +819,7 @@
       "y": 4820,
       "w": 1440,
       "h": 1600,
-      "title": "Account · Dark",
+      "title": "Account · Sign in · Dark",
       "is_interactive": true,
       "page": "en",
       "expand": "fill"
@@ -829,7 +829,7 @@
       "y": 4820,
       "w": 1440,
       "h": 1600,
-      "title": "ანგარიში · მუქი",
+      "title": "ანგარიში · შესვლა · მუქი",
       "is_interactive": true,
       "page": "ka",
       "expand": "fill"
@@ -839,7 +839,7 @@
       "y": 9640,
       "w": 1024,
       "h": 1800,
-      "title": "Tablet · Account",
+      "title": "Tablet · Account · Sign in",
       "is_interactive": true,
       "page": "en"
     },
@@ -848,7 +848,7 @@
       "y": 9640,
       "w": 1024,
       "h": 1800,
-      "title": "პლანშეტი · ანგარიში",
+      "title": "პლანშეტი · ანგარიში · შესვლა",
       "is_interactive": true,
       "page": "ka"
     },
@@ -857,7 +857,7 @@
       "y": 14660,
       "w": 1024,
       "h": 1800,
-      "title": "Tablet · Account · Dark",
+      "title": "Tablet · Account · Sign in · Dark",
       "is_interactive": true,
       "page": "en"
     },
@@ -866,7 +866,7 @@
       "y": 14660,
       "w": 1024,
       "h": 1800,
-      "title": "პლანშეტი · ანგარიში · მუქი",
+      "title": "პლანშეტი · ანგარიში · შესვლა · მუქი",
       "is_interactive": true,
       "page": "ka"
     },
@@ -875,7 +875,7 @@
       "y": 19680,
       "w": 390,
       "h": 2200,
-      "title": "Mobile · Account",
+      "title": "Mobile · Account · Sign in",
       "is_interactive": true,
       "page": "en"
     },
@@ -884,7 +884,7 @@
       "y": 19680,
       "w": 390,
       "h": 2200,
-      "title": "მობილური · ანგარიში",
+      "title": "მობილური · ანგარიში · შესვლა",
       "is_interactive": true,
       "page": "ka"
     },
@@ -893,7 +893,7 @@
       "y": 24800,
       "w": 390,
       "h": 2200,
-      "title": "Mobile · Account · Dark",
+      "title": "Mobile · Account · Sign in · Dark",
       "is_interactive": true,
       "page": "en"
     },
@@ -902,7 +902,231 @@
       "y": 24800,
       "w": 390,
       "h": 2200,
-      "title": "მობილური · ანგარიში · მუქი",
+      "title": "მობილური · ანგარიში · შესვლა · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Profile.dc.html": {
+      "x": 13680,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "Profile",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Profile.dc.html": {
+      "x": 13680,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "პროფილი",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Desktop-Dark-Profile.dc.html": {
+      "x": 13680,
+      "y": 4820,
+      "w": 1440,
+      "h": 1600,
+      "title": "Profile · Dark",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Desktop-Dark-Profile.dc.html": {
+      "x": 13680,
+      "y": 4820,
+      "w": 1440,
+      "h": 1600,
+      "title": "პროფილი · მუქი",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Tablet-Profile.dc.html": {
+      "x": 8832,
+      "y": 9640,
+      "w": 1024,
+      "h": 1800,
+      "title": "Tablet · Profile",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Profile.dc.html": {
+      "x": 8832,
+      "y": 9640,
+      "w": 1024,
+      "h": 1800,
+      "title": "პლანშეტი · პროფილი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Tablet-Dark-Profile.dc.html": {
+      "x": 8832,
+      "y": 14660,
+      "w": 1024,
+      "h": 1800,
+      "title": "Tablet · Profile · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Dark-Profile.dc.html": {
+      "x": 8832,
+      "y": 14660,
+      "w": 1024,
+      "h": 1800,
+      "title": "პლანშეტი · პროფილი · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Profile.dc.html": {
+      "x": 3760,
+      "y": 19680,
+      "w": 390,
+      "h": 2200,
+      "title": "Mobile · Profile",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Profile.dc.html": {
+      "x": 3760,
+      "y": 19680,
+      "w": 390,
+      "h": 2200,
+      "title": "მობილური · პროფილი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Dark-Profile.dc.html": {
+      "x": 3760,
+      "y": 24800,
+      "w": 390,
+      "h": 2200,
+      "title": "Mobile · Profile · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Dark-Profile.dc.html": {
+      "x": 3760,
+      "y": 24800,
+      "w": 390,
+      "h": 2200,
+      "title": "მობილური · პროფილი · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Orders.dc.html": {
+      "x": 15200,
+      "y": 0,
+      "w": 1440,
+      "h": 1200,
+      "title": "Orders",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Orders.dc.html": {
+      "x": 15200,
+      "y": 0,
+      "w": 1440,
+      "h": 1200,
+      "title": "შეკვეთები",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Desktop-Dark-Orders.dc.html": {
+      "x": 15200,
+      "y": 4820,
+      "w": 1440,
+      "h": 1200,
+      "title": "Orders · Dark",
+      "is_interactive": true,
+      "page": "en",
+      "expand": "fill"
+    },
+    "Ka-Desktop-Dark-Orders.dc.html": {
+      "x": 15200,
+      "y": 4820,
+      "w": 1440,
+      "h": 1200,
+      "title": "შეკვეთები · მუქი",
+      "is_interactive": true,
+      "page": "ka",
+      "expand": "fill"
+    },
+    "Tablet-Orders.dc.html": {
+      "x": 9936,
+      "y": 9640,
+      "w": 1024,
+      "h": 1300,
+      "title": "Tablet · Orders",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Orders.dc.html": {
+      "x": 9936,
+      "y": 9640,
+      "w": 1024,
+      "h": 1300,
+      "title": "პლანშეტი · შეკვეთები",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Tablet-Dark-Orders.dc.html": {
+      "x": 9936,
+      "y": 14660,
+      "w": 1024,
+      "h": 1300,
+      "title": "Tablet · Orders · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Tablet-Dark-Orders.dc.html": {
+      "x": 9936,
+      "y": 14660,
+      "w": 1024,
+      "h": 1300,
+      "title": "პლანშეტი · შეკვეთები · მუქი",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Orders.dc.html": {
+      "x": 4230,
+      "y": 19680,
+      "w": 390,
+      "h": 1500,
+      "title": "Mobile · Orders",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Orders.dc.html": {
+      "x": 4230,
+      "y": 19680,
+      "w": 390,
+      "h": 1500,
+      "title": "მობილური · შეკვეთები",
+      "is_interactive": true,
+      "page": "ka"
+    },
+    "Mobile-Dark-Orders.dc.html": {
+      "x": 4230,
+      "y": 24800,
+      "w": 390,
+      "h": 1500,
+      "title": "Mobile · Orders · Dark",
+      "is_interactive": true,
+      "page": "en"
+    },
+    "Ka-Mobile-Dark-Orders.dc.html": {
+      "x": 4230,
+      "y": 24800,
+      "w": 390,
+      "h": 1500,
+      "title": "მობილური · შეკვეთები · მუქი",
       "is_interactive": true,
       "page": "ka"
     }
@@ -919,8 +1143,8 @@
   "notes": {
     "flow": {
       "kind": "title1",
-      "maxW": 13600,
-      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search · Help pages · Shoe sizes · Account",
+      "maxW": 16640,
+      "text": "Desktop · 1440 px · Light — Home → Category → Product → Cart · Search · Help pages · Shoe sizes · Account (sign in) · Profile · Orders",
       "w": 240,
       "x": 0,
       "y": -300,
@@ -928,7 +1152,7 @@
     },
     "mobile": {
       "kind": "title1",
-      "maxW": 3680,
+      "maxW": 4620,
       "text": "Mobile · 390 px · Light",
       "w": 240,
       "x": 0,
@@ -940,7 +1164,7 @@
       "text": "Desktop · 1440 px · Dark",
       "x": 0,
       "y": 4520,
-      "maxW": 13600,
+      "maxW": 16640,
       "page": "en"
     },
     "tabletLight": {
@@ -948,7 +1172,7 @@
       "text": "Laptop / tablet · 1024 px · Light",
       "x": 0,
       "y": 9340,
-      "maxW": 8752,
+      "maxW": 10960,
       "page": "en"
     },
     "tabletDark": {
@@ -956,7 +1180,7 @@
       "text": "Laptop / tablet · 1024 px · Dark",
       "x": 0,
       "y": 14360,
-      "maxW": 8752,
+      "maxW": 10960,
       "page": "en"
     },
     "mobileDark": {
@@ -964,13 +1188,13 @@
       "text": "Mobile · 390 px · Dark",
       "x": 0,
       "y": 24500,
-      "maxW": 3680,
+      "maxW": 4620,
       "page": "en"
     },
     "ka_flow": {
       "kind": "title1",
-      "maxW": 13600,
-      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება · დახმარება · ფეხსაცმლის ზომები · ანგარიში",
+      "maxW": 16640,
+      "text": "დესკტოპი · 1440 px · ღია — მთავარი → კატეგორია → პროდუქტი → კალათა · ძიება · დახმარება · ფეხსაცმლის ზომები · ანგარიში (შესვლა) · პროფილი · შეკვეთები",
       "w": 240,
       "x": 0,
       "y": -300,
@@ -978,7 +1202,7 @@
     },
     "ka_mobile": {
       "kind": "title1",
-      "maxW": 3680,
+      "maxW": 4620,
       "text": "მობილური · 390 px · ღია",
       "w": 240,
       "x": 0,
@@ -990,7 +1214,7 @@
       "text": "დესკტოპი · 1440 px · მუქი",
       "x": 0,
       "y": 4520,
-      "maxW": 13600,
+      "maxW": 16640,
       "page": "ka"
     },
     "ka_tabletLight": {
@@ -998,7 +1222,7 @@
       "text": "ლეპტოპი / პლანშეტი · 1024 px · ღია",
       "x": 0,
       "y": 9340,
-      "maxW": 8752,
+      "maxW": 10960,
       "page": "ka"
     },
     "ka_tabletDark": {
@@ -1006,7 +1230,7 @@
       "text": "ლეპტოპი / პლანშეტი · 1024 px · მუქი",
       "x": 0,
       "y": 14360,
-      "maxW": 8752,
+      "maxW": 10960,
       "page": "ka"
     },
     "ka_mobileDark": {
@@ -1014,7 +1238,7 @@
       "text": "მობილური · 390 px · მუქი",
       "x": 0,
       "y": 24500,
-      "maxW": 3680,
+      "maxW": 4620,
       "page": "ka"
     }
   },
@@ -1115,7 +1339,31 @@
     "Mobile-Account.dc.html",
     "Ka-Mobile-Account.dc.html",
     "Mobile-Dark-Account.dc.html",
-    "Ka-Mobile-Dark-Account.dc.html"
+    "Ka-Mobile-Dark-Account.dc.html",
+    "Desktop-Dark-Orders.dc.html",
+    "Ka-Desktop-Dark-Orders.dc.html",
+    "Desktop-Dark-Profile.dc.html",
+    "Ka-Desktop-Dark-Profile.dc.html",
+    "Ka-Mobile-Dark-Orders.dc.html",
+    "Mobile-Dark-Orders.dc.html",
+    "Ka-Mobile-Dark-Profile.dc.html",
+    "Mobile-Dark-Profile.dc.html",
+    "Ka-Mobile-Orders.dc.html",
+    "Mobile-Orders.dc.html",
+    "Ka-Mobile-Profile.dc.html",
+    "Mobile-Profile.dc.html",
+    "Ka-Orders.dc.html",
+    "Orders.dc.html",
+    "Ka-Profile.dc.html",
+    "Profile.dc.html",
+    "Ka-Tablet-Dark-Orders.dc.html",
+    "Tablet-Dark-Orders.dc.html",
+    "Ka-Tablet-Dark-Profile.dc.html",
+    "Tablet-Dark-Profile.dc.html",
+    "Ka-Tablet-Orders.dc.html",
+    "Tablet-Orders.dc.html",
+    "Ka-Tablet-Profile.dc.html",
+    "Tablet-Profile.dc.html"
   ],
   "pages": [
     {
