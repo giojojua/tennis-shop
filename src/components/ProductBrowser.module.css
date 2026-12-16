@@ -4,16 +4,19 @@
   gap: 24px;
 }
 
+/* Chips on the left, sort pinned to the top-right: when the chips run out of room they wrap
+   onto more rows beside it, never pushing the sort below them */
 .toolbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
+  gap: 12px 24px;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
 /* Wide screens: chip groups inline, sheet chrome hidden */
 .filters {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -34,6 +37,8 @@
 }
 
 .sort {
+  flex: none;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -90,6 +95,7 @@
 
   .sort {
     grid-column: 2;
+    margin-left: 0;
   }
 
   .sort select {
