@@ -85,7 +85,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <div style="grid-column: {{f.span}}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <label for="{{f.id}}" style="font-weight: 700">{{f.label}}</label>
 <div style="position: relative">
-<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
+<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" placeholder="{{f.placeholder}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
 <sc-if value="{{f.hasReveal}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{f.onReveal}}" aria-pressed="{{f.revealPressed}}" style="position: absolute; top: 50%; right: 6px; transform: translateY(-50%); min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{f.revealLabel}}</button></sc-if>
 </div>
 <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--muted)">{{f.hint}}</small></sc-if>
@@ -117,7 +117,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <div style="grid-column: {{f.span}}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <label for="{{f.id}}" style="font-weight: 700">{{f.label}}</label>
 <div style="position: relative">
-<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
+<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" placeholder="{{f.placeholder}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
 <sc-if value="{{f.hasReveal}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{f.onReveal}}" aria-pressed="{{f.revealPressed}}" style="position: absolute; top: 50%; right: 6px; transform: translateY(-50%); min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{f.revealLabel}}</button></sc-if>
 </div>
 <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--muted)">{{f.hint}}</small></sc-if>
@@ -136,7 +136,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <div style="grid-column: {{f.span}}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <label for="{{f.id}}" style="font-weight: 700">{{f.label}}</label>
 <div style="position: relative">
-<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
+<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" placeholder="{{f.placeholder}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
 <sc-if value="{{f.hasReveal}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{f.onReveal}}" aria-pressed="{{f.revealPressed}}" style="position: absolute; top: 50%; right: 6px; transform: translateY(-50%); min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{f.revealLabel}}</button></sc-if>
 </div>
 <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--muted)">{{f.hint}}</small></sc-if>
@@ -261,7 +261,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#D7FF3A';
     const isDark = this.state.dark ?? (this.props.dark ?? false);
-    const T = {"link": "Account", "menu": "Account menu", "profile": "Profile", "loginTitle": "Sign in", "loginLead": "Welcome back. Sign in to see your account and, soon, your orders.", "registerTitle": "Create an account", "registerLead": "Save your details for a faster checkout and keep track of your orders.", "firstName": "First name", "lastName": "Last name", "email": "Email", "password": "Password", "passwordHint": "At least 8 characters.", "confirm": "Repeat password", "showPassword": "Show password", "hidePassword": "Hide password", "submitLogin": "Sign in", "submitRegister": "Create account", "working": "One moment…", "noAccount": "New here?", "haveAccount": "Already have an account?", "title": "Your account", "hello": "Hello, {{x}}", "memberSince": "Member since {{x}}", "details": "Personal details", "current": "Current password", "currentForEmail": "Your current password, to change your email.", "newPassword": "New password", "save": "Save changes", "saved": "Saved.", "passwordTitle": "Password", "changePassword": "Change password", "passwordChanged": "Password changed. Any other devices you were signed in on have been signed out.", "orders": "Orders", "noOrders": "No orders yet. They'll show up here after checkout.", "signOut": "Sign out", "errors": {"firstNameRequired": "Enter your first name.", "lastNameRequired": "Enter your last name.", "nameLong": "That's too long: 50 characters at most.", "currentRequired": "Enter your current password.", "currentWrong": "The current password is wrong.", "signedOut": "You've been signed out. Sign in again to save changes.", "emailInvalid": "Enter a valid email address.", "passwordShort": "Use at least 8 characters.", "confirmRequired": "Type your password again.", "passwordsDiffer": "The passwords don't match.", "passwordLong": "That password is too long.", "emailTaken": "There's already an account with this email. Sign in instead.", "wrongLogin": "The email or password is wrong.", "tooMany": "Too many tries. Wait 15 minutes and try again.", "server": "Something went wrong. Please try again."}, "startShopping": "Start shopping", "tracking": "-0.04em", "leading": "1", "sampleMonth": "November 2026"};
+    const T = {"link": "Account", "menu": "Account menu", "profile": "Profile", "loginTitle": "Sign in", "loginLead": "Welcome back. Sign in to see your account and, soon, your orders.", "registerTitle": "Create an account", "registerLead": "Save your details for a faster checkout and keep track of your orders.", "firstName": "First name", "lastName": "Last name", "email": "Email", "password": "Password", "passwordPlaceholder": "Minimum 8 symbols", "confirm": "Repeat password", "showPassword": "Show password", "hidePassword": "Hide password", "submitLogin": "Sign in", "submitRegister": "Create account", "working": "One moment…", "noAccount": "New here?", "haveAccount": "Already have an account?", "title": "Your account", "hello": "Hello, {{x}}", "memberSince": "Member since {{x}}", "details": "Personal details", "current": "Current password", "currentForEmail": "Your current password, to change your email.", "newPassword": "New password", "save": "Save changes", "saved": "Saved.", "passwordTitle": "Password", "changePassword": "Change password", "passwordChanged": "Password changed. Any other devices you were signed in on have been signed out.", "orders": "Orders", "noOrders": "No orders yet. They'll show up here after checkout.", "signOut": "Sign out", "errors": {"firstNameRequired": "Enter your first name.", "lastNameRequired": "Enter your last name.", "nameLong": "That's too long: 50 characters at most.", "currentRequired": "Enter your current password.", "currentWrong": "The current password is wrong.", "signedOut": "You've been signed out. Sign in again to save changes.", "emailInvalid": "Enter a valid email address.", "passwordShort": "Use at least 8 characters.", "confirmRequired": "Type your password again.", "passwordsDiffer": "The passwords don't match.", "passwordLong": "That password is too long.", "emailTaken": "There's already an account with this email. Sign in instead.", "wrongLogin": "The email or password is wrong.", "tooMany": "Too many tries. Wait 15 minutes and try again.", "server": "Something went wrong. Please try again."}, "startShopping": "Start shopping", "tracking": "-0.04em", "leading": "1", "sampleMonth": "November 2026"};
     const s = this.state;
     const register = s.mode === 'register';
     const signedIn = s.mode === 'account' || s.mode === 'orders';
@@ -277,7 +277,7 @@ class Component extends DCLogic {
         invalid: error ? 'true' : 'false', border: error ? 'var(--sale)' : 'var(--line)', padRight: reveal ? '150px' : '14px',
         hasReveal: reveal, onReveal: reveal ? o.reveal.toggle : null, revealPressed: reveal && o.reveal.on ? 'true' : 'false',
         revealLabel: reveal ? (o.reveal.on ? T.hidePassword : T.showPassword) : '',
-        hasError: !!error, error, hasHint: !!o.hint && !error, hint: o.hint || ''
+        hasError: !!error, error, hasHint: !!o.hint && !error, hint: o.hint || '', placeholder: o.placeholder || ''
       };
     };
     const shown = (on, type) => (on ? 'text' : type);
@@ -288,7 +288,7 @@ class Component extends DCLogic {
         field({ id: 'lastName', key: 'lastName', label: T.lastName, type: 'text', auto: 'family-name', error: s.errors.lastName })
       ] : []),
       field({ id: 'email', key: 'email', label: T.email, type: 'email', auto: 'email', error: s.errors.email }),
-      field({ id: 'password', key: 'password', label: T.password, type: shown(s.show, 'password'), auto: register ? 'new-password' : 'current-password', reveal: authReveal, hint: register ? T.passwordHint : '', error: s.errors.password }),
+      field({ id: 'password', key: 'password', label: T.password, type: shown(s.show, 'password'), auto: register ? 'new-password' : 'current-password', reveal: authReveal, placeholder: register ? T.passwordPlaceholder : '', error: s.errors.password }),
       ...(register ? [field({ id: 'confirm', key: 'confirm', label: T.confirm, type: shown(s.show, 'password'), auto: 'new-password', error: s.errors.confirm })] : [])
     ];
     const user = s.user || { firstName: "Nino", lastName: "Beridze", email: 'nino@example.ge' };
@@ -302,7 +302,7 @@ class Component extends DCLogic {
     const pwReveal = { on: s.wShow, toggle: () => this.setState({ wShow: !s.wShow }) };
     const passwordFields = [
       field({ id: 'p-current', key: 'wCurrent', label: T.current, type: shown(s.wShow, 'password'), auto: 'current-password', reveal: pwReveal, error: s.wErrors.current, clear: { wSaved: false } }),
-      field({ id: 'p-password', key: 'wNew', label: T.newPassword, type: shown(s.wShow, 'password'), auto: 'new-password', hint: T.passwordHint, error: s.wErrors.password }),
+      field({ id: 'p-password', key: 'wNew', label: T.newPassword, type: shown(s.wShow, 'password'), auto: 'new-password', placeholder: T.passwordPlaceholder, error: s.wErrors.password }),
       field({ id: 'p-confirm', key: 'wConfirm', label: T.confirm, type: shown(s.wShow, 'password'), auto: 'new-password', error: s.wErrors.confirm })
     ];
     return {

@@ -103,7 +103,7 @@ export function PasswordForm() {
         required
         reveal={{ shown: show, toggle: () => setShow(!show), show: t.showPassword, hide: t.hidePassword }}
       />
-      <TextField id="p-password" name="password" label={t.newPassword} hint={t.passwordHint} error={err("password")} type={type} autoComplete="new-password" required minLength={8} />
+      <TextField id="p-password" name="password" label={t.newPassword} placeholder={t.passwordPlaceholder} error={err("password")} type={type} autoComplete="new-password" required minLength={8} />
       <TextField id="p-confirm" name="confirm" label={t.confirm} error={err("confirm")} type={type} autoComplete="new-password" required />
       {state.saved && (
         <p role="status" className={styles.status}>

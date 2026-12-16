@@ -101,7 +101,7 @@ FIELDS = """<div style="display: grid; grid-template-columns: repeat(2, minmax(0
 <div style="grid-column: {{f.span}}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <label for="{{f.id}}" style="font-weight: 700">{{f.label}}</label>
 <div style="position: relative">
-<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
+<input id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" placeholder="{{f.placeholder}}" onInput="{{f.onInput}}" autocomplete="{{f.auto}}" aria-invalid="{{f.invalid}}" style="width: 100%%; min-height: 48px; padding: 0 {{f.padRight}} 0 14px; border: 1px solid {{f.border}}; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
 <sc-if value="{{f.hasReveal}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{f.onReveal}}" aria-pressed="{{f.revealPressed}}" style="position: absolute; top: 50%%; right: 6px; transform: translateY(-50%%); min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{f.revealLabel}}</button></sc-if>
 </div>
 <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><small style="font-size: 14px; color: var(--muted)">{{f.hint}}</small></sc-if>
@@ -211,7 +211,7 @@ SCRIPT = """class Component extends DCLogic {
         invalid: error ? 'true' : 'false', border: error ? 'var(--sale)' : 'var(--line)', padRight: reveal ? '150px' : '14px',
         hasReveal: reveal, onReveal: reveal ? o.reveal.toggle : null, revealPressed: reveal && o.reveal.on ? 'true' : 'false',
         revealLabel: reveal ? (o.reveal.on ? T.hidePassword : T.showPassword) : '',
-        hasError: !!error, error, hasHint: !!o.hint && !error, hint: o.hint || ''
+        hasError: !!error, error, hasHint: !!o.hint && !error, hint: o.hint || '', placeholder: o.placeholder || ''
       };
     };
     const shown = (on, type) => (on ? 'text' : type);
@@ -222,7 +222,7 @@ SCRIPT = """class Component extends DCLogic {
         field({ id: 'lastName', key: 'lastName', label: T.lastName, type: 'text', auto: 'family-name', error: s.errors.lastName })
       ] : []),
       field({ id: 'email', key: 'email', label: T.email, type: 'email', auto: 'email', error: s.errors.email }),
-      field({ id: 'password', key: 'password', label: T.password, type: shown(s.show, 'password'), auto: register ? 'new-password' : 'current-password', reveal: authReveal, hint: register ? T.passwordHint : '', error: s.errors.password }),
+      field({ id: 'password', key: 'password', label: T.password, type: shown(s.show, 'password'), auto: register ? 'new-password' : 'current-password', reveal: authReveal, placeholder: register ? T.passwordPlaceholder : '', error: s.errors.password }),
       ...(register ? [field({ id: 'confirm', key: 'confirm', label: T.confirm, type: shown(s.show, 'password'), auto: 'new-password', error: s.errors.confirm })] : [])
     ];
     const user = s.user || { firstName: %(sampleFirst)s, lastName: %(sampleLast)s, email: 'nino@example.ge' };
@@ -236,7 +236,7 @@ SCRIPT = """class Component extends DCLogic {
     const pwReveal = { on: s.wShow, toggle: () => this.setState({ wShow: !s.wShow }) };
     const passwordFields = [
       field({ id: 'p-current', key: 'wCurrent', label: T.current, type: shown(s.wShow, 'password'), auto: 'current-password', reveal: pwReveal, error: s.wErrors.current, clear: { wSaved: false } }),
-      field({ id: 'p-password', key: 'wNew', label: T.newPassword, type: shown(s.wShow, 'password'), auto: 'new-password', hint: T.passwordHint, error: s.wErrors.password }),
+      field({ id: 'p-password', key: 'wNew', label: T.newPassword, type: shown(s.wShow, 'password'), auto: 'new-password', placeholder: T.passwordPlaceholder, error: s.wErrors.password }),
       field({ id: 'p-confirm', key: 'wConfirm', label: T.confirm, type: shown(s.wShow, 'password'), auto: 'new-password', error: s.wErrors.confirm })
     ];
     return {
