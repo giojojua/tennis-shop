@@ -63,17 +63,16 @@ export function AccountMenu() {
   const toggle = () => {
     if (open) return setOpenOn(null);
     setOpenOn(pathname);
-    if (!me) {
-      fetch("/api/me")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((user: Me | null) => {
-          if (user) return setMe(user);
-          forget(); // the session ended on the server: back to the plain link
-          setOpenOn(null);
-          refresh((n) => n + 1);
-        })
-        .catch(() => {});
-    }
+    // Asked on every open, so a name or email just changed on the profile shows here too
+    fetch("/api/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((user: Me | null) => {
+        if (user) return setMe(user);
+        forget(); // the session ended on the server: back to the plain link
+        setOpenOn(null);
+        refresh((n) => n + 1);
+      })
+      .catch(() => {});
   };
 
   const item = (path: string, label: string) => {

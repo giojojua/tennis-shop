@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { DetailsForm, PasswordForm } from "@/components/ProfileForms";
 import { logout } from "@/lib/auth-actions";
 import { dict, href, isLang, type Lang } from "@/lib/i18n";
 import { currentUser } from "@/lib/session";
@@ -8,7 +9,7 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/account">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: isLang(lang) ? dict[lang].account.title : undefined, robots: { index: false } };
+  return { title: isLang(lang) ? dict[lang].account.profile : undefined, robots: { index: false } };
 }
 
 export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
@@ -17,14 +18,14 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/account
   return (
     <main className={`container ${styles.page}`}>
       <Suspense fallback={<div className={styles.loading} aria-busy="true" />}>
-        <Account lang={lang} />
+        <Profile lang={lang} />
       </Suspense>
     </main>
   );
 }
 
-/** Reads the sign-in cookie, so it renders per request; not signed in → the sign-in page. */
-async function Account({ lang }: { lang: Lang }) {
+/** The profile: edit your name, email and password. Orders have their own page (account menu). */
+async function Profile({ lang }: { lang: Lang }) {
   const user = await currentUser();
   if (!user) redirect(href(lang, "/login"));
   const t = dict[lang].account;
@@ -32,28 +33,24 @@ async function Account({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <header className={styles.head}>
-        <p className="muted">{t.title}</p>
-        <h1 className="display h1">{t.hello(user.name)}</h1>
-        <p className="muted">{t.memberSince(since)}</p>
-      </header>
+      <div className={styles.top}>
+        <header className={styles.head}>
+          <p className="muted">{t.title}</p>
+          <h1 className="display h1">{t.hello(user.firstName || user.name)}</h1>
+          <p className="muted">{t.memberSince(since)}</p>
+        </header>
+        <form action={logout}>
+          <input type="hidden" name="lang" value={lang} />
+          <button type="submit" className={`btn ${styles.signOut}`}>{t.signOut}</button>
+        </form>
+      </div>
 
       <div className={styles.grid}>
-        <section className={`card ${styles.panel}`} aria-labelledby="details">
-          <h2 id="details">{t.details}</h2>
-          <dl className={styles.list}>
-            <div><dt className="muted">{t.name}</dt><dd>{user.name}</dd></div>
-            <div><dt className="muted">{t.email}</dt><dd>{user.email}</dd></div>
-          </dl>
-          <form action={logout}>
-            <input type="hidden" name="lang" value={lang} />
-            <button type="submit" className={`btn ${styles.signOut}`}>{t.signOut}</button>
-          </form>
+        <section className={`card ${styles.panel}`}>
+          <DetailsForm user={{ firstName: user.firstName, lastName: user.lastName, email: user.email }} />
         </section>
-
-        <section className={`card ${styles.panel}`} aria-labelledby="orders">
-          <h2 id="orders">{t.orders}</h2>
-          <p className="muted" style={{ margin: 0 }}>{t.noOrders}</p>
+        <section className={`card ${styles.panel}`}>
+          <PasswordForm />
         </section>
       </div>
     </>

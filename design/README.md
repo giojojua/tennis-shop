@@ -6,15 +6,15 @@ The canvas is the source of truth. These files are a versioned snapshot, so desi
 
 ## Layout
 
-`canvas.json` places the boards in six rows (Home, Category · Rackets, Product, Cart, Search, Help pages, Shoe sizes, Account):
+`canvas.json` places the boards in six rows (Home, Category · Rackets, Product, Cart, Search, Help pages, Shoe sizes, Account · Sign in, Profile, Orders):
 
 | Row | Width | Theme | Files |
 |---|---|---|---|
-| Desktop | 1440px | Light | `Main`, `Shop`, `Product`, `Cart`, `Search`, `Info` (help pages), `Shoe` (product with shoe sizes), `Account` (sign in, create account, account page) |
+| Desktop | 1440px | Light | `Main`, `Shop`, `Product`, `Cart`, `Search`, `Info` (help pages), `Shoe` (product with shoe sizes), `Account` (sign in, create account), `Profile` (edit details and password), `Orders` |
 | Desktop | 1440px | Dark | `Desktop-Dark-*` |
 | Laptop / tablet | 1024px | Light | `Tablet-*` |
 | Laptop / tablet | 1024px | Dark | `Tablet-Dark-*` |
-| Mobile | 390px | Light | `Mobile-Home`, `Mobile-Shop`, `Mobile-Product`, `Mobile-Cart`, `Mobile-Search`, `Mobile-Info`, `Mobile-Shoe`, `Mobile-Account` |
+| Mobile | 390px | Light | `Mobile-Home`, `Mobile-Shop`, `Mobile-Product`, `Mobile-Cart`, `Mobile-Search`, `Mobile-Info`, `Mobile-Shoe`, `Mobile-Account`, `Mobile-Profile`, `Mobile-Orders` |
 | Mobile | 390px | Dark | `Mobile-Dark-*` |
 
 Plus `Tokens.dc.html`: colours, type and components in both themes.
@@ -29,7 +29,7 @@ The canvas has two **pages** with the same layout: **ქართული (Geor
 
 ## Regenerating the Georgian and help boards
 
-`design/tools/ka_boards.py` builds the `Ka-*` boards from the English ones (translations, links, lari format), `design/tools/shoe_boards.py` builds the shoe boards from the Product boards (run it before `ka_boards.py`), `design/tools/info_boards.py` builds the help-page boards from the Cart boards' header and footer plus the page texts in `src/lib/pages.ts`, and `design/tools/auth_boards.py` builds the Account boards the same way from the `account` texts in `src/lib/i18n.ts`. `ka_boards.py` also adds the account icon (and the phone cart badge) to the English boards' headers. Edit the English boards, then run them on a copy of the canvas files (`python3 design/tools/ka_boards.py design/canvas`, then `info_boards.py design/canvas pages.json` and `auth_boards.py design/canvas account.json`). `node design/tools/account_texts.mjs > account.json` writes `account.json`. `pages.json` holds `{"en": …, "ka": …}`; the simplest source for it is the `const T = …` object inside the current `Info` and `Ka-Info` boards.
+`design/tools/ka_boards.py` builds the `Ka-*` boards from the English ones (translations, links, lari format), `design/tools/shoe_boards.py` builds the shoe boards from the Product boards (run it before `ka_boards.py`), `design/tools/info_boards.py` builds the help-page boards from the Cart boards' header and footer plus the page texts in `src/lib/pages.ts`, and `design/tools/auth_boards.py` builds the Account, Profile and Orders boards the same way from the `account` texts in `src/lib/i18n.ts`. `ka_boards.py` also adds the account icon (and the phone cart badge) to the English boards' headers. Edit the English boards, then run them on a copy of the canvas files (`python3 design/tools/ka_boards.py design/canvas`, then `info_boards.py design/canvas pages.json` and `auth_boards.py design/canvas account.json`). `node design/tools/account_texts.mjs > account.json` writes `account.json`. `pages.json` holds `{"en": …, "ka": …}`; the simplest source for it is the `const T = …` object inside the current `Info` and `Ka-Info` boards.
 
 ## File format
 
