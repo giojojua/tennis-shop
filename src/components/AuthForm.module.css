@@ -97,14 +97,6 @@
   text-decoration: underline;
 }
 
-/* First and last name side by side, each with its own error */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-items: start;
-}
-
 /* "Saved." after a profile change; quieter than an error */
 .status {
   display: flex;
