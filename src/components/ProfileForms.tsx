@@ -48,10 +48,8 @@ export function DetailsForm({ user }: { user: Details }) {
     <form action={action} className={page.form} noValidate aria-labelledby="details">
       <h2 id="details">{t.details}</h2>
       <Banner state={state} />
-      <div className={styles.pair}>
-        <TextField id="d-firstName" name="firstName" label={t.firstName} error={err("firstName")} autoComplete="given-name" required maxLength={NAME_MAX} defaultValue={values.firstName} />
-        <TextField id="d-lastName" name="lastName" label={t.lastName} error={err("lastName")} autoComplete="family-name" required maxLength={NAME_MAX} defaultValue={values.lastName} />
-      </div>
+      <TextField id="d-firstName" name="firstName" label={t.firstName} error={err("firstName")} autoComplete="given-name" required maxLength={NAME_MAX} defaultValue={values.firstName} />
+      <TextField id="d-lastName" name="lastName" label={t.lastName} error={err("lastName")} autoComplete="family-name" required maxLength={NAME_MAX} defaultValue={values.lastName} />
       <TextField
         id="d-email"
         name="email"

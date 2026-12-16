@@ -284,8 +284,8 @@ class Component extends DCLogic {
     const authReveal = { on: s.show, toggle: () => this.setState({ show: !s.show }) };
     const fields = [
       ...(register ? [
-        field({ id: 'firstName', key: 'firstName', label: T.firstName, type: 'text', auto: 'given-name', half: true, error: s.errors.firstName }),
-        field({ id: 'lastName', key: 'lastName', label: T.lastName, type: 'text', auto: 'family-name', half: true, error: s.errors.lastName })
+        field({ id: 'firstName', key: 'firstName', label: T.firstName, type: 'text', auto: 'given-name', error: s.errors.firstName }),
+        field({ id: 'lastName', key: 'lastName', label: T.lastName, type: 'text', auto: 'family-name', error: s.errors.lastName })
       ] : []),
       field({ id: 'email', key: 'email', label: T.email, type: 'email', auto: 'email', error: s.errors.email }),
       field({ id: 'password', key: 'password', label: T.password, type: shown(s.show, 'password'), auto: register ? 'new-password' : 'current-password', reveal: authReveal, hint: register ? T.passwordHint : '', error: s.errors.password }),
@@ -294,8 +294,8 @@ class Component extends DCLogic {
     const user = s.user || { firstName: "ნინო", lastName: "ბერიძე", email: 'nino@example.ge' };
     const emailMoved = !!s.user && s.dEmail.trim().toLowerCase() !== s.user.email;
     const detailFields = [
-      field({ id: 'd-firstName', key: 'dFirst', label: T.firstName, type: 'text', auto: 'given-name', half: true, error: s.dErrors.firstName, clear: { dSaved: false } }),
-      field({ id: 'd-lastName', key: 'dLast', label: T.lastName, type: 'text', auto: 'family-name', half: true, error: s.dErrors.lastName, clear: { dSaved: false } }),
+      field({ id: 'd-firstName', key: 'dFirst', label: T.firstName, type: 'text', auto: 'given-name', error: s.dErrors.firstName, clear: { dSaved: false } }),
+      field({ id: 'd-lastName', key: 'dLast', label: T.lastName, type: 'text', auto: 'family-name', error: s.dErrors.lastName, clear: { dSaved: false } }),
       field({ id: 'd-email', key: 'dEmail', label: T.email, type: 'email', auto: 'email', error: s.dErrors.email, clear: { dSaved: false } }),
       ...(emailMoved ? [field({ id: 'd-current', key: 'dCurrent', label: T.current, type: 'password', auto: 'current-password', hint: T.currentForEmail, error: s.dErrors.current })] : [])
     ];

@@ -28,10 +28,10 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </p>
       )}
       {mode === "register" && (
-        <div className={styles.pair}>
+        <>
           <TextField name="firstName" label={t.firstName} error={err("firstName")} autoComplete="given-name" required maxLength={NAME_MAX} defaultValue={state.values?.firstName} />
           <TextField name="lastName" label={t.lastName} error={err("lastName")} autoComplete="family-name" required maxLength={NAME_MAX} defaultValue={state.values?.lastName} />
-        </div>
+        </>
       )}
       <TextField name="email" label={t.email} error={err("email")} type="email" autoComplete="email" required inputMode="email" defaultValue={state.values?.email} />
       <TextField
