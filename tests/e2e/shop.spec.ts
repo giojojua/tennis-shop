@@ -45,3 +45,23 @@ test("show more loads the next 24", async ({ page }) => {
   await page.getByRole("button", { name: /Show more/ }).click();
   await expect(page.locator("article")).toHaveCount(48);
 });
+
+test("the sort box stays top-right; brand chips wrap beside it, never pushing it down", async ({ page }) => {
+  for (const width of [1440, 1024, 800]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [lang, label] of [["ka", "დალაგება"], ["en", "Sort"]] as const) {
+      await page.goto(`/${lang}/shop/rackets`);
+      await page.evaluate(() => document.fonts.ready);
+      const main = page.getByRole("main");
+      const sort = (await main.getByRole("combobox", { name: label }).boundingBox())!;
+      const chips = main.getByRole("group").first().getByRole("button");
+      const first = (await chips.first().boundingBox())!;
+      const last = (await chips.last().boundingBox())!;
+      const where = `${lang} at ${width}px`;
+      expect(Math.abs(sort.y + sort.height / 2 - (first.y + first.height / 2)), where).toBeLessThan(8); // same row as the first chips
+      expect(last.x + last.width, where).toBeLessThan(sort.x); // every chip stays left of it
+      const box = (await main.boundingBox())!; // main is the page container, 24px side padding
+      expect(box.x + box.width - (sort.x + sort.width), where).toBeLessThan(40); // at the right edge
+    }
+  }
+});

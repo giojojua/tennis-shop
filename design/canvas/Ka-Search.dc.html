@@ -70,8 +70,8 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <nav aria-label="პოპულარული ძიებები" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px"><sc-for list="{{popular}}" as="t" hint-placeholder-count="8"><button type="button" class="chip" onClick="{{t.pick}}">{{t.label}}</button></sc-for></nav>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: flex; gap: 12px 24px; align-items: flex-start; justify-content: space-between">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px">
 <div role="group" aria-label="ბრენდი" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{brandChips}}" as="b" hint-placeholder-count="7"><button type="button" class="chip" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="background: {{b.bg}}; color: {{b.fg}}; border-color: {{b.border}}">{{b.label}}</button></sc-for>
 </div>
@@ -79,7 +79,7 @@ a{color:var(--text);text-decoration:none}a:hover{color:var(--text);opacity:.85}
 <sc-for list="{{ageChips}}" as="a" hint-placeholder-count="2"><button type="button" class="chip" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}" style="background: {{a.bg}}; color: {{a.fg}}; border-color: {{a.border}}">{{a.label}}</button></sc-for>
 </div>
 </div>
-<label style="display: flex; align-items: center; gap: 10px; font-weight: 700">დალაგება
+<label style="flex: none; margin-left: auto; display: flex; align-items: center; gap: 10px; font-weight: 700">დალაგება
 <select onChange="{{onSort}}" style="min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit">
 <option value="featured">რეკომენდებული</option>
 <option value="priceAsc">ფასი: ზრდადობით</option>
