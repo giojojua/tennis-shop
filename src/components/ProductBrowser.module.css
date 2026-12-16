@@ -4,13 +4,10 @@
   gap: 24px;
 }
 
-/* Chips on the left, sort pinned to the top-right: when the chips run out of room they wrap
-   onto more rows beside it, never pushing the sort below them */
+/* The filter chips get the full width */
 .toolbar {
   display: flex;
-  gap: 12px 24px;
-  align-items: flex-start;
-  justify-content: space-between;
+  gap: 12px;
 }
 
 /* Wide screens: chip groups inline, sheet chrome hidden */
@@ -36,6 +33,19 @@
   display: none;
 }
 
+/* "370 products" on the left, the sort select on the right, on one line above the grid */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.count {
+  margin: 0;
+}
+
 .sort {
   flex: none;
   margin-left: auto;
@@ -57,17 +67,30 @@
 
 /* Phone (≤640px): Filters button + bottom sheet, 2-up grid */
 @media (max-width: 640px) {
+  /* Filters button and sort share the top row, the count goes under them, then the grid */
   .browser {
-    gap: 14px;
-  }
-
-  .toolbar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 8px;
+    gap: 14px 8px;
+  }
+
+  .browser > *,
+  .count {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar,
+  .summary {
+    display: contents;
+  }
+
+  .more {
+    justify-self: center;
   }
 
   .filtersButton {
+    grid-column: 1;
+    grid-row: 1;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -95,6 +118,7 @@
 
   .sort {
     grid-column: 2;
+    grid-row: 1;
     margin-left: 0;
   }
 
