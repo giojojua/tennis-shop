@@ -38,7 +38,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         name="password"
         label={t.password}
         error={err("password")}
-        hint={mode === "register" ? t.passwordHint : undefined}
+        placeholder={mode === "register" ? t.passwordPlaceholder : undefined}
         reveal={reveal}
         type={show ? "text" : "password"}
         autoComplete={mode === "login" ? "current-password" : "new-password"}
